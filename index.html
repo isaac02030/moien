@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="Aprenda luxemburguês (Lëtzebuergesch) do A1 ao C1, partindo do português.">
+<meta name="theme-color" content="#070a14">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="64x64" href="icones/favicon-64.png">
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Moien">
+<title>Moien · Luxemburguês do A1 ao C1 para falantes de português</title>
+<style>
+:root{
+  --bg:#070a14;--bg2:#101733;--card:rgba(255,255,255,.06);--card-b:rgba(255,255,255,.12);
+  --text:#eef2ff;--muted:#9aa4c7;--red:#ef3340;--blue:#00a3e0;--violet:#8b5cf6;
+  --ok:#22c55e;--bad:#ef4444;--gold:#fbbf24;--radius:20px;
+  --shadow:0 24px 60px -24px rgba(0,0,0,.7);
+  --pad:clamp(14px,4vw,32px);
+}
+[data-theme=light]{
+  --bg:#f3f6ff;--bg2:#dfe7ff;--card:rgba(255,255,255,.78);--card-b:rgba(15,23,42,.12);
+  --text:#0f172a;--muted:#56607c;--shadow:0 20px 44px -26px rgba(30,41,59,.4);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.55;overflow-x:hidden;padding-bottom:110px}
+body.in-lesson{padding-bottom:0}
+a{color:var(--blue)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:12px}
+kbd{font:inherit}
+
+/* Botão de instalação do app (PWA) */
+.pwa-instalar{position:fixed;right:16px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:30;padding:12px 18px;border:1px solid var(--card-b);border-radius:999px;background:linear-gradient(135deg,var(--red),var(--blue));color:#fff;font-weight:700;box-shadow:var(--shadow);cursor:pointer;transition:transform .2s ease,filter .2s ease}
+.pwa-instalar:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.pwa-instalar:active{transform:translateY(0) scale(.97)}
+@media (prefers-reduced-motion:reduce){.pwa-instalar{transition:none}}
+.pwa-dica{position:fixed;left:12px;right:12px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--card-b);border-radius:var(--radius);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:var(--shadow)}
+.pwa-dica p{flex:1;font-size:.95rem}
+.pwa-dica button{flex:none;padding:8px 14px;border:0;border-radius:999px;background:var(--blue);color:#fff;font-weight:700;cursor:pointer}
+
+/* Fundo aurora */
+.aurora{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(1200px 700px at 50% -10%,var(--bg2),var(--bg))}
+.aurora i{position:absolute;width:55vmax;height:55vmax;border-radius:50%;filter:blur(100px);opacity:.33;animation:float 24s ease-in-out infinite alternate}
+.aurora i:nth-child(1){background:var(--red);top:-22vmax;left:-18vmax}
+.aurora i:nth-child(2){background:var(--blue);bottom:-28vmax;right:-18vmax;animation-delay:-8s}
+.aurora i:nth-child(3){background:var(--violet);top:35%;left:35%;width:34vmax;height:34vmax;opacity:.16;animation-delay:-15s}
+[data-theme=light] .aurora i{opacity:.16}
+@keyframes float{to{transform:translate(9vmax,7vmax) scale(1.15) rotate(40deg)}}
+
+/* Topo */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:12px var(--pad);background:color-mix(in srgb,var(--bg) 68%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--card-b)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.2rem;letter-spacing:-.03em;background:none;border:0;cursor:pointer}
+.brand .dot{color:var(--red)}
+.flag{width:30px;height:20px;border-radius:5px;background:linear-gradient(var(--red) 0 33.4%,#fff 0 66.6%,var(--blue) 0);box-shadow:0 0 0 1px rgba(0,0,0,.2),0 4px 14px -4px var(--blue)}
+.stats{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.stat{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--card-b);font-weight:800;font-size:.9rem;white-space:nowrap}
+button.stat{cursor:pointer}
+
+/* Dock */
+.dock{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:30;display:flex;gap:4px;padding:6px;border-radius:999px;background:color-mix(in srgb,var(--bg2) 80%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--card-b);box-shadow:var(--shadow)}
+.dock button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 16px;border:0;border-radius:999px;background:transparent;color:var(--muted);font-size:.72rem;font-weight:700;cursor:pointer;transition:background .25s,color .25s,transform .2s}
+.dock button span{font-size:1.25rem;line-height:1}
+.dock button:hover{color:var(--text);transform:translateY(-2px)}
+.dock button.active{background:linear-gradient(135deg,var(--blue),#6366f1);color:#fff}
+body.in-lesson .dock{display:none}
+@media(max-width:420px){.dock button{padding:8px 11px}}
+
+main{max-width:880px;margin:0 auto;padding:24px var(--pad)}
+.view{animation:enter .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes enter{from{opacity:0;transform:translateY(14px)}}
+
+/* Vidro e brilho que segue o cursor */
+.glass{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--card-b);border-radius:var(--radius);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:var(--shadow)}
+.glow{position:relative}
+.glow::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.13),transparent 42%);opacity:0;transition:opacity .3s;pointer-events:none}
+.glow:hover::before{opacity:1}
+
+.muted{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 24px;border-radius:16px;border:0;font-weight:800;font-size:1rem;letter-spacing:.01em;cursor:pointer;transition:transform .15s,box-shadow .15s,filter .2s,opacity .2s;text-decoration:none}
+.btn.primary{color:#fff;background:linear-gradient(135deg,var(--blue),#4f46e5);box-shadow:0 5px 0 #1e3a8a,0 16px 30px -12px var(--blue)}
+.btn.primary:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.primary:active{transform:translateY(4px);box-shadow:0 1px 0 #1e3a8a}
+.btn.ghost{background:var(--card);border:1px solid var(--card-b);box-shadow:0 4px 0 rgba(0,0,0,.25);color:var(--text)}
+.btn.ghost:hover{transform:translateY(-1px)}
+.btn.danger{background:var(--bad);color:#fff;box-shadow:0 5px 0 #7f1d1d}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;filter:grayscale(.5)}
+.pill{display:inline-block;padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--card-b);font-weight:700}
+.badge{display:inline-grid;place-items:center;min-width:46px;padding:4px 10px;border-radius:10px;font-weight:900;color:#fff;background:var(--lc,var(--blue));box-shadow:0 6px 18px -6px var(--lc,var(--blue))}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;padding:clamp(22px,4vw,40px);margin-bottom:36px}
+.eyebrow{font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:var(--blue)}
+.hero h1{font-size:clamp(1.9rem,5vw,3rem);line-height:1.08;letter-spacing:-.035em;margin:8px 0 12px}
+.grad{background:linear-gradient(90deg,var(--red),#fff 45%,var(--blue) 70%,var(--violet));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+[data-theme=light] .grad{background-image:linear-gradient(90deg,var(--red),#6366f1 45%,var(--blue) 70%,var(--violet))}
+@keyframes shine{to{background-position:200% center}}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.goal{--p:0;width:130px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;background:conic-gradient(var(--gold) calc(var(--p)*1%),var(--card-b) 0);position:relative}
+.goal::after{content:"";position:absolute;inset:10px;border-radius:50%;background:var(--bg)}
+.goal>div{position:relative;z-index:1;display:flex;flex-direction:column;line-height:1.1}
+.goal b{font-size:1.8rem}
+.goal small{color:var(--muted);font-size:.75rem}
+@media(max-width:640px){.hero{grid-template-columns:1fr}.goal{width:110px}}
+
+/* Níveis e trilha */
+.level{margin-bottom:28px}
+.level-head{display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:var(--radius);background:linear-gradient(135deg,color-mix(in srgb,var(--lc) 22%,transparent),transparent);border:1px solid color-mix(in srgb,var(--lc) 35%,transparent)}
+.level-head h2{font-size:1.25rem;letter-spacing:-.02em}
+.level-head p{color:var(--muted);font-size:.9rem}
+.ring{--p:0;margin-left:auto;flex:none;width:58px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--lc) calc(var(--p)*1%),var(--card-b) 0);position:relative;font-weight:800;font-size:.8rem}
+.ring::after{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--bg)}
+.ring span{position:relative;z-index:1}
+.path{display:flex;flex-direction:column;align-items:center;gap:26px;padding:28px 0 12px}
+.node{translate:var(--off) 0;display:flex;flex-direction:column;align-items:center;gap:10px;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.node-icon{position:relative;width:80px;height:80px;border-radius:50%;display:grid;place-items:center;font-size:2rem;background:linear-gradient(145deg,var(--lc),color-mix(in srgb,var(--lc) 55%,#000));box-shadow:0 7px 0 color-mix(in srgb,var(--lc) 45%,#000),0 16px 32px -10px var(--lc);transition:transform .2s,box-shadow .2s}
+.node:hover .node-icon{transform:translateY(-3px) scale(1.06) rotate(-3deg)}
+.node:active .node-icon{transform:translateY(6px);box-shadow:0 1px 0 color-mix(in srgb,var(--lc) 45%,#000)}
+.node.locked .node-icon{background:var(--card);border:1px solid var(--card-b);box-shadow:0 7px 0 rgba(0,0,0,.28);filter:grayscale(1);opacity:.65}
+.node.current .node-icon{animation:pulse 2.2s infinite}
+.node.done .node-icon::after{content:"✓";position:absolute;right:-4px;top:-4px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:.9rem;font-weight:900;color:#1a1a1a;background:var(--gold);box-shadow:0 0 0 3px var(--bg)}
+.node-label{font-weight:800;font-size:.9rem;max-width:160px;text-align:center}
+.node.locked .node-label{color:var(--muted)}
+@keyframes pulse{0%,100%{box-shadow:0 7px 0 color-mix(in srgb,var(--lc) 45%,#000),0 0 0 0 color-mix(in srgb,var(--lc) 60%,transparent)}60%{box-shadow:0 7px 0 color-mix(in srgb,var(--lc) 45%,#000),0 0 0 20px transparent}}
+@media(max-width:640px){.node{translate:calc(var(--off)*.55) 0}}
+
+/* Unidade */
+.back{background:none;border:0;color:var(--muted);font-weight:700;cursor:pointer;margin-bottom:16px;padding:6px 0}
+.back:hover{color:var(--text)}
+.unit-head{display:flex;align-items:center;gap:18px;margin-bottom:20px}
+.unit-head h1{font-size:clamp(1.6rem,4vw,2.3rem);letter-spacing:-.03em;line-height:1.1;margin-top:6px}
+.unit-icon{flex:none;width:72px;height:72px;border-radius:22px;display:grid;place-items:center;font-size:2.2rem;background:linear-gradient(145deg,var(--lc),color-mix(in srgb,var(--lc) 50%,#000));box-shadow:0 14px 30px -10px var(--lc)}
+.notes{padding:22px 24px}
+.notes>*+*{margin-top:10px}
+.notes ul{padding-left:20px}
+.notes b{color:var(--blue)}
+[data-theme=light] .notes b{color:#0369a1}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--card-b)}
+th{color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.06em}
+.table-wrap{overflow-x:auto}
+.sub{margin:28px 0 12px;font-size:1.2rem}
+.vocab{list-style:none;display:grid;gap:10px}
+.vocab li{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:16px;background:var(--card);border:1px solid var(--card-b);overflow:hidden}
+.vt{flex:1;min-width:0;display:flex;flex-direction:column}
+.vt b{font-size:1.05rem;overflow-wrap:anywhere}
+.vt span{color:var(--muted);font-size:.92rem}
+.spk{flex:none;width:44px;height:44px;border-radius:14px;border:1px solid var(--card-b);background:linear-gradient(145deg,rgba(0,163,224,.25),rgba(99,102,241,.2));cursor:pointer;font-size:1.15rem;transition:transform .15s}
+.spk:hover{transform:scale(1.08)}
+.spk:active{transform:scale(.94)}
+.native{flex:none;font-size:.78rem;font-weight:800;text-decoration:none;padding:6px 10px;border-radius:10px;border:1px solid var(--card-b);color:var(--text);background:var(--card)}
+.native:hover{border-color:var(--blue)}
+.cta-row{display:flex;justify-content:center;margin:28px 0 8px}
+.big-btn{min-width:min(100%,320px);font-size:1.1rem;padding:16px 28px}
+
+/* Lição */
+.lesson{max-width:720px;margin:0 auto;min-height:calc(100vh - 70px);display:flex;flex-direction:column}
+.lbar{display:flex;align-items:center;gap:14px;padding:6px 0 22px}
+.icon-btn{width:40px;height:40px;border-radius:12px;border:1px solid var(--card-b);background:var(--card);cursor:pointer;font-weight:900}
+.progress{flex:1;height:16px;border-radius:999px;background:var(--card);border:1px solid var(--card-b);overflow:hidden}
+.progress>i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--ok),#a3e635);transition:width .55s cubic-bezier(.2,.9,.3,1.25);position:relative;overflow:hidden}
+.progress>i::after{content:"";position:absolute;inset:3px 8px auto;height:4px;border-radius:4px;background:rgba(255,255,255,.45)}
+.hearts{font-weight:900;color:var(--bad);white-space:nowrap}
+.ex-box{flex:1}
+.ex{animation:slide .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes slide{from{opacity:0;transform:translateX(26px)}}
+.retry{color:var(--gold);font-weight:800;font-size:.85rem;margin-bottom:8px}
+.q-title{font-size:clamp(1.3rem,3.2vw,1.75rem);font-weight:900;letter-spacing:-.02em;margin-bottom:18px}
+.prompt{display:flex;align-items:center;gap:16px;padding:18px 20px;margin-bottom:24px}
+.big{font-size:clamp(1.35rem,4vw,2rem);font-weight:900;letter-spacing:-.02em;overflow-wrap:anywhere}
+.opts{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+@media(max-width:640px){.opts{grid-template-columns:1fr}}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;padding:16px;border-radius:16px;background:var(--card);border:2px solid var(--card-b);border-bottom-width:5px;cursor:pointer;font-weight:700;font-size:1rem;transition:transform .12s,border-color .2s,background .2s}
+.opt:hover:not(:disabled){transform:translateY(-2px);border-color:color-mix(in srgb,var(--blue) 50%,var(--card-b))}
+.opt:active:not(:disabled){transform:translateY(2px)}
+.opt kbd{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-size:.8rem;border:1px solid var(--card-b);color:var(--muted)}
+.opt span{overflow-wrap:anywhere}
+.opt.sel{border-color:var(--blue);background:rgba(0,163,224,.14)}
+.opt.right{border-color:var(--ok);background:rgba(34,197,94,.16)}
+.opt.wrong{border-color:var(--bad);background:rgba(239,68,68,.14);animation:shake .4s}
+.opt:disabled{cursor:default}
+@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+.listen-row{display:flex;gap:14px;align-items:center;justify-content:center;margin:6px 0 28px}
+.listen-big{width:110px;height:110px;border-radius:32px;border:0;cursor:pointer;font-size:2.6rem;color:#fff;background:linear-gradient(145deg,var(--blue),#4f46e5);box-shadow:0 7px 0 #1e3a8a,0 20px 40px -12px var(--blue);transition:transform .15s}
+.listen-big:active{transform:translateY(5px);box-shadow:0 2px 0 #1e3a8a}
+.listen-slow{width:64px;height:64px;border-radius:20px;border:1px solid var(--card-b);background:var(--card);cursor:pointer;font-size:1.6rem}
+.tinput{width:100%;padding:18px;border-radius:16px;border:2px solid var(--card-b);background:var(--card);color:var(--text);font-size:1.15rem;font-weight:600;outline:none;transition:border-color .2s}
+.tinput:focus{border-color:var(--blue)}
+.keys{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.keys button{width:44px;height:44px;border-radius:12px;border:1px solid var(--card-b);background:var(--card);cursor:pointer;font-weight:800;font-size:1.1rem}
+.line{min-height:64px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;padding:10px 0;border-bottom:2px dashed var(--card-b);margin-bottom:18px}
+.bank{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.chip{padding:10px 14px;border-radius:12px;border:2px solid var(--card-b);border-bottom-width:4px;background:var(--card);cursor:pointer;font-weight:700;font-size:1rem;transition:transform .12s,opacity .2s;animation:pop .25s ease}
+.chip:hover:not(:disabled){transform:translateY(-2px)}
+.chip:disabled{opacity:.25;cursor:default}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.foot{position:sticky;bottom:0;margin:24px calc(-1*var(--pad)) 0;padding:18px var(--pad);display:flex;align-items:center;gap:16px;flex-wrap:wrap;border-top:1px solid var(--card-b);background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:background .3s}
+.foot.ok{background:color-mix(in srgb,var(--ok) 20%,var(--bg))}
+.foot.bad{background:color-mix(in srgb,var(--bad) 20%,var(--bg))}
+.fb{flex:1;min-width:200px;display:flex;flex-direction:column}
+.fb strong{font-size:1.15rem}
+.foot.ok .fb strong{color:var(--ok)}
+.foot.bad .fb strong{color:var(--bad)}
+.fb small{font-size:.98rem;font-weight:600}
+.result{text-align:center;padding:40px 10px}
+.result .emoji{font-size:4.5rem;animation:bounce 1s ease}
+@keyframes bounce{0%{transform:scale(0)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+.result h2{font-size:2rem;margin:10px 0}
+.result-stats{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:22px}
+.rstat{min-width:120px;padding:14px 18px;border-radius:16px;border:2px solid var(--card-b);background:var(--card)}
+.rstat b{display:block;font-size:1.6rem}
+.rstat small{color:var(--muted);font-weight:700}
+
+/* Revisão */
+.page-title{font-size:clamp(1.6rem,4vw,2.3rem);letter-spacing:-.03em;margin-bottom:6px}
+.empty{padding:28px;display:flex;flex-direction:column;align-items:flex-start;gap:16px;margin-top:20px}
+.flash{perspective:1200px;margin:24px 0}
+.flash-inner{position:relative;min-height:240px;transition:transform .6s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flash.flipped .flash-inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face.back-face{transform:rotateY(180deg)}
+.face .pt{color:var(--muted);font-size:1.15rem;font-weight:700}
+.grades{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:640px){.grades{grid-template-columns:1fr 1fr}}
+.grades button{display:flex;flex-direction:column;align-items:center;padding:12px 8px;border-radius:14px;border:2px solid var(--card-b);border-bottom-width:4px;background:var(--card);cursor:pointer;font-weight:800}
+.grades button small{color:var(--muted);font-weight:600}
+.grades .g0{border-color:rgba(239,68,68,.6)}
+.grades .g3{border-color:rgba(34,197,94,.6)}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.center{display:flex;justify-content:center}
+
+/* Guia */
+.section{padding:22px 24px;margin-top:18px}
+.section h2{font-size:1.25rem;margin-bottom:10px}
+.section p+p,.section p+ul,.section ul+p,.section p+ol{margin-top:10px}
+.section ol,.section ul{padding-left:20px}
+.section li+li{margin-top:6px}
+.say{background:none;border:0;border-bottom:1px dashed var(--blue);color:var(--text);cursor:pointer;font-weight:800;padding:0}
+.say:hover{color:var(--blue)}
+.rec-box{display:flex;flex-direction:column;gap:14px}
+.rec-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn.rec{background:var(--bad);color:#fff;animation:recPulse 1.2s infinite}
+@keyframes recPulse{50%{box-shadow:0 0 0 10px rgba(239,68,68,.15)}}
+audio{width:100%;max-width:420px}
+
+/* Ajustes */
+.field{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.field label{font-weight:800}
+select,input[type=range]{width:100%;max-width:460px}
+select{padding:12px;border-radius:12px;border:1px solid var(--card-b);background:var(--bg2);color:var(--text);font:inherit}
+.status{padding:12px 14px;border-radius:14px;border:1px solid var(--card-b);background:var(--card);font-weight:600}
+.status.ok{border-color:rgba(34,197,94,.5)}
+.status.warn{border-color:rgba(251,191,36,.55)}
+.check{display:flex;gap:10px;align-items:center;font-weight:700;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--blue)}
+
+#toast{position:fixed;left:50%;bottom:100px;transform:translate(-50%,20px);z-index:60;padding:12px 18px;border-radius:14px;background:#111827;color:#fff;font-weight:700;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;max-width:min(92vw,460px);text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:100}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<header class="top">
+  <button class="brand" id="brand" type="button" aria-label="Ir para a trilha"><span class="flag" aria-hidden="true"></span>Moien<span class="dot">.</span></button>
+  <div class="stats">
+    <span class="stat" title="Sequência de dias">🔥 <b id="st-streak">0</b></span>
+    <span class="stat" title="XP total">⚡ <b id="st-xp">0</b></span>
+    <button class="stat" id="st-theme" type="button" aria-label="Alternar tema claro/escuro">🌓</button>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<nav class="dock" aria-label="Navegação principal">
+  <button type="button" data-view="home"><span>🗺️</span>Trilha</button>
+  <button type="button" data-view="review"><span>🧠</span>Revisar</button>
+  <button type="button" data-view="guide"><span>📖</span>Guia</button>
+  <button type="button" data-view="settings"><span>⚙️</span>Ajustes</button>
+</nav>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<script src="audio/manifest.js"></script>
+<script src="audio/exemplos.js"></script>
+<script src="audio/tts.js"></script>
+<script src="pwa.js"></script>
+<script>
+"use strict";
+
+/* ================= CURSO ================= */
+const COURSE = [
+  { level:"A1", name:"Iniciante", color:"#22c55e", desc:"Saudações, apresentações, números, família, café, artigos, sinn e hunn, cores e comida.", units:[
+    { id:"a1-1", icon:"👋", title:"Saudações",
+      notes:`<p><b>Moien</b> é o cumprimento mais comum e vale a qualquer hora do dia. Com desconhecidos, chefes e pessoas mais velhas use <b>Dir</b> (o senhor / a senhora). Com amigos e crianças use <b>du</b> (você).</p>
+<p>Pronúncia: <b>ë</b> é um "e" fraco (como o "e" final de "leite" no português de Portugal). <b>é</b> é um "ê" fechado. <b>ue</b> soa como "u-a": <button class="say" data-say="Gutt Nuecht">Gutt Nuecht</button>.</p>
+<p>Dica para lusófonos: palavras francesas como <b>Merci</b> e <b>Pardon</b> são usadas no dia a dia.</p>`,
+      vocab:[["Moien","Olá (a qualquer hora)"],["Gudde Moien","Bom dia"],["Gudde Mëtteg","Boa tarde"],["Gudden Owend","Boa noite (ao chegar)"],["Gutt Nuecht","Boa noite (ao dormir)"],["Äddi","Tchau"],["Wéi geet et?","Como vai?"],["Et geet gutt, merci.","Vou bem, obrigado."],["Wann ech gelift","Por favor"],["Merci villmools","Muito obrigado"],["Bis muer!","Até amanhã!"],["Pardon","Desculpe / Com licença"]]},
+    { id:"a1-2", icon:"🙋", title:"Apresentar-se",
+      notes:`<p>Verbos regulares no presente, exemplo <b>wunnen</b> (morar):</p>
+<div class="table-wrap"><table><tr><th>Pessoa</th><th>wunnen</th><th>heeschen</th></tr>
+<tr><td>ech (eu)</td><td>wunnen</td><td>heeschen</td></tr><tr><td>du (você)</td><td>wunns</td><td>heeschs</td></tr>
+<tr><td>hien / hatt (ele / ela)</td><td>wunnt</td><td>heescht</td></tr><tr><td>mir (nós)</td><td>wunnen</td><td>heeschen</td></tr>
+<tr><td>dir / Dir (vocês / o senhor)</td><td>wunnt</td><td>heescht</td></tr><tr><td>si (eles)</td><td>wunnen</td><td>heeschen</td></tr></table></div>
+<p>Para cidades e para o país usa-se <b>zu</b>: <button class="say" data-say="Ech wunnen zu Lëtzebuerg.">Ech wunnen zu Lëtzebuerg.</button></p>`,
+      vocab:[["Ech heeschen Ana.","Eu me chamo Ana."],["Wéi heeschs du?","Como você se chama?"],["Wéi heescht Dir?","Como o(a) senhor(a) se chama?"],["Ech kommen aus Brasilien.","Eu venho do Brasil."],["Ech kommen aus Portugal.","Eu venho de Portugal."],["Wou wunns du?","Onde você mora?"],["Ech wunnen zu Lëtzebuerg.","Eu moro em Luxemburgo."],["Ech schwätzen e bësse Lëtzebuergesch.","Eu falo um pouco de luxemburguês."],["Schwätzt Dir Portugisesch?","O(a) senhor(a) fala português?"],["Freet mech!","Prazer!"]]},
+    { id:"a1-3", icon:"🔢", title:"Números",
+      notes:`<p>Para contar diz-se <b>eent</b>. Antes de substantivo usa-se o artigo: <b>en</b> (masc./neutro) e <b>eng</b> (fem.).</p>
+<p>Como no alemão, a unidade vem antes da dezena: 21 = <button class="say" data-say="eenanzwanzeg">eenanzwanzeg</button> ("um-e-vinte").</p>
+<p>Pronúncia: <b>v</b> soa como "f" (<button class="say" data-say="véier">véier</button>) e <b>z</b> soa como "ts" (<button class="say" data-say="zéng">zéng</button>).</p>`,
+      vocab:[["eent","1"],["zwee","2"],["dräi","3"],["véier","4"],["fënnef","5"],["sechs","6"],["siwen","7"],["aacht","8"],["néng","9"],["zéng","10"],["zwanzeg","20"],["honnert","100"]]},
+    { id:"a1-4", icon:"👪", title:"Família",
+      notes:`<p>Artigos definidos: <b>de / den</b> (masculino), <b>d'</b> (feminino, neutro e plural). As formas tônicas <b>dee</b>, <b>déi</b> e <b>dat</b> servem para dar ênfase ("este", "esta").</p>
+<p>Possessivos: <b>mäi</b> Brudder (masc.), <b>meng</b> Schwëster (fem.), <b>mäi</b> Kand (neutro), <b>meng</b> Kanner (plural).</p>
+<p>Detalhe cultural: para mulheres e meninas tratadas pelo primeiro nome, os luxemburgueses costumam usar o pronome neutro <b>hatt</b> em vez de <b>si</b>.</p>`,
+      vocab:[["d'Mamm","a mãe"],["de Papp","o pai"],["de Brudder","o irmão"],["d'Schwëster","a irmã"],["d'Kand","a criança / o filho"],["d'Kanner","as crianças / os filhos"],["d'Bomi","a avó"],["de Bopi","o avô"],["d'Famill","a família"],["Ech hunn zwee Kanner.","Eu tenho dois filhos."],["Dat ass mäi Brudder.","Este é o meu irmão."],["Hatt ass meng Schwëster.","Ela é a minha irmã."]]},
+    { id:"a1-5", icon:"🥐", title:"No café",
+      notes:`<p><b>Ech hätt gär ...</b> ("eu queria ...") é a forma educada de pedir.</p>
+<p><b>Primeiro contato com a regra do N</b> (<i>Eifeler Regel</i>): o <b>n</b> final cai quando a palavra seguinte começa por consoante, exceto <b>n, d, t, z, h</b>. Por isso fica <button class="say" data-say="en Apel">en Apel</button> (uma maçã), mas <button class="say" data-say="e Kaffi">e Kaffi</button> (um café).</p>`,
+      vocab:[["de Kaffi","o café"],["d'Waasser","a água"],["d'Brout","o pão"],["de Kéis","o queijo"],["d'Gromper","a batata"],["Ech hätt gär e Kaffi.","Eu queria um café."],["Ech hätt gär e Glas Waasser.","Eu queria um copo de água."],["D'Rechnung, wann ech gelift.","A conta, por favor."],["Gudden Appetit!","Bom apetite!"],["Prost!","Saúde! (brinde)"],["Dat ass lecker!","Isso está gostoso!"]]},
+    { id:"a1-6", icon:"🎧", title:"Diálogo: primeiro encontro",
+      notes:`<p>Ouça o diálogo inteiro, depois repita cada fala em voz alta. Ana conhece Marc num café:</p>
+<ul><li><button class="say" data-say="Moien! Ech sinn d'Ana. Wéi heescht Dir?">Moien! Ech sinn d'Ana. Wéi heescht Dir?</button> (Olá! Eu sou a Ana. Como o senhor se chama?)</li>
+<li><button class="say" data-say="Moien, ech heesche Marc.">Moien, ech heesche Marc.</button> (Olá, eu me chamo Marc.)</li>
+<li><button class="say" data-say="Wou kommt Dir hier?">Wou kommt Dir hier?</button> (De onde o senhor é?)</li>
+<li><button class="say" data-say="Ech kommen aus Brasilien. An Dir?">Ech kommen aus Brasilien. An Dir?</button> (Sou do Brasil. E o senhor?)</li>
+<li><button class="say" data-say="Ech sinn aus Lëtzebuerg.">Ech sinn aus Lëtzebuerg.</button> (Sou de Luxemburgo.)</li>
+<li><button class="say" data-say="Ech hätt gär e Kaffi, wann ech gelift.">Ech hätt gär e Kaffi, wann ech gelift.</button> (Eu queria um café, por favor.)</li></ul>
+<p>Repare em <b>heesche</b>: o <b>-n</b> de <i>heeschen</i> cai antes do M de Marc (regra do n, que você estuda a fundo no C1).</p>`,
+      vocab:[["Wéi heescht Dir?","Como o senhor se chama?"],["Ech heesche Marc.","Eu me chamo Marc."],["Wou kommt Dir hier?","De onde o senhor é?"],["Ech kommen aus Brasilien.","Sou do Brasil."],["An Dir?","E o senhor?"],["Ech hätt gär e Kaffi, wann ech gelift.","Eu queria um café, por favor."]]},
+    { id:"a1-7", icon:"🏷️", title:"Artigos e gênero",
+      notes:`<p>O luxemburguês tem três gêneros. O artigo definido é <b>den</b> (masculino) e <b>d'</b> (feminino, neutro e plural). O indefinido é <b>en</b> (masculino e neutro) e <b>eng</b> (feminino).</p>
+<p>Pela regra do n, <b>den</b> e <b>en</b> perdem o n antes da maioria das consoantes: <button class="say" data-say="de Mann">de Mann</button>, <button class="say" data-say="e Kand">e Kand</button>. Antes de vogal ou h o n fica: <button class="say" data-say="den Hond">den Hond</button>.</p>
+<p>Aprenda cada substantivo sempre junto com o artigo. O gênero nem sempre é igual ao do português: <i>d'Meedchen</i> (a menina) é neutro.</p>`,
+      vocab:[["den Hond","o cão"],["d'Kaz","o gato / a gata"],["d'Kand","a criança"],["d'Kanner","as crianças"],["en Hond","um cão"],["eng Kaz","um gato / uma gata"],["e Kand","uma criança"],["d'Meedchen","a menina (neutro)"]]},
+    { id:"a1-8", icon:"⚙️", title:"Verbos sinn e hunn",
+      notes:`<p><b>sinn</b> (ser/estar): ech sinn, du bass, hien/si/et ass, mir sinn, dir sidd, si sinn.</p>
+<p><b>hunn</b> (ter): ech hunn, du hues, hien/si/et huet, mir hunn, dir hutt, si hunn.</p>
+<p>Pela regra do n, <i>hunn</i> vira <b>hu</b> antes da maioria das consoantes. Antes de h o n fica: <button class="say" data-say="Ech hunn Honger.">Ech hunn Honger.</button> Antes de k ele cai: <button class="say" data-say="Ech hu keng Zäit.">Ech hu keng Zäit.</button></p>`,
+      vocab:[["Ech sinn midd.","Estou cansado."],["Du bass ganz léif.","Você é muito gentil."],["Si ass Dokter.","Ela é médica."],["Mir sinn aus Portugal.","Somos de Portugal."],["Mir hunn en Hond.","Temos um cão."],["Hues du Zäit?","Você tem tempo?"],["Hien huet zwee Kanner.","Ele tem dois filhos."],["Ech hu keng Zäit.","Não tenho tempo."]]},
+    { id:"a1-9", icon:"🎨", title:"Cores",
+      notes:`<p>Depois do verbo a cor não muda: <button class="say" data-say="Mäin Auto ass blo.">Mäin Auto ass blo.</button> Para perguntar a cor: <button class="say" data-say="Wat fir eng Faarf huet däin Auto?">Wat fir eng Faarf huet däin Auto?</button></p>
+<p>As cores da bandeira luxemburguesa são <b>rout, wäiss a blo</b>.</p>`,
+      vocab:[["rout","vermelho"],["wäiss","branco"],["blo","azul"],["giel","amarelo"],["gréng","verde"],["schwaarz","preto"],["brong","marrom"],["gro","cinza"],["d'Faarf","a cor"],["Mäin Auto ass blo.","Meu carro é azul."]]},
+    { id:"a1-10", icon:"🍽️", title:"Comida e bebida",
+      notes:`<p>Para dizer do que você gosta, use <b>gär</b> depois do verbo: <button class="say" data-say="Ech drénke gär Waasser.">Ech drénke gär Waasser.</button> Para dizer do que não gosta, use <b>net gär</b>: <button class="say" data-say="Ech iessen net gär Fleesch.">Ech iessen net gär Fleesch.</button></p>
+<p>A <b>Gromper</b> (batata) está em muitos pratos típicos, como as <b>Gromperekichelcher</b>, bolinhos de batata fritos vendidos nas feiras.</p>`,
+      vocab:[["d'Brout","o pão"],["de Kéis","o queijo"],["d'Fleesch","a carne"],["de Fësch","o peixe"],["d'Gromper","a batata"],["d'Waasser","a água"],["d'Mëllech","o leite"],["de Béier","a cerveja"],["de Wäin","o vinho"],["Ech hunn Honger.","Estou com fome."],["Ech hunn Duuscht.","Estou com sede."],["Ech drénke gär Waasser.","Eu gosto de beber água."]]}
+  ]},
+  { level:"A2", name:"Básico", color:"#14b8a6", desc:"Rotina, cidade, casa, passado, compras, verbos modais e separáveis, corpo e transporte.", units:[
+    { id:"a2-1", icon:"🗓️", title:"Dias e horas",
+      notes:`<p>Os dias da semana são substantivos e começam com maiúscula. "Na segunda" = <b>e Méindeg</b>. Horas: <b>um</b> + hora: <button class="say" data-say="um dräi Auer">um dräi Auer</button> (às três horas).</p>
+<p>A meia hora conta para a hora seguinte, como no alemão: <button class="say" data-say="hallwer véier">hallwer véier</button> = 3h30.</p>`,
+      vocab:[["Méindeg","segunda-feira"],["Dënschdeg","terça-feira"],["Mëttwoch","quarta-feira"],["Donneschdeg","quinta-feira"],["Freideg","sexta-feira"],["Samschdeg","sábado"],["Sonndeg","domingo"],["haut","hoje"],["muer","amanhã"],["gëschter","ontem"],["Wéi vill Auer ass et?","Que horas são?"],["Et ass dräi Auer.","São três horas."]]},
+    { id:"a2-2", icon:"🏙️", title:"Na cidade",
+      notes:`<p>Direção (para onde?) usa acusativo: <b>an d'Stad</b>, <b>op d'Gare</b>. Lugar (onde?) usa dativo: <b>an der Stad</b>, <b>op der Gare</b>.</p>
+<p>Fato útil: o transporte público em Luxemburgo é gratuito em todo o país desde 2020.</p>`,
+      vocab:[["d'Gare","a estação de trem"],["de Bus","o ônibus"],["d'Strooss","a rua"],["lénks","à esquerda"],["riets","à direita"],["riichtaus","em frente"],["d'Apdikt","a farmácia"],["d'Spidol","o hospital"],["d'Geschäft","a loja"],["Wou ass d'Gare?","Onde fica a estação?"],["Den Tram fiert an d'Stad.","O bonde vai para o centro."]]},
+    { id:"a2-3", icon:"🏠", title:"Casa",
+      notes:`<p>Nos substantivos compostos, o gênero é sempre o da última palavra: <b>de Schlof</b> + <b>d'Zëmmer</b> = <b>d'Schlofzëmmer</b> (o quarto).</p>
+<p>Aprenda cada substantivo junto com o artigo, porque o plural e o gênero variam muito.</p>`,
+      vocab:[["d'Haus","a casa"],["d'Wunneng","o apartamento"],["d'Kichen","a cozinha"],["d'Schlofzëmmer","o quarto"],["d'Buedzëmmer","o banheiro"],["den Dësch","a mesa"],["de Stull","a cadeira"],["d'Fënster","a janela"],["d'Dier","a porta"],["Ech sichen eng Wunneng.","Procuro um apartamento."]]},
+    { id:"a2-4", icon:"⏪", title:"Passado (Perfekt)",
+      notes:`<p>No passado falado usa-se <b>hunn</b> ou <b>sinn</b> + particípio <b>no fim</b> da frase: <button class="say" data-say="Ech hunn eng Pizza giess.">Ech hunn eng Pizza giess.</button></p>
+<p><b>sinn</b> acompanha verbos de movimento ou mudança de estado: goen → <b>gaang</b>, kommen → <b>komm</b>, bleiwen → <b>bliwwen</b>.</p>
+<p>Regra do N: <b>Ech hu gutt geschlof</b> (o "n" cai antes de "g"), mas <b>Ech hunn eng Pizza</b> (vogal: o "n" fica).</p>`,
+      vocab:[["Ech hunn eng Pizza giess.","Eu comi uma pizza."],["Ech hu gutt geschlof.","Eu dormi bem."],["Ech hu vill geschafft.","Eu trabalhei muito."],["Mir sinn an d'Stad gaang.","Nós fomos ao centro."],["Hien ass doheem bliwwen.","Ele ficou em casa."],["Hues du gutt geschlof?","Você dormiu bem?"],["Ech hunn d'Buch gelies.","Eu li o livro."]]},
+    { id:"a2-5", icon:"🛒", title:"Compras",
+      notes:`<p>O verbo modal <b>kënnen</b> (poder) manda o outro verbo para o fim no infinitivo: <button class="say" data-say="Kann ech mat Kaart bezuelen?">Kann ech mat Kaart bezuelen?</button></p>
+<div class="table-wrap"><table><tr><th>ech</th><th>du</th><th>hien/hatt</th><th>mir</th><th>dir</th><th>si</th></tr><tr><td>kann</td><td>kanns</td><td>kann</td><td>kënnen</td><td>kënnt</td><td>kënnen</td></tr></table></div>`,
+      vocab:[["Wéi vill kascht dat?","Quanto custa isso?"],["Dat ass ze deier.","Isso é caro demais."],["bëlleg","barato"],["deier","caro"],["d'Täsch","a bolsa"],["Kann ech mat Kaart bezuelen?","Posso pagar com cartão?"],["Ech kucken nëmmen.","Só estou olhando."]]},
+    { id:"a2-6", icon:"📖", title:"Leitura: meu dia",
+      notes:`<p>Leia o texto, ouça cada frase e tente contar a sua rotina do mesmo jeito.</p>
+<ul><li><button class="say" data-say="Ech stinn all Moien um sechs Auer op.">Ech stinn all Moien um sechs Auer op.</button> (Eu me levanto todo dia às seis horas.)</li>
+<li><button class="say" data-say="Ech huelen de Bus an d'Stad.">Ech huelen de Bus an d'Stad.</button> (Pego o ônibus para o centro.)</li>
+<li><button class="say" data-say="Moies drénken ech e Kaffi.">Moies drénken ech e Kaffi.</button> (De manhã eu tomo um café.)</li>
+<li><button class="say" data-say="Owes kachen ech mat menger Famill.">Owes kachen ech mat menger Famill.</button> (À noite cozinho com a minha família.)</li>
+<li><button class="say" data-say="Gëschter sinn ech an de Supermarché gaangen.">Gëschter sinn ech an de Supermarché gaangen.</button> (Ontem fui ao supermercado.)</li></ul>
+<p>Note a inversão: quando <b>Moies</b> ou <b>Owes</b> abre a frase, o verbo vem logo depois e o sujeito vai para a 3ª posição.</p>`,
+      vocab:[["Ech stinn all Moien um sechs Auer op.","Eu me levanto todo dia às seis horas."],["Ech huelen de Bus an d'Stad.","Pego o ônibus para o centro."],["Moies drénken ech e Kaffi.","De manhã eu tomo um café."],["Owes kachen ech mat menger Famill.","À noite cozinho com a minha família."],["Gëschter sinn ech an de Supermarché gaangen.","Ontem fui ao supermercado."]]},
+    { id:"a2-7", icon:"💪", title:"Verbos modais",
+      notes:`<p>Os verbos modais ficam na 2ª posição e mandam o outro verbo, no infinitivo, para o fim da frase: <button class="say" data-say="Ech kann haut net kommen.">Ech kann haut net kommen.</button></p>
+<ul><li><b>kënnen</b> (poder, saber): ech kann, du kanns, hie kann</li>
+<li><b>wëllen</b> (querer): ech wëll, du wëlls, hie wëll</li>
+<li><b>mussen</b> (ter de): ech muss, du muss, hie muss</li>
+<li><b>dierfen</b> (ter permissão): ech däerf, du däerfs, hien däerf</li>
+<li><b>sollen</b> (dever): ech soll, du solls, hie soll</li></ul>`,
+      vocab:[["Ech kann haut net kommen.","Não posso vir hoje."],["Ech muss muer schaffen.","Tenho que trabalhar amanhã."],["Wëlls du mat an de Kino goen?","Você quer ir ao cinema comigo?"],["Hei däerf een net fëmmen.","Aqui não se pode fumar."],["Du solls méi Waasser drénken.","Você deve beber mais água."],["Kanns du Lëtzebuergesch schwätzen?","Você sabe falar luxemburguês?"]]},
+    { id:"a2-8", icon:"✂️", title:"Verbos separáveis",
+      notes:`<p>Muitos verbos têm um prefixo que se separa e vai para o fim da frase: <b>opstoen</b> → <i>ech stinn ... op</i>, <b>ufänken</b> → <i>et fänkt ... un</i>, <b>uruffen</b> → <i>ech ruffen dech ... un</i>.</p>
+<p>No Perfekt o prefixo volta a se juntar ao particípio: <button class="say" data-say="Ech sinn um sechs Auer opgestan.">Ech sinn um sechs Auer opgestan.</button></p>`,
+      vocab:[["De Cours fänkt um néng Auer un.","A aula começa às nove horas."],["Ech ruffen dech muer un.","Eu te ligo amanhã."],["Maach d'Fënster op, wann ech gelift.","Abra a janela, por favor."],["Maach d'Dier zou!","Feche a porta!"],["Ech sinn um sechs Auer opgestan.","Levantei-me às seis horas."],["Wéini kënns du heem?","Quando você volta para casa?"]]},
+    { id:"a2-9", icon:"🫀", title:"O corpo",
+      notes:`<p>Para dizer que algo dói: <b>... deet wéi</b>. <button class="say" data-say="Mäi Kapp deet wéi.">Mäi Kapp deet wéi.</button> Repare na regra do n: <i>mäin</i> vira <b>mäi</b> antes de K.</p>
+<p>Também se usa a palavra composta com <b>-wéi</b>: <i>Kappwéi</i> (dor de cabeça), <i>Bauchwéi</i> (dor de barriga).</p>`,
+      vocab:[["de Kapp","a cabeça"],["d'Hand","a mão"],["de Fouss","o pé"],["d'Aen","os olhos"],["d'Nues","o nariz"],["de Mond","a boca"],["de Bauch","a barriga"],["de Réck","as costas"],["Mäi Kapp deet wéi.","Minha cabeça dói."],["Ech hu Bauchwéi.","Estou com dor de barriga."]]},
+    { id:"a2-10", icon:"🚆", title:"Transporte",
+      notes:`<p>Desde 2020 o transporte público em ônibus, trem e bonde é gratuito em todo o Luxemburgo, exceto a primeira classe do trem.</p>
+<p>Para dizer como você vai, use <b>mam</b> (mat dem): <button class="say" data-say="Ech fuere mam Zuch op Esch.">Ech fuere mam Zuch op Esch.</button></p>`,
+      vocab:[["den Zuch","o trem"],["de Bus","o ônibus"],["den Tram","o bonde"],["d'Gare","a estação de trem"],["de Vëlo","a bicicleta"],["Ech fuere mam Zuch op Esch.","Vou de trem para Esch."],["Wéini fiert den nächsten Zuch?","Quando sai o próximo trem?"],["Wou hält de Bus?","Onde o ônibus para?"],["Den ëffentlechen Transport ass gratis.","O transporte público é gratuito."]]}
+  ]},
+  { level:"B1", name:"Intermediário", color:"#00a3e0", desc:"Trabalho, saúde, condicional, conectores, clima, dativo, adjetivos, sentimentos e Imperfekt.", units:[
+    { id:"b1-1", icon:"💼", title:"Trabalho",
+      notes:`<p><b>Verbo na 2ª posição (V2):</b> numa frase principal, o verbo conjugado fica sempre em segundo lugar. Se a frase começa com outra coisa, o sujeito vem depois do verbo: <button class="say" data-say="Muer schaffen ech net.">Muer schaffen ech net.</button> (amanhã não trabalho).</p>
+<p>No trabalho é comum alternar entre luxemburguês, francês e alemão. Palavras como <b>Rendez-vous</b> e <b>Chef</b> vêm do francês.</p>`,
+      vocab:[["d'Aarbecht","o trabalho"],["schaffen","trabalhar"],["de Kolleeg","o colega"],["de Chef","o chefe"],["d'Pai","o salário"],["de Büro","o escritório"],["Ech sichen eng Aarbecht.","Procuro um emprego."],["Ech schaffen als Infirmière.","Trabalho como enfermeira."],["Ech hunn e Rendez-vous um néng Auer.","Tenho um compromisso às nove."]]},
+    { id:"b1-2", icon:"🩺", title:"Saúde",
+      notes:`<p><b>wéidoen</b> (doer) é um verbo separável: <button class="say" data-say="Mäi Kapp deet wéi.">Mäi Kapp deet wéi.</button></p>
+<p>Regra do N de novo: <b>Ech si krank</b> (o "n" cai antes de "k").</p>
+<p>Emergência em Luxemburgo: <b>112</b>.</p>`,
+      vocab:[["Ech si krank.","Estou doente."],["Mäi Kapp deet wéi.","Minha cabeça dói."],["Ech hu Féiwer.","Estou com febre."],["den Dokter","o médico"],["d'Medikament","o remédio"],["Ech brauch e Rendez-vous beim Dokter.","Preciso de uma consulta médica."],["Gutt Besserung!","Melhoras!"]]},
+    { id:"b1-3", icon:"💭", title:"Condicional",
+      notes:`<p>Condicional = <b>géif</b> + infinitivo no fim: <button class="say" data-say="Ech géif gär reesen.">Ech géif gär reesen.</button></p>
+<p>Alguns verbos têm forma própria: <b>hätt</b> (teria), <b>wier</b> (seria), <b>kéint</b> (poderia). Na 2ª pessoa: <b>Kéins du ...?</b></p>
+<div class="table-wrap"><table><tr><th>ech</th><th>du</th><th>hien/hatt</th><th>mir</th><th>dir</th><th>si</th></tr><tr><td>géif</td><td>géifs</td><td>géif</td><td>géifen</td><td>géift</td><td>géifen</td></tr></table></div>`,
+      vocab:[["Ech géif gär reesen.","Eu gostaria de viajar."],["Wann ech Zäit hätt, géif ech méi liesen.","Se eu tivesse tempo, leria mais."],["Kéins du mer hëllefen?","Você poderia me ajudar?"],["Dat wier flott.","Isso seria legal."],["Ech hätt léiwer Téi.","Eu preferiria chá."]]},
+    { id:"b1-4", icon:"🔗", title:"Conectores",
+      notes:`<p><b>well</b> (porque) e <b>datt</b> (que) abrem orações subordinadas, e nelas o verbo vai para o <b>fim</b>: <button class="say" data-say="well ech hei wunnen">... well ech hei wunnen</button>.</p>
+<p><b>awer</b> (mas) e <b>oder</b> (ou) não mudam a ordem. Com <b>dofir</b> (por isso) e <b>trotzdeem</b> (mesmo assim) o verbo vem logo depois, pela regra V2.</p>`,
+      vocab:[["well","porque (verbo no fim)"],["datt","que (verbo no fim)"],["awer","mas"],["oder","ou"],["dofir","por isso"],["trotzdeem","mesmo assim"],["Ech léiere Lëtzebuergesch, well ech hei wunnen.","Aprendo luxemburguês porque moro aqui."],["Ech mengen, datt et reent.","Acho que está chovendo."]]},
+    { id:"b1-5", icon:"☁️", title:"Clima",
+      notes:`<p>Para falar do tempo usa-se o pronome impessoal <b>et</b>: <button class="say" data-say="Et reent.">Et reent.</button> / <button class="say" data-say="Et ass kal.">Et ass kal.</button></p>`,
+      vocab:[["Et reent.","Está chovendo."],["D'Sonn schéngt.","O sol está brilhando."],["Et ass kal.","Está frio."],["Et ass waarm.","Está quente."],["de Wand","o vento"],["de Schnéi","a neve"],["de Reen","a chuva"],["Wéi ass d'Wieder?","Como está o tempo?"]]},
+    { id:"b1-6", icon:"🎧", title:"Diálogo: no médico",
+      notes:`<p>Uma consulta médica comum. O médico usa <b>Dir</b> e <b>Iech</b>, a forma educada.</p>
+<ul><li><button class="say" data-say="Wat feelt Iech?">Wat feelt Iech?</button> (O que o senhor está sentindo?)</li>
+<li><button class="say" data-say="Ech hu Kappwéi an ech hu Féiwer.">Ech hu Kappwéi an ech hu Féiwer.</button> (Estou com dor de cabeça e febre.)</li>
+<li><button class="say" data-say="Zënter wéini?">Zënter wéini?</button> (Desde quando?)</li>
+<li><button class="say" data-say="Zënter zwee Deeg.">Zënter zwee Deeg.</button> (Há dois dias.)</li>
+<li><button class="say" data-say="Ech schreiwen Iech e Rezept.">Ech schreiwen Iech e Rezept.</button> (Vou lhe passar uma receita.)</li>
+<li><button class="say" data-say="Dir sollt e puer Deeg doheem bleiwen.">Dir sollt e puer Deeg doheem bleiwen.</button> (O senhor deveria ficar alguns dias em casa.)</li></ul>`,
+      vocab:[["Wat feelt Iech?","O que o senhor está sentindo?"],["Ech hu Kappwéi.","Estou com dor de cabeça."],["Ech hu Féiwer.","Estou com febre."],["Zënter wéini?","Desde quando?"],["Zënter zwee Deeg.","Há dois dias."],["Ech schreiwen Iech e Rezept.","Vou lhe passar uma receita."],["Dir sollt e puer Deeg doheem bleiwen.","O senhor deveria ficar alguns dias em casa."]]},
+    { id:"b1-7", icon:"🎁", title:"Dativo e pronomes",
+      notes:`<p>O luxemburguês falado não usa genitivo; o dativo faz esse papel e aparece depois de <b>mat, vun, bei, an, op</b>. Artigos no dativo: <b>dem</b> (masculino e neutro), <b>der</b> (feminino), <b>den</b> (plural). <i>mat dem</i> vira <b>mam</b>: <button class="say" data-say="Ech fuere mam Bus.">Ech fuere mam Bus.</button></p>
+<p>Pronomes no dativo: mir, dir, him, hir, eis, iech, hinnen. Sem ênfase, <b>mir</b> e <b>dir</b> viram <b>mer</b> e <b>der</b>.</p>`,
+      vocab:[["Ech fuere mam Bus.","Vou de ônibus."],["Ech wunnen an der Stad.","Moro na cidade."],["Ech hëllefen der Fra.","Eu ajudo a mulher."],["Kanns du mer hëllefen?","Você pode me ajudar?"],["Dat gefält mer.","Gosto disso."],["Ech ginn him d'Buch.","Eu dou o livro a ele."],["Mir schreiwen hinnen e Bréif.","Nós escrevemos uma carta para eles."]]},
+    { id:"b1-8", icon:"🎨", title:"Adjetivos e comparação",
+      notes:`<p>Depois do verbo o adjetivo não muda: <button class="say" data-say="D'Haus ass grouss.">D'Haus ass grouss.</button> Antes do substantivo ele concorda com o gênero: <i>e klengen Hond</i> (masculino), <i>eng kleng Kaz</i> (feminino), <i>e klengt Kand</i> (neutro).</p>
+<p>Comparativo com <b>méi ... wéi</b> e superlativo com <b>am ...sten</b>: <button class="say" data-say="Lëtzebuerg ass méi kleng wéi Portugal.">Lëtzebuerg ass méi kleng wéi Portugal.</button></p>`,
+      vocab:[["D'Haus ass grouss.","A casa é grande."],["e klengen Hond","um cão pequeno"],["eng kleng Kaz","uma gata pequena"],["e klengt Kand","uma criança pequena"],["Lëtzebuerg ass méi kleng wéi Portugal.","Luxemburgo é menor que Portugal."],["Dat ass am beschten.","Isso é o melhor."],["Hien ass méi al wéi ech.","Ele é mais velho que eu."]]},
+    { id:"b1-9", icon:"💛", title:"Sentimentos",
+      notes:`<p>A maioria dos sentimentos usa <b>sinn</b> + adjetivo: <button class="say" data-say="Ech si frou.">Ech si frou.</button> Medo usa <b>hunn</b>: <button class="say" data-say="Ech hunn Angscht.">Ech hunn Angscht.</button></p>
+<p>Verbos reflexivos com <b>mech</b> e <b>mer</b>: <i>sech freeën</i> (ficar contente), <i>sech Suergen maachen</i> (preocupar-se).</p>`,
+      vocab:[["frou","feliz"],["traureg","triste"],["rosen","zangado"],["nervös","nervoso"],["Ech si frou.","Estou feliz."],["Hien ass traureg.","Ele está triste."],["Ech hunn Angscht.","Estou com medo."],["Ech freeë mech.","Fico contente."],["Ech maache mer Suergen.","Estou preocupado."]]},
+    { id:"b1-10", icon:"⏳", title:"Pretérito (Imperfekt)",
+      notes:`<p>Na fala o passado normal é o Perfekt. Alguns verbos muito frequentes preferem o Imperfekt:</p>
+<ul><li><b>sinn</b> → ech war, du wars, hie war, mir waren</li>
+<li><b>hunn</b> → ech hat, du has, hien hat, mir haten</li>
+<li><b>ginn</b> (haver) → et gouf</li>
+<li><b>kënnen</b> → ech konnt · <b>wëllen</b> → ech wollt · <b>mussen</b> → ech misst · <b>wëssen</b> → ech wousst</li></ul>`,
+      vocab:[["Ech war gëschter krank.","Ontem eu estava doente."],["Mir haten e schéine Weekend.","Tivemos um fim de semana bonito."],["Hie konnt net kommen.","Ele não pôde vir."],["Ech wousst dat net.","Eu não sabia disso."],["Et gouf vill Leit.","Havia muita gente."],["Ech wollt just Moien soen.","Eu só queria dizer olá."]]}
+  ]},
+  { level:"B2", name:"Intermediário superior", color:"#8b5cf6", desc:"Opiniões, cultura, voz passiva, orações relativas, hipóteses, moradia e cartas formais.", units:[
+    { id:"b2-1", icon:"🗣️", title:"Dar opinião",
+      notes:`<p><b>obwuel</b> (embora) também manda o verbo para o fim. <b>Menger Meenung no</b> (na minha opinião) ocupa a 1ª posição, então o verbo vem logo em seguida: <i>Menger Meenung no <b>ass</b> dat ...</i></p>`,
+      vocab:[["Menger Meenung no ...","Na minha opinião ..."],["Ech sinn d'accord.","Concordo."],["Ech sinn net domat d'accord.","Não concordo com isso."],["Engersäits ..., anerersäits ...","Por um lado ..., por outro ..."],["obwuel","embora"],["Et kënnt drop un.","Depende."],["Dat stëmmt.","Isso é verdade."],["Dat gesinn ech anescht.","Vejo isso de outra forma."]]},
+    { id:"b2-2", icon:"🇱🇺", title:"Cultura",
+      notes:`<p>O <b>Nationalfeierdag</b> (Dia Nacional) é em 23 de junho. A <b>Schueberfouer</b>, grande feira na capital entre agosto e setembro, existe desde 1340.</p>
+<p>O lema nacional <b>Mir wëlle bleiwe wat mir sinn</b> resume a importância da língua para a identidade do país.</p>`,
+      vocab:[["den Nationalfeierdag","o Dia Nacional (23 de junho)"],["d'Schueberfouer","a grande feira do fim do verão"],["d'Éimaischen","a festa da segunda-feira de Páscoa"],["de Buergbrennen","a fogueira tradicional da Quaresma"],["Mir wëlle bleiwe wat mir sinn.","Queremos continuar sendo o que somos."],["Ons Heemecht","\"Nossa Pátria\", o hino nacional"],["de Kachkéis","o queijo cozido cremoso típico"],["d'Bouneschlupp","a sopa típica de vagem"]]},
+    { id:"b2-3", icon:"📰", title:"Passiva e notícias",
+      notes:`<p>Voz passiva = <b>ginn</b> + particípio: <button class="say" data-say="D'Strooss gëtt gebaut.">D'Strooss gëtt gebaut.</button> No passado: <b>gouf</b> + particípio.</p>
+<p>Para praticar a compreensão, leia e ouça notícias em luxemburguês na <a href="https://www.rtl.lu" target="_blank" rel="noopener noreferrer">RTL.lu</a>.</p>`,
+      vocab:[["D'Strooss gëtt gebaut.","A rua está sendo construída."],["D'Gesetz gouf gestëmmt.","A lei foi votada."],["d'Zeitung","o jornal"],["d'Noriichten","as notícias"],["d'Regierung","o governo"],["d'Chamber","a Câmara dos Deputados"],["d'Walen","as eleições"]]},
+    { id:"b2-4", icon:"🧩", title:"Orações relativas",
+      notes:`<p>Pronomes relativos: <b>deen</b> (masc.), <b>déi</b> (fem. e plural), <b>dat</b> (neutro). O verbo vai para o fim da oração relativa.</p>
+<p><b>ob</b> = "se" em perguntas indiretas: <button class="say" data-say="Ech weess net, ob hie kënnt.">Ech weess net, ob hie kënnt.</button></p>`,
+      vocab:[["De Mann, deen do steet, ass mäi Noper.","O homem que está ali é o meu vizinho."],["D'Fra, déi ech kennen, schafft hei.","A mulher que eu conheço trabalha aqui."],["Dat Buch, dat ech liesen, ass spannend.","O livro que estou lendo é empolgante."],["Ech weess net, ob hie kënnt.","Não sei se ele vem."]]},
+    { id:"b2-5", icon:"🤔", title:"Hipóteses (conjuntivo II)",
+      notes:`<p>Para hipóteses e desejos usa-se o conjuntivo II: <b>wier</b> (seria/estaria), <b>hätt</b> (teria) e <b>géif</b> + infinitivo para os outros verbos.</p>
+<p>Com <b>wann</b> (se) o verbo vai para o fim da oração: <button class="say" data-say="Wann ech Zäit hätt, géif ech reesen.">Wann ech Zäit hätt, géif ech reesen.</button></p>
+<p>Para o passado use <b>hätt</b> ou <b>wier</b> + particípio: <button class="say" data-say="Wann ech dat gewosst hätt, wier ech komm.">Wann ech dat gewosst hätt, wier ech komm.</button></p>`,
+      vocab:[["Wann ech Zäit hätt, géif ech reesen.","Se eu tivesse tempo, viajaria."],["Wann ech räich wier, géif ech en Haus kafen.","Se eu fosse rico, compraria uma casa."],["Wann ech dat gewosst hätt, wier ech komm.","Se eu soubesse disso, teria vindo."],["Ech géif léiwer doheem bleiwen.","Eu preferiria ficar em casa."],["Kéints du mer hëllefen?","Você poderia me ajudar?"],["Ech hätt gär méi Zäit.","Eu gostaria de ter mais tempo."],["Dat wier flott!","Isso seria ótimo!"]]},
+    { id:"b2-6", icon:"🔑", title:"Moradia",
+      notes:`<p>Diálogo numa visita a um apartamento:</p>
+<ul><li><button class="say" data-say="Ech sichen eng Wunneng mat zwou Schlofkummeren.">Ech sichen eng Wunneng mat zwou Schlofkummeren.</button> (Procuro um apartamento com dois quartos.)</li>
+<li><button class="say" data-say="Wéi héich ass de Loyer?">Wéi héich ass de Loyer?</button> (Qual é o valor do aluguel?)</li>
+<li><button class="say" data-say="Sinn d'Chargen abegraff?">Sinn d'Chargen abegraff?</button> (As despesas estão incluídas?)</li></ul>
+<p>No Luxemburgo o vocabulário de aluguel vem muito do francês: <b>de Loyer</b>, <b>d'Chargen</b>, <b>d'Garantie</b>.</p>`,
+      vocab:[["d'Wunneng","o apartamento"],["de Loyer","o aluguel"],["d'Chargen","as despesas (condomínio, água, aquecimento)"],["d'Garantie","a caução"],["de Proprietär","o proprietário"],["Ech sichen eng Wunneng.","Estou procurando um apartamento."],["Wéi héich ass de Loyer?","Qual é o valor do aluguel?"],["Ech plënneren nächste Mount.","Eu me mudo no mês que vem."]]},
+    { id:"b2-7", icon:"✉️", title:"Cartas e e-mails formais",
+      notes:`<p>Abertura: <b>Léif Dammen an Hären</b> quando você não sabe quem vai ler, ou <b>Léif Madame ...</b> / <b>Léiwen Här ...</b>. Fecho: <b>Mat beschte Gréiss</b>.</p>
+<p>Em textos formais use sempre <b>Dir</b>, <b>Iech</b> e <b>Är</b>, com maiúscula.</p>`,
+      vocab:[["Léif Dammen an Hären,","Prezados senhores e senhoras,"],["Mat beschte Gréiss","Atenciosamente"],["Ech schreiwen Iech wéinst ...","Escrevo-lhe por causa de ..."],["Ech bedanke mech fir Är Äntwert.","Agradeço a sua resposta."],["Kéint Dir mer Bescheed soen?","O senhor poderia me avisar?"],["Ech freeë mech op Är Äntwert.","Aguardo a sua resposta."],["de Rendez-vous","o horário marcado / a consulta"],["d'Rechnung","a fatura"]]},
+    { id:"b2-8", icon:"📖", title:"Leitura: o Luxemburgo hoje",
+      notes:`<p>Texto curto sobre a sociedade luxemburguesa. Leia primeiro sem a tradução e veja quanto você entende.</p>
+<ul><li><button class="say" data-say="Zu Lëtzebuerg liewe Leit aus méi wéi 170 Länner.">Zu Lëtzebuerg liewe Leit aus méi wéi 170 Länner.</button> (No Luxemburgo vivem pessoas de mais de 170 países.)</li>
+<li><button class="say" data-say="Bal d'Hallschent vun der Bevëlkerung huet keng Lëtzebuerger Nationalitéit.">Bal d'Hallschent vun der Bevëlkerung huet keng Lëtzebuerger Nationalitéit.</button> (Quase metade da população não tem nacionalidade luxemburguesa.)</li>
+<li><button class="say" data-say="All Dag kommen iwwer 200.000 Grenzgänger an d'Land schaffen.">All Dag kommen iwwer 200.000 Grenzgänger an d'Land schaffen.</button> (Todo dia mais de 200 mil trabalhadores fronteiriços vêm trabalhar no país.)</li>
+<li><button class="say" data-say="Vill Leit schwätzen am Alldag dräi oder véier Sproochen.">Vill Leit schwätzen am Alldag dräi oder véier Sproochen.</button> (Muitas pessoas falam três ou quatro línguas no dia a dia.)</li></ul>
+<p>A comunidade portuguesa é a maior comunidade estrangeira do país, então você vai ouvir português na rua também.</p>`,
+      vocab:[["Zu Lëtzebuerg liewe Leit aus méi wéi 170 Länner.","No Luxemburgo vivem pessoas de mais de 170 países."],["d'Bevëlkerung","a população"],["de Grenzgänger","o trabalhador fronteiriço"],["am Alldag","no dia a dia"],["Vill Leit schwätzen dräi oder véier Sproochen.","Muitas pessoas falam três ou quatro línguas."]]},
+    { id:"b2-9", icon:"🏛️", title:"Política e sociedade",
+      notes:`<p>O Luxemburgo é uma monarquia constitucional. O <b>Groussherzog</b> (grão-duque) é o chefe de Estado. O parlamento se chama <b>Chamber</b> e o governo, <b>Regierung</b>.</p>
+<p>Cada município (<b>Gemeng</b>) tem um <b>Buergermeeschter</b>. Estrangeiros residentes podem votar nas eleições municipais depois de se inscrever. Esse vocabulário também cai na parte de cidadania da naturalização.</p>`,
+      vocab:[["de Groussherzog","o grão-duque"],["d'Chamber","o parlamento"],["d'Regierung","o governo"],["de Premierminister","o primeiro-ministro"],["d'Gemeng","o município"],["de Buergermeeschter","o prefeito"],["d'Walen","as eleições"],["De Groussherzog ass de Staatschef.","O grão-duque é o chefe de Estado."]]}
+  ]},
+  { level:"C1", name:"Avançado", color:"#ef3340", desc:"Discurso indireto, expressões naturais, regra do n, registro formal, empréstimos, cidadania e Sproochentest.", units:[
+    { id:"c1-1", icon:"📜", title:"Discurso indireto",
+      notes:`<p>Para relatar o que alguém disse, usa-se o conjuntivo II: <b>wier</b>, <b>hätt</b>, <b>géif</b> + infinitivo.</p>
+<p><b>laut</b> (segundo) pede dativo: <b>laut der Regierung</b>.</p>`,
+      vocab:[["Hie sot, hie wier krank.","Ele disse que estava doente."],["Si soten, si hätte keng Zäit.","Eles disseram que não tinham tempo."],["Et gëtt gesot, datt ...","Diz-se que ..."],["Laut der Regierung ...","Segundo o governo ..."]]},
+    { id:"c1-2", icon:"💬", title:"Expressões naturais",
+      notes:`<p>Estas expressões aparecem o tempo todo na fala e deixam o seu luxemburguês mais natural. Use-as no começo da frase, lembrando que o verbo vem logo depois.</p>`,
+      vocab:[["Am Fong","No fundo / Na verdade"],["Iwwregens","Aliás / A propósito"],["Op alle Fall","De qualquer forma"],["Sou wäit ech weess","Até onde eu sei"],["Ouni Zweiwel","Sem dúvida"],["Et deet mer leed.","Sinto muito."],["Kee Problem!","Sem problema!"],["Mir gesinn eis!","A gente se vê!"]]},
+    { id:"c1-3", icon:"🏛️", title:"Cidadania",
+      notes:`<p>Para obter a nacionalidade luxemburguesa existe o <b>Sproochentest</b>, que pelas regras atuais exige nível A2 na fala e B1 na compreensão oral. Confira sempre as regras oficiais, porque podem mudar.</p>
+<p>Na <b>Gemeng</b> (comuna) você faz o registro de residência.</p>`,
+      vocab:[["d'Gemeng","a comuna / prefeitura"],["d'Nationalitéit","a nacionalidade"],["de Sproochentest","o teste de língua para a nacionalidade"],["d'Integratioun","a integração"],["d'Ëmwelt","o meio ambiente"],["d'Gesellschaft","a sociedade"],["Ech wëll mech an der Gemeng umellen.","Quero me registrar na comuna."],["De Formulaire muss ausgefëllt ginn.","O formulário precisa ser preenchido."]]},
+    { id:"c1-4", icon:"🔤", title:"Regra do n",
+      notes:`<p>A <b>regra do n</b> (Eifeler Regel) é típica do luxemburguês. O <b>-n</b> final cai antes de consoante, mas fica antes de vogal e antes de <b>n, d, t, z, h</b>.</p>
+<p>Compare <button class="say" data-say="Gudde Moien">Gudde Moien</button> e <button class="say" data-say="Gudden Owend">Gudden Owend</button>. A regra também vale na escrita.</p>`,
+      vocab:[["Gudde Moien","Bom dia (o n cai antes de M)"],["Gudden Owend","Boa noite (o n fica antes de vogal)"],["de Mann","o homem (den → de antes de M)"],["den Hond","o cão (o n fica antes de h)"],["Mir fuere muer.","Nós vamos amanhã (fueren → fuere)."],["Si kommen haut.","Eles vêm hoje (o n fica antes de h)."],["Ech ginn an d'Stad.","Vou ao centro da cidade."],["Mir wëlle bleiwe wat mir sinn.","Queremos continuar sendo o que somos."]]},
+    { id:"c1-5", icon:"🎓", title:"Registro formal e argumentação",
+      notes:`<p>Em textos e apresentações formais, estes conectores organizam o argumento. O verbo conjugado continua na 2ª posição: <i>Doriwwer eraus <b>muss</b> een ...</i></p>`,
+      vocab:[["Doriwwer eraus","Além disso"],["Am Allgemengen","Em geral"],["Am Géigesaz zu ...","Ao contrário de ..."],["Doduerch","Dessa forma / Por isso"],["Domat wëll ech soen, datt ...","Com isso quero dizer que ..."],["Et ass wichteg ze betounen, datt ...","É importante ressaltar que ..."],["Zesummegefaasst","Em resumo"],["Schlussendlech","Por fim"]]},
+    { id:"c1-6", icon:"🥖", title:"Empréstimos do francês",
+      notes:`<p>O luxemburguês tem base germânica, mas usa muitas palavras francesas com pronúncia local. Para quem fala português elas são fáceis de reconhecer.</p>`,
+      vocab:[["de Vëlo","a bicicleta"],["de Bic","a caneta"],["de GSM","o celular"],["de Camion","o caminhão"],["de Coiffeur","o cabeleireiro"],["den Trottoir","a calçada"],["d'Pompjeeën","os bombeiros"],["de Garage","a garagem / a oficina"]]},
+    { id:"c1-7", icon:"📝", title:"Treino para o Sproochentest",
+      notes:`<p>O <b>Sproochentest</b> é aplicado pelo Institut national des langues Luxembourg (INL). Ele tem uma parte oral, com conversa sobre você e descrição de uma imagem, e uma parte de compreensão auditiva. Pelas regras atuais, a fala exige A2 e a compreensão oral exige B1. Confira regras e datas no site oficial do INL antes de se inscrever.</p>
+<p>Prepare respostas curtas sobre onde você mora, seu trabalho, sua família, seu tempo livre e por que quer a nacionalidade. Treine em voz alta com as frases abaixo.</p>`,
+      vocab:[["Ech wunnen zënter fënnef Joer zu Lëtzebuerg.","Moro no Luxemburgo há cinco anos."],["Ech schaffen als Infirmière.","Trabalho como enfermeira."],["A menger Fräizäit liesen ech gär.","No meu tempo livre gosto de ler."],["Op dem Bild gesinn ech eng Famill.","Na imagem vejo uma família."],["Kënnt Dir dat widderhuelen, wann ech gelift?","Pode repetir, por favor?"],["Méi lues, wann ech gelift.","Mais devagar, por favor."],["Ech hunn dat net verstanen.","Não entendi isso."],["Ech wëll Lëtzebuerger ginn, well ech hei doheem sinn.","Quero ser luxemburguês porque aqui é a minha casa."]]},
+    { id:"c1-8", icon:"📖", title:"Leitura: língua e identidade",
+      notes:`<p>Texto de nível C1 sobre a situação da língua. Depois de ler, resuma o texto em voz alta usando os conectores da unidade "Registro formal".</p>
+<ul><li><button class="say" data-say="D'Gesetz vun 1984 huet d'Lëtzebuergescht als Nationalsprooch unerkannt.">D'Gesetz vun 1984 huet d'Lëtzebuergescht als Nationalsprooch unerkannt.</button> (A lei de 1984 reconheceu o luxemburguês como língua nacional.)</li>
+<li><button class="say" data-say="Trotzdeem gi Gesetzer bis haut op Franséisch geschriwwen.">Trotzdeem gi Gesetzer bis haut op Franséisch geschriwwen.</button> (Mesmo assim, as leis ainda hoje são escritas em francês.)</li>
+<li><button class="say" data-say="Zënter 2018 gëtt et e Kommissär fir d'Lëtzebuerger Sprooch.">Zënter 2018 gëtt et e Kommissär fir d'Lëtzebuerger Sprooch.</button> (Desde 2018 existe um comissário para a língua luxemburguesa.)</li>
+<li><button class="say" data-say="Ëmmer méi Auslänner léiere Lëtzebuergesch, fir sech besser z'integréieren.">Ëmmer méi Auslänner léiere Lëtzebuergesch, fir sech besser z'integréieren.</button> (Cada vez mais estrangeiros aprendem luxemburguês para se integrar melhor.)</li></ul>`,
+      vocab:[["unerkennen","reconhecer"],["Trotzdeem","Mesmo assim"],["d'Nationalsprooch","a língua nacional"],["Ëmmer méi Auslänner léiere Lëtzebuergesch.","Cada vez mais estrangeiros aprendem luxemburguês."],["fir sech besser z'integréieren","para se integrar melhor"]]},
+    { id:"c1-9", icon:"🧂", title:"Partículas: mol, dach, jo",
+      notes:`<p>Os nativos usam pequenas partículas para dar tom à frase. Elas quase não se traduzem, mas deixam a fala natural.</p>
+<ul><li><b>mol</b> suaviza um pedido: <button class="say" data-say="Komm mol hei!">Komm mol hei!</button></li>
+<li><b>dach</b> insiste ou contradiz: <button class="say" data-say="Dat weess du dach!">Dat weess du dach!</button></li>
+<li><b>jo</b> mostra que algo é óbvio ou surpreendente: <button class="say" data-say="Dat ass jo flott!">Dat ass jo flott!</button></li></ul>`,
+      vocab:[["Komm mol hei!","Vem cá um instante!"],["Kanns du mer mol hëllefen?","Você pode me dar uma ajudinha?"],["Dat weess du dach!","Mas você sabe disso!"],["Maach dach mol!","Vai, faz logo!"],["Dat ass jo flott!","Que legal!"],["Du bass jo do!","Ah, você está aí!"]]}
+  ]}
+];
+
+const ALL = [];
+COURSE.forEach(l => l.units.forEach(u => ALL.push({ ...u, level:l.level, color:l.color })));
+
+const PRON = [
+  ["ë","\"e\" fraco e neutro","Lëtzebuerg"],["é","\"ê\" fechado","Méindeg"],["ä","\"é\" aberto","Täsch"],
+  ["ee","\"ê\" longo","zwee"],["äi","como \"ai\"","mäi"],["éi","como \"êi\"","véier"],
+  ["ou","como \"ôu\"","Bouneschlupp"],["ue","ditongo \"u-a\"","Nuecht"],["ie","ditongo \"i-a\"","Wieder"],
+  ["ch","depois de e/i/ä/ë: chiado suave; depois de a/o/u: gutural","Ech"],
+  ["w","depois de consoante soa como \"u\"","Schwëster"],["s","no início, antes de vogal, soa como \"z\"","Sonndeg"],
+  ["-eg","no final soa como \"-ech\"","Freideg"],["z","como \"ts\"","Zäit"],["v","como \"f\" em palavras nativas","villmools"],["j","como o \"i\" de \"iate\"","jo"]
+];
+
+const PRAISE = ["Isso aí! 🎉","Perfekt! ✨","Super! 💪","Ganz gutt! 👏","Excelente! 🌟"];
+
+/* ================= UTILITÁRIOS ================= */
+const $ = (s, r = document) => r.querySelector(s);
+function h(tag, attrs, ...kids){
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})){
+    if (v == null || v === false) continue;
+    if (k === "class") el.className = v;
+    else if (k === "html") el.innerHTML = v;
+    else if (k === "style") el.style.cssText = v;
+    else if (k.startsWith("on") && typeof v === "function") el.addEventListener(k.slice(2), v);
+    else el.setAttribute(k, v === true ? "" : v);
+  }
+  for (const c of kids.flat()){
+    if (c == null || c === false) continue;
+    el.append(c.nodeType ? c : document.createTextNode(String(c)));
+  }
+  return el;
+}
+function shuffle(a){ for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const norm = s => s.toLowerCase().replace(/[’`´]/g, "'").replace(/[.,!?;:"«»()…]/g, " ").replace(/\s+/g, " ").trim();
+const strip = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+function dayStr(offset = 0){
+  const d = new Date(); d.setDate(d.getDate() + offset);
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+
+/* ================= ESTADO ================= */
+const STORE = "moien-lb-v1";
+const defaults = () => ({ xp:0, streak:0, lastDay:null, done:{}, srs:{}, voice:"", speaker:"doreen", rate:0.85, theme:"dark", goal:30, unlockAll:false, today:{ date:"", xp:0 } });
+function load(){
+  try { const s = JSON.parse(localStorage.getItem(STORE)); return s && typeof s === "object" ? { ...defaults(), ...s } : defaults(); }
+  catch { return defaults(); }
+}
+function save(){ try { localStorage.setItem(STORE, JSON.stringify(state)); } catch { /* armazenamento indisponível */ } }
+let state = load();
+
+function rollToday(){ const t = dayStr(); if (!state.today || state.today.date !== t) state.today = { date:t, xp:0 }; }
+function addXP(n){ rollToday(); state.xp += n; state.today.xp += n; }
+function bumpStreak(){
+  const t = dayStr();
+  if (state.lastDay === t) return;
+  state.streak = state.lastDay === dayStr(-1) ? state.streak + 1 : 1;
+  state.lastDay = t;
+}
+const effectiveStreak = () => (state.lastDay === dayStr() || state.lastDay === dayStr(-1)) ? state.streak : 0;
+const isUnlocked = gi => state.unlockAll || gi === 0 || !!state.done[ALL[gi - 1].id];
+function nextUnitIndex(){ for (let i = 0; i < ALL.length; i++){ if (isUnlocked(i) && !state.done[ALL[i].id]) return i; } return -1; }
+function getItem(key){
+  const [uid, idx] = key.split("|");
+  const u = ALL.find(x => x.id === uid);
+  const v = u && u.vocab[Number(idx)];
+  return v ? { lb:v[0], pt:v[1] } : null;
+}
+const dueKeys = () => Object.keys(state.srs).filter(k => state.srs[k].due <= Date.now() && getItem(k));
+
+function applyTheme(){ document.documentElement.dataset.theme = state.theme === "light" ? "light" : "dark"; }
+function updateStats(){
+  $("#st-streak").textContent = effectiveStreak();
+  $("#st-xp").textContent = state.xp;
+}
+let toastTimer;
+function toast(msg){
+  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+}
+
+/* ================= VOZ ================= */
+const hasTTS = "speechSynthesis" in window;
+function getVoices(){ return hasTTS ? speechSynthesis.getVoices() : []; }
+function pickVoice(){
+  const vs = getVoices();
+  return vs.find(v => v.name === state.voice) || vs.find(v => /^lb/i.test(v.lang)) || vs.find(v => /^de/i.test(v.lang)) || null;
+}
+let currentAudio = null;
+function audioManifest(){
+  const m = window.MOIEN_AUDIO;
+  return m && m.files && m.voices && Object.keys(m.voices).length ? m : null;
+}
+function currentSpeaker(m){ return m.voices[state.speaker] ? state.speaker : Object.keys(m.voices)[0]; }
+const cleanSay = t => String(t).replace(/\.\.\.|…/g, " ").trim();
+let exampleIndex = null;
+function examplesFor(lb){
+  const ex = window.MOIEN_EXAMPLES;
+  if (!ex || typeof ex !== "object") return [];
+  const key = cleanSay(lb).replace(/^[\s.,!?;:¿¡"«»()…]+|[\s.,!?;:¿¡"«»()…]+$/g, "");
+  if (!key || /\s/.test(key)) return [];
+  return Array.isArray(ex[key]) ? ex[key].filter(e => e && e.lb && e.id) : [];
+}
+function exampleFile(clean){
+  if (!exampleIndex){
+    exampleIndex = new Map();
+    const ex = window.MOIEN_EXAMPLES;
+    if (ex && typeof ex === "object"){
+      Object.values(ex).forEach(list => (Array.isArray(list) ? list : []).forEach(e => {
+        if (e && e.lb && e.id){ const k = cleanSay(e.lb); if (!exampleIndex.has(k)) exampleIndex.set(k, e.id); }
+      }));
+    }
+  }
+  const id = exampleIndex.get(clean);
+  return id ? `audio/lod/${id}.m4a` : null;
+}
+function ttsFile(clean){
+  const t = window.MOIEN_TTS;
+  if (!t || !t.files || typeof t.files !== "object") return null;
+  const id = t.files[clean.replace(/\s+/g, " ")];
+  return id ? `audio/piper/${id}.${t.ext || "wav"}` : null;
+}
+function audioFile(clean){
+  const m = audioManifest();
+  const id = m && m.files[clean];
+  if (!id) return exampleFile(clean) || ttsFile(clean);
+  const sp = currentSpeaker(m);
+  return `audio/${sp}/${id}.${m.voices[sp].ext || "mp3"}`;
+}
+function stopAudio(){
+  if (currentAudio){ currentAudio.pause(); currentAudio = null; }
+  if (hasTTS) speechSynthesis.cancel();
+}
+function speakTTS(clean, rate){
+  if (!hasTTS){ toast("Seu navegador não tem síntese de voz."); return; }
+  const u = new SpeechSynthesisUtterance(clean);
+  const v = pickVoice();
+  if (v){ u.voice = v; u.lang = v.lang; } else u.lang = "lb-LU";
+  u.rate = rate || state.rate;
+  speechSynthesis.speak(u);
+}
+function speak(text, rate){
+  const clean = String(text).replace(/\.\.\.|…/g, " ").trim();
+  if (!clean) return;
+  stopAudio();
+  const file = audioFile(clean);
+  if (!file){ speakTTS(clean, rate); return; }
+  const a = new Audio(file);
+  a.preservesPitch = true;
+  a.playbackRate = Math.min(1.2, Math.max(0.5, rate || state.rate));
+  currentAudio = a;
+  a.play().catch(err => {
+    if (err && err.name === "AbortError") return;
+    if (currentAudio === a){ currentAudio = null; speakTTS(clean, rate); }
+  });
+}
+function speakerField(status){
+  const m = audioManifest();
+  if (!m) return null;
+  const sel = h("select", { id:"speaker" },
+    Object.keys(m.voices).map(id => h("option", { value:id, selected:id === currentSpeaker(m) }, m.voices[id].label)));
+  sel.addEventListener("change", () => {
+    state.speaker = sel.value; save();
+    const s = voiceStatus(); status.className = `status ${s.cls}`; status.textContent = s.text;
+    speak("Moien, wéi geet et?");
+  });
+  return h("div", { class:"field" }, h("label", { for:"speaker" }, "Locutor (áudio gravado)"), sel);
+}
+function voiceStatus(){
+  const m = audioManifest();
+  if (m){
+    const sp = m.voices[currentSpeaker(m)];
+    return { cls:"ok", text:`✅ Áudio gravado ativo: ${sp.label}, ${Object.keys(m.files).length} palavras e frases. O que não tem gravação usa a voz do navegador.` };
+  }
+  const v = pickVoice();
+  if (!hasTTS) return { cls:"warn", text:"⚠️ Este navegador não tem síntese de voz. Use os links \"Nativo\" para ouvir falantes reais." };
+  if (v && /^lb/i.test(v.lang)) return { cls:"ok", text:`✅ Voz luxemburguesa ativa: ${v.name}` };
+  if (v) return { cls:"warn", text:`⚠️ Nenhuma voz luxemburguesa encontrada. Usando a voz alemã "${v.name}", que é só uma aproximação. No Microsoft Edge costumam aparecer vozes luxemburguesas online. Para ouvir nativos, use os links "Nativo".` };
+  return { cls:"warn", text:"⚠️ Nenhuma voz compatível encontrada. Use os links \"Nativo\" para ouvir falantes reais." };
+}
+
+/* ================= NAVEGAÇÃO ================= */
+const app = $("#app");
+let view = "home", curUnit = 0, lesson = null, rv = null, recorder = null;
+function go(v){
+  if (recorder && recorder.state === "recording") recorder.stop();
+  if (v !== "review") rv = null;
+  view = v; render();
+}
+function openUnit(gi){ curUnit = gi; go("unit"); }
+function render(){
+  document.body.classList.toggle("in-lesson", view === "lesson");
+  let el;
+  switch (view){
+    case "unit": el = renderUnit(); break;
+    case "lesson": el = renderLesson(); break;
+    case "review": el = renderReview(); break;
+    case "guide": el = renderGuide(); break;
+    case "settings": el = renderSettings(); break;
+    default: view = "home"; el = renderHome();
+  }
+  app.replaceChildren(el);
+  document.querySelectorAll(".dock button").forEach(b => b.classList.toggle("active", b.dataset.view === view || (view === "unit" && b.dataset.view === "home")));
+  updateStats();
+  window.scrollTo(0, 0);
+}
+
+/* ================= TRILHA ================= */
+function renderHome(){
+  rollToday();
+  const ni = nextUnitIndex(), due = dueKeys().length;
+  const pct = Math.min(100, Math.round(state.today.xp / state.goal * 100));
+  const wrap = h("div", { class:"view" },
+    h("section", { class:"hero glass glow" },
+      h("div", {},
+        h("p", { class:"eyebrow" }, "Português → Lëtzebuergesch · A1 → C1"),
+        h("h1", {}, "Moien! ", h("span", { class:"grad" }, "Vamos falar luxemburguês?")),
+        h("p", { class:"muted" }, "Lições curtas, revisão espaçada, pronúncia e gramática explicadas em português."),
+        h("div", { class:"hero-cta" },
+          ni >= 0
+            ? h("button", { class:"btn primary", type:"button", onclick:() => openUnit(ni) }, state.done[ALL[0].id] ? "Continuar ▸" : "Começar agora ▸")
+            : h("span", { class:"pill" }, "🏆 Curso completo! Bravo!"),
+          h("button", { class:"btn ghost", type:"button", onclick:() => go("review") }, `🧠 Revisar (${due})`))),
+      h("div", { class:"goal", style:`--p:${pct}`, role:"img", "aria-label":`Meta diária: ${state.today.xp} de ${state.goal} XP` },
+        h("div", {}, h("b", {}, String(state.today.xp)), h("small", {}, `/${state.goal} XP hoje`))))
+  );
+  COURSE.forEach(level => {
+    const doneCount = level.units.filter(u => state.done[u.id]).length;
+    const path = h("div", { class:"path" });
+    level.units.forEach((u, i) => {
+      const gi = ALL.findIndex(x => x.id === u.id);
+      const unlocked = isUnlocked(gi), done = !!state.done[u.id];
+      const off = [0, 70, 0, -70][i % 4];
+      path.append(h("button", {
+        type:"button",
+        class:`node${done ? " done" : ""}${unlocked && !done ? " current" : ""}${unlocked ? "" : " locked"}`,
+        style:`--off:${off}px`,
+        "aria-label":`${u.title}${done ? " (concluída)" : ""}${unlocked ? "" : " (bloqueada)"}`,
+        onclick:() => unlocked ? openUnit(gi) : toast("Complete a unidade anterior para desbloquear 🔒")
+      }, h("span", { class:"node-icon", "aria-hidden":"true" }, unlocked ? u.icon : "🔒"), h("span", { class:"node-label" }, u.title)));
+    });
+    wrap.append(h("section", { class:"level", style:`--lc:${level.color}` },
+      h("header", { class:"level-head" },
+        h("span", { class:"badge" }, level.level),
+        h("div", {}, h("h2", {}, level.name), h("p", {}, level.desc)),
+        h("div", { class:"ring", style:`--p:${doneCount / level.units.length * 100}` }, h("span", {}, `${doneCount}/${level.units.length}`))),
+      path));
+  });
+  return wrap;
+}
+
+/* ================= UNIDADE ================= */
+function forvoWord(lb){
+  const t = lb.replace(/^(d'|de |den |dem |der )/i, "").replace(/[.!?,]/g, "").trim();
+  return t && !/\s/.test(t) ? t.toLowerCase() : null;
+}
+function renderUnit(){
+  const u = ALL[curUnit];
+  const list = h("ul", { class:"vocab" });
+  u.vocab.forEach(([lb, pt]) => {
+    const w = forvoWord(lb);
+    list.append(h("li", { class:"glow" },
+      h("button", { class:"spk", type:"button", "aria-label":`Ouvir: ${lb}`, "data-say":lb }, "🔊"),
+      h("div", { class:"vt" }, h("b", {}, lb), h("span", {}, pt)),
+      w ? h("a", { class:"native", href:`https://forvo.com/word/${encodeURIComponent(w)}/#lb`, target:"_blank", rel:"noopener noreferrer", title:"Gravações de falantes nativos no Forvo" }, "Nativo ↗") : null));
+  });
+  const seen = new Set();
+  const exList = h("ul", { class:"vocab" });
+  u.vocab.forEach(([lb]) => {
+    examplesFor(lb).forEach(e => {
+      if (seen.has(e.lb) || seen.size >= 10) return;
+      seen.add(e.lb);
+      exList.append(h("li", { class:"glow" },
+        h("button", { class:"spk", type:"button", "aria-label":`Ouvir: ${e.lb}`, "data-say":e.lb }, "🔊"),
+        h("div", { class:"vt" }, h("b", {}, e.lb), h("span", {}, e.pt ? `Exemplo com “${lb}” (${e.pt})` : `Exemplo com “${lb}”`))));
+    });
+  });
+  const exSection = seen.size ? [
+    h("h2", { class:"sub" }, "Frases de falantes nativos"),
+    h("p", { class:"muted" }, "Exemplos reais gravados por luxemburgueses, do dicionário oficial LOD.lu. Ouça e repita em voz alta."),
+    exList
+  ] : [];
+  return h("div", { class:"view" },
+    h("button", { class:"back", type:"button", onclick:() => go("home") }, "← Voltar à trilha"),
+    h("header", { class:"unit-head", style:`--lc:${u.color}` },
+      h("span", { class:"unit-icon", "aria-hidden":"true" }, u.icon),
+      h("div", {}, h("span", { class:"badge" }, u.level), h("h1", {}, u.title))),
+    h("article", { class:"glass notes glow", html:u.notes }),
+    h("h2", { class:"sub" }, "Vocabulário e frases"),
+    list,
+    ...exSection,
+    h("div", { class:"cta-row" },
+      h("button", { class:"btn primary big-btn", type:"button", onclick:() => startLesson(curUnit) }, state.done[u.id] ? "Praticar de novo ▸" : "Começar lição ▸")));
+}
+
+/* ================= LIÇÃO ================= */
+function buildLesson(unit){
+  const items = shuffle(unit.vocab.map((v, i) => ({ lb:v[0], pt:v[1], i }))).slice(0, 10);
+  return items.map((it, n) => {
+    const words = it.lb.split(" ");
+    const hasDots = it.lb.includes("...");
+    const types = hasDots ? ["lb2pt", "pt2lb", "listen"] : ["lb2pt", "pt2lb", "listen", "type"];
+    if (words.length >= 3 && !hasDots) types.push("order", "order");
+    let type = n === 0 ? "lb2pt" : pick(types);
+    if (type === "type" && words.length > 5) type = "order";
+    return { type, item:it, retry:false };
+  });
+}
+function startLesson(gi){
+  const unit = ALL[gi];
+  const queue = buildLesson(unit);
+  lesson = { gi, unit, queue, idx:0, hearts:5, correct:0, total:queue.length, firstTry:0, mistakes:0, state:"answer", sel:null, answer:"", mode:"choice", built:[], input:null, exitTo:"unit", els:null };
+  go("lesson");
+}
+function distractors(it, unit, key){
+  const k = key === "lb" ? 0 : 1, target = it[key];
+  let opts = shuffle([...new Set(unit.vocab.map(v => v[k]).filter(x => x !== target))]).slice(0, 3);
+  if (opts.length < 3){
+    const extra = shuffle([...new Set(ALL.flatMap(u => u.vocab).map(v => v[k]).filter(x => x !== target && !opts.includes(x)))]);
+    opts = opts.concat(extra.slice(0, 3 - opts.length));
+  }
+  return shuffle([target, ...opts]);
+}
+function renderLesson(){
+  const L = lesson;
+  if (!L){ view = "home"; return renderHome(); }
+  const bar = h("i"), hearts = h("span", { class:"hearts", "aria-label":"Vidas" });
+  const box = h("div", { class:"ex-box" });
+  const fb = h("div", { class:"fb", role:"status", "aria-live":"polite" });
+  const btn = h("button", { class:"btn primary", type:"button", onclick:check }, "Verificar");
+  const foot = h("div", { class:"foot" }, fb, btn);
+  L.els = { bar, hearts, box, fb, btn, foot };
+  const el = h("div", { class:"lesson" },
+    h("div", { class:"lbar" },
+      h("button", { class:"icon-btn", type:"button", "aria-label":"Sair da lição", onclick:() => {
+        if (L.state === "done" || confirm("Sair da lição? O progresso desta lição será perdido.")){
+          lesson = null;
+          stopAudio();
+          go("unit");
+        }
+      } }, "✕"),
+      h("div", { class:"progress", role:"progressbar", "aria-label":"Progresso da lição", "aria-valuemin":"0", "aria-valuemax":"100" }, bar),
+      hearts),
+    box, foot);
+  renderExercise();
+  return el;
+}
+function updateBar(){
+  const L = lesson, p = Math.round(L.correct / L.total * 100);
+  L.els.bar.style.width = Math.min(100, p) + "%";
+  L.els.bar.parentElement.setAttribute("aria-valuenow", String(Math.min(100, p)));
+  L.els.hearts.textContent = "❤️ " + L.hearts;
+}
+function promptBox(text){
+  return h("div", { class:"prompt glass glow" },
+    h("button", { class:"spk", type:"button", "aria-label":"Ouvir", "data-say":text }, "🔊"),
+    h("span", { class:"big" }, text));
+}
+function renderExercise(){
+  const L = lesson, ex = L.queue[L.idx], it = ex.item, unit = L.unit;
+  L.sel = null; L.state = "answer"; L.built = []; L.input = null;
+  L.els.foot.className = "foot"; L.els.fb.replaceChildren();
+  L.els.btn.textContent = "Verificar"; L.els.btn.disabled = true;
+  updateBar();
+  const wrap = h("div", { class:"ex" });
+  if (ex.retry) wrap.append(h("p", { class:"retry" }, "🔁 Você errou esta antes. Tente de novo!"));
+
+  const optList = (values, isLb) => {
+    const grid = h("div", { class:"opts", role:"group" });
+    values.forEach((val, k) => {
+      const b = h("button", { class:"opt glow", type:"button", "data-val":val, onclick:() => {
+        if (L.state !== "answer") return;
+        grid.querySelectorAll(".opt").forEach(o => o.classList.remove("sel"));
+        b.classList.add("sel"); L.sel = val; L.els.btn.disabled = false;
+        if (isLb) speak(val);
+      } }, h("kbd", {}, String(k + 1)), h("span", {}, val));
+      grid.append(b);
+    });
+    return grid;
+  };
+
+  switch (ex.type){
+    case "lb2pt":
+      L.mode = "choice"; L.answer = it.pt;
+      wrap.append(h("h2", { class:"q-title" }, "O que significa?"), promptBox(it.lb), optList(distractors(it, unit, "pt"), false));
+      setTimeout(() => speak(it.lb), 300);
+      break;
+    case "pt2lb":
+      L.mode = "choice"; L.answer = it.lb;
+      wrap.append(h("h2", { class:"q-title" }, "Como se diz em luxemburguês?"),
+        h("div", { class:"prompt glass" }, h("span", { class:"big" }, it.pt)),
+        optList(distractors(it, unit, "lb"), true));
+      break;
+    case "listen":
+      L.mode = "choice"; L.answer = it.lb;
+      wrap.append(h("h2", { class:"q-title" }, "Ouça e escolha o que você ouviu"),
+        h("div", { class:"listen-row" },
+          h("button", { class:"listen-big", type:"button", "aria-label":"Ouvir de novo", onclick:() => speak(it.lb) }, "🔊"),
+          h("button", { class:"listen-slow", type:"button", "aria-label":"Ouvir devagar", onclick:() => speak(it.lb, 0.55) }, "🐢")),
+        optList(distractors(it, unit, "lb"), false));
+      setTimeout(() => speak(it.lb), 300);
+      break;
+    case "type": {
+      L.mode = "type"; L.answer = it.lb;
+      const input = h("input", { class:"tinput", type:"text", autocomplete:"off", autocapitalize:"off", spellcheck:"false", "aria-label":"Sua resposta em luxemburguês", placeholder:"Escreva em luxemburguês..." });
+      input.addEventListener("input", () => { L.els.btn.disabled = !input.value.trim(); });
+      L.input = input;
+      const keys = h("div", { class:"keys", "aria-label":"Caracteres especiais" },
+        ["ä","ë","é","ü","ö","'"].map(ch => h("button", { type:"button", onclick:() => {
+          if (input.disabled) return;
+          const s = input.selectionStart ?? input.value.length, e = input.selectionEnd ?? input.value.length;
+          input.value = input.value.slice(0, s) + ch + input.value.slice(e);
+          input.focus(); input.setSelectionRange(s + 1, s + 1);
+          L.els.btn.disabled = !input.value.trim();
+        } }, ch)));
+      wrap.append(h("h2", { class:"q-title" }, "Escreva em luxemburguês"),
+        h("div", { class:"prompt glass" }, h("span", { class:"big" }, it.pt)), input, keys);
+      setTimeout(() => input.focus(), 60);
+      break;
+    }
+    case "order": {
+      L.mode = "order"; L.answer = it.lb;
+      const tokens = it.lb.split(" ").map((w, i) => ({ w, i }));
+      const sh = shuffle(tokens.slice());
+      if (sh.map(t => t.i).join() === tokens.map(t => t.i).join()) sh.reverse();
+      const line = h("div", { class:"line", "aria-label":"Sua frase" }), bank = h("div", { class:"bank" });
+      const chosen = [];
+      const draw = () => {
+        line.replaceChildren(...chosen.map(t => h("button", { class:"chip", type:"button", onclick:() => {
+          if (L.state !== "answer") return;
+          chosen.splice(chosen.indexOf(t), 1); draw();
+        } }, t.w)));
+        bank.replaceChildren(...sh.map(t => h("button", { class:"chip", type:"button", disabled:chosen.includes(t), onclick:() => {
+          if (L.state !== "answer") return;
+          chosen.push(t); draw();
+        } }, t.w)));
+        L.built = chosen.map(t => t.w);
+        L.els.btn.disabled = chosen.length === 0;
+      };
+      draw();
+      wrap.append(h("h2", { class:"q-title" }, "Monte a frase em luxemburguês"),
+        h("div", { class:"prompt glass" }, h("span", { class:"big" }, it.pt)), line, bank);
+      break;
+    }
+  }
+  L.els.box.replaceChildren(wrap);
+}
+function check(){
+  const L = lesson;
+  if (!L) return;
+  if (L.state === "done"){ const to = L.exitTo; lesson = null; go(to); return; }
+  if (L.state === "answered"){ advance(); return; }
+  const ex = L.queue[L.idx];
+  let ok = false, note = "";
+  if (L.mode === "choice"){
+    if (L.sel == null) return;
+    ok = L.sel === L.answer;
+    L.els.box.querySelectorAll(".opt").forEach(o => {
+      if (o.dataset.val === L.answer) o.classList.add("right");
+      else if (o.classList.contains("sel")) o.classList.add("wrong");
+      o.disabled = true;
+    });
+  } else if (L.mode === "type"){
+    const a = norm(L.input.value), b = norm(L.answer);
+    if (!a) return;
+    if (a === b) ok = true;
+    else if (strip(a) === strip(b)){ ok = true; note = "Atenção aos acentos: " + L.answer; }
+    L.input.disabled = true;
+  } else {
+    if (!L.built.length) return;
+    ok = L.built.join(" ") === L.answer;
+    L.els.box.querySelectorAll(".chip").forEach(c => { c.disabled = true; });
+  }
+  L.state = "answered";
+  if (ok){
+    L.correct++; if (!ex.retry) L.firstTry++;
+    L.els.foot.className = "foot ok";
+    L.els.fb.replaceChildren(h("strong", {}, pick(PRAISE)), h("small", {}, note || `${ex.item.lb} = ${ex.item.pt}`));
+    speak(ex.item.lb);
+  } else {
+    L.mistakes++; L.hearts--;
+    L.els.foot.className = "foot bad";
+    L.els.fb.replaceChildren(h("strong", {}, "Resposta correta:"), h("small", {}, `${ex.item.lb} = ${ex.item.pt}`));
+    if (L.hearts > 0) L.queue.push({ ...ex, retry:true });
+  }
+  updateBar();
+  L.els.btn.textContent = "Continuar"; L.els.btn.disabled = false; L.els.btn.focus();
+}
+function advance(){
+  const L = lesson;
+  if (L.hearts <= 0) return failLesson();
+  L.idx++;
+  if (L.idx >= L.queue.length) return finishLesson();
+  renderExercise();
+}
+function finishLesson(){
+  const L = lesson, u = L.unit;
+  const xp = L.firstTry * 10 + (L.mistakes === 0 ? 20 : 0);
+  const firstTime = !state.done[u.id];
+  addXP(xp); bumpStreak();
+  state.done[u.id] = true;
+  u.vocab.forEach((_, i) => { const k = u.id + "|" + i; if (!state.srs[k]) state.srs[k] = { ease:2.5, interval:0, reps:0, due:Date.now() }; });
+  save(); updateStats();
+  L.state = "done"; L.exitTo = "home";
+  const acc = Math.round(L.firstTry / L.total * 100);
+  L.els.bar.style.width = "100%";
+  L.els.foot.className = "foot ok";
+  L.els.fb.replaceChildren(h("strong", {}, firstTime ? "Próxima unidade desbloqueada! 🔓" : "Prática concluída!"));
+  L.els.btn.textContent = "Continuar"; L.els.btn.disabled = false; L.els.btn.focus();
+  L.els.box.replaceChildren(h("div", { class:"result" },
+    h("div", { class:"emoji", "aria-hidden":"true" }, L.mistakes === 0 ? "🏆" : "🎉"),
+    h("h2", {}, L.mistakes === 0 ? "Perfekt!" : "Gutt gemaach!"),
+    h("p", { class:"muted" }, "As palavras desta unidade entraram na sua revisão espaçada."),
+    h("div", { class:"result-stats" },
+      h("div", { class:"rstat" }, h("b", {}, "+" + xp), h("small", {}, "XP")),
+      h("div", { class:"rstat" }, h("b", {}, acc + "%"), h("small", {}, "Precisão")),
+      h("div", { class:"rstat" }, h("b", {}, "🔥 " + effectiveStreak()), h("small", {}, "Sequência")))));
+  confetti();
+}
+function failLesson(){
+  const L = lesson;
+  L.state = "done"; L.exitTo = "unit";
+  L.els.foot.className = "foot bad";
+  L.els.fb.replaceChildren(h("strong", {}, "Suas vidas acabaram"));
+  L.els.btn.textContent = "Voltar à unidade"; L.els.btn.disabled = false;
+  L.els.box.replaceChildren(h("div", { class:"result" },
+    h("div", { class:"emoji", "aria-hidden":"true" }, "💔"),
+    h("h2", {}, "Quase lá!"),
+    h("p", { class:"muted" }, "Releia as notas e o vocabulário, depois tente de novo. Errar faz parte."),
+    h("div", { class:"result-stats" }, h("button", { class:"btn primary", type:"button", onclick:() => startLesson(L.gi) }, "Tentar de novo ↻"))));
+}
+
+/* ================= REVISÃO ESPAÇADA ================= */
+const DAY = 864e5;
+function schedule(card, g){
+  const c = { ...card };
+  if (g === 0){ c.reps = 0; c.interval = 0; c.ease = Math.max(1.3, c.ease - 0.2); c.due = Date.now() + 10 * 60e3; return c; }
+  if (g === 1){ c.interval = Math.max(1, Math.round((c.interval || 1) * 1.2)); c.ease = Math.max(1.3, c.ease - 0.15); }
+  else if (g === 2){ c.interval = c.reps === 0 ? 1 : c.reps === 1 ? 3 : Math.round(c.interval * c.ease); }
+  else { c.interval = c.reps === 0 ? 3 : Math.round((c.interval || 1) * c.ease * 1.3); c.ease += 0.15; }
+  c.reps++; c.due = Date.now() + c.interval * DAY;
+  return c;
+}
+const label = c => c.interval === 0 ? "10 min" : c.interval + (c.interval === 1 ? " dia" : " dias");
+function renderReview(){
+  const keys = Object.keys(state.srs).filter(getItem);
+  const wrap = h("div", { class:"view" },
+    h("h1", { class:"page-title" }, "🧠 Revisão espaçada"),
+    h("p", { class:"muted" }, "Cada cartão volta pouco antes de você esquecê-lo. Seja honesto ao avaliar."));
+  if (!keys.length){
+    wrap.append(h("div", { class:"glass empty" }, h("p", {}, "Complete a sua primeira lição para criar cartões de revisão."),
+      h("button", { class:"btn primary", type:"button", onclick:() => go("home") }, "Ir para a trilha")));
+    return wrap;
+  }
+  if (!rv){
+    const due = dueKeys();
+    if (!due.length){
+      const next = Math.min(...keys.map(k => state.srs[k].due));
+      const mins = Math.max(1, Math.round((next - Date.now()) / 60e3));
+      wrap.append(h("div", { class:"glass empty" },
+        h("p", {}, `✅ Nenhuma revisão pendente. Próximo cartão em ${mins < 60 ? mins + " min" : mins < 1440 ? Math.round(mins / 60) + " h" : Math.round(mins / 1440) + " dia(s)"}.`),
+        h("button", { class:"btn ghost", type:"button", onclick:() => { rv = { queue:shuffle(keys.slice()).slice(0, 15), idx:0, done:0 }; render(); } }, "Praticar mesmo assim")));
+      wrap.append(h("div", { class:"meta" }, h("span", { class:"pill" }, `📚 ${keys.length} cartões`)));
+      return wrap;
+    }
+    rv = { queue:shuffle(due).slice(0, 20), idx:0, done:0 };
+  }
+  if (rv.idx >= rv.queue.length){
+    const n = rv.done; rv = null;
+    wrap.append(h("div", { class:"glass empty" },
+      h("p", {}, `🎉 Revisão concluída: ${n} ${n === 1 ? "cartão" : "cartões"}. Bravo!`),
+      h("button", { class:"btn primary", type:"button", onclick:() => go("home") }, "Voltar à trilha")));
+    confetti();
+    return wrap;
+  }
+  const key = rv.queue[rv.idx], it = getItem(key), card = state.srs[key];
+  const flash = h("div", { class:"flash" },
+    h("div", { class:"flash-inner" },
+      h("div", { class:"face glass" },
+        h("span", { class:"big" }, it.lb),
+        h("button", { class:"spk", type:"button", "aria-label":`Ouvir: ${it.lb}`, "data-say":it.lb }, "🔊")),
+      h("div", { class:"face back-face glass" },
+        h("span", { class:"big" }, it.lb),
+        h("span", { class:"pt" }, it.pt),
+        h("button", { class:"spk", type:"button", "aria-label":`Ouvir: ${it.lb}`, "data-say":it.lb }, "🔊"))));
+  const controls = h("div", {});
+  const grade = g => {
+    state.srs[key] = schedule(card, g);
+    addXP(2); bumpStreak(); save();
+    rv.done++; rv.idx++;
+    render();
+  };
+  const showGrades = () => {
+    flash.classList.add("flipped");
+    const names = ["De novo","Difícil","Bom","Fácil"];
+    controls.replaceChildren(h("div", { class:"grades", role:"group", "aria-label":"Como foi lembrar?" },
+      names.map((n, g) => h("button", { class:`g${g}`, type:"button", onclick:() => grade(g) }, n, h("small", {}, label(schedule(card, g)))))));
+  };
+  controls.append(h("div", { class:"center" }, h("button", { class:"btn primary big-btn", type:"button", onclick:showGrades }, "Mostrar resposta")));
+  wrap.append(h("div", { class:"meta" }, h("span", { class:"pill" }, `${rv.idx + 1} / ${rv.queue.length}`)), flash, controls);
+  setTimeout(() => speak(it.lb), 300);
+  return wrap;
+}
+
+/* ================= GUIA ================= */
+function renderGuide(){
+  const pron = h("div", { class:"table-wrap" }, h("table", {},
+    h("tr", {}, h("th", {}, "Letra"), h("th", {}, "Som"), h("th", {}, "Exemplo")),
+    PRON.map(([l, s, ex]) => h("tr", {}, h("td", {}, h("b", {}, l)), h("td", {}, s),
+      h("td", {}, h("button", { class:"say", type:"button", "data-say":ex }, ex))))));
+
+  const phrases = ALL.flatMap(u => u.vocab).filter(v => v[0].split(" ").length >= 2 && !v[0].includes("..."));
+  let current = pick(phrases);
+  const phraseLb = h("span", { class:"big" }, current[0]);
+  const phrasePt = h("span", { class:"muted" }, current[1]);
+  const player = h("div", {});
+  const recBtn = h("button", { class:"btn primary", type:"button" }, "🎙️ Gravar");
+  let chunks = [], url = null;
+  const canRec = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+  recBtn.addEventListener("click", async () => {
+    if (!canRec){ toast("Seu navegador não permite gravar áudio."); return; }
+    if (recorder && recorder.state === "recording"){ recorder.stop(); return; }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio:true });
+      chunks = [];
+      recorder = new MediaRecorder(stream);
+      recorder.addEventListener("dataavailable", e => { if (e.data.size) chunks.push(e.data); });
+      recorder.addEventListener("stop", () => {
+        stream.getTracks().forEach(t => t.stop());
+        recBtn.textContent = "🎙️ Gravar"; recBtn.classList.remove("rec");
+        if (!chunks.length) return;
+        if (url) URL.revokeObjectURL(url);
+        url = URL.createObjectURL(new Blob(chunks, { type:recorder.mimeType || "audio/webm" }));
+        player.replaceChildren(h("audio", { controls:true, src:url }));
+      });
+      recorder.start();
+      recBtn.textContent = "⏹️ Parar"; recBtn.classList.add("rec");
+    } catch {
+      toast("Não foi possível acessar o microfone. Verifique a permissão do navegador.");
+    }
+  });
+
+  const link = (href, text) => h("a", { href, target:"_blank", rel:"noopener noreferrer" }, text);
+
+  return h("div", { class:"view" },
+    h("h1", { class:"page-title" }, "📖 Guia de estudo"),
+    h("p", { class:"muted" }, "Como estudar luxemburguês partindo do português."),
+    h("section", { class:"glass section glow" },
+      h("h2", {}, "Método recomendado"),
+      h("ol", {},
+        h("li", {}, h("b", {}, "15 a 20 minutos por dia "), "valem mais do que horas no fim de semana. Mantenha a sequência 🔥."),
+        h("li", {}, h("b", {}, "Faça a revisão antes da lição nova. "), "A revisão espaçada é o que fixa o vocabulário."),
+        h("li", {}, h("b", {}, "Fale em voz alta. "), "Ouça, repita, grave a sua voz e compare."),
+        h("li", {}, h("b", {}, "Aprenda substantivos com o artigo "), "(de / d' / den). Gênero e plural não seguem o português."),
+        h("li", {}, h("b", {}, "A partir do B1, consuma conteúdo nativo: "), "notícias da RTL, rádio e conversas com luxemburgueses."))),
+    h("section", { class:"glass section glow" },
+      h("h2", {}, "Pronúncia"),
+      h("p", { class:"muted" }, "Toque no exemplo para ouvir."),
+      pron),
+    h("section", { class:"glass section glow" },
+      h("h2", {}, "A regra do N (Eifeler Regel)"),
+      h("p", {}, "O n final cai antes de consoante, exceto antes de n, d, t, z, h. Antes de vogal ou no fim da frase ele fica."),
+      h("ul", {},
+        h("li", {}, h("button", { class:"say", type:"button", "data-say":"Ech hunn en Hond." }, "Ech hunn en Hond."), " (o n fica antes de h)"),
+        h("li", {}, h("button", { class:"say", type:"button", "data-say":"Ech hu Kaffi gedronk." }, "Ech hu Kaffi gedronk."), " (o n cai antes de k)"),
+        h("li", {}, h("button", { class:"say", type:"button", "data-say":"Mir si frou." }, "Mir si frou."), " (sinn → si antes de f)"))),
+    h("section", { class:"glass section glow" },
+      h("h2", {}, "Ouça, grave e compare"),
+      h("div", { class:"rec-box" },
+        h("div", {}, phraseLb, h("br"), phrasePt),
+        h("div", { class:"rec-row" },
+          h("button", { class:"btn ghost", type:"button", onclick:() => speak(current[0]) }, "🔊 Ouvir modelo"),
+          h("button", { class:"btn ghost", type:"button", onclick:() => speak(current[0], 0.55) }, "🐢 Devagar"),
+          recBtn,
+          h("button", { class:"btn ghost", type:"button", onclick:() => {
+            current = pick(phrases); phraseLb.textContent = current[0]; phrasePt.textContent = current[1]; player.replaceChildren();
+          } }, "🔀 Outra frase")),
+        player,
+        canRec ? null : h("p", { class:"muted" }, "Gravação não disponível neste navegador."))),
+    h("section", { class:"glass section glow" },
+      h("h2", {}, "Recursos com falantes nativos"),
+      h("ul", {},
+        h("li", {}, link("https://lod.lu", "LOD.lu"), ": dicionário oficial com áudio de nativos para cada palavra."),
+        h("li", {}, link("https://forvo.com/languages/lb/", "Forvo"), ": pronúncias gravadas por falantes nativos."),
+        h("li", {}, link("https://www.rtl.lu", "RTL.lu"), ": notícias, rádio e vídeos em luxemburguês."),
+        h("li", {}, link("https://www.inll.lu", "INL"), ": Institut National des Langues, cursos presenciais e exames oficiais."),
+        h("li", {}, link("https://zls.lu", "ZLS"), ": Zenter fir d'Lëtzebuerger Sprooch, regras de ortografia."),
+        h("li", {}, link("https://spellchecker.lu", "Spellchecker.lu"), ": corretor ortográfico para conferir o que você escreve."))));
+}
+
+/* ================= AJUSTES ================= */
+function renderSettings(){
+  const st = voiceStatus();
+  const status = h("div", { class:`status ${st.cls}` }, st.text);
+  const voices = getVoices().slice().sort((a, b) => (/^lb/i.test(b.lang) - /^lb/i.test(a.lang)) || (/^de/i.test(b.lang) - /^de/i.test(a.lang)) || a.name.localeCompare(b.name));
+  const sel = h("select", { id:"voice" },
+    h("option", { value:"" }, "Automática (luxemburguês, senão alemão)"),
+    voices.map(v => h("option", { value:v.name, selected:v.name === state.voice }, `${v.name} (${v.lang})`)));
+  sel.addEventListener("change", () => {
+    state.voice = sel.value; save();
+    const s = voiceStatus(); status.className = `status ${s.cls}`; status.textContent = s.text;
+    speak("Moien, wéi geet et?");
+  });
+  const rateOut = h("span", { class:"muted" }, state.rate.toFixed(2) + "×");
+  const rate = h("input", { type:"range", id:"rate", min:"0.5", max:"1.2", step:"0.05", value:String(state.rate) });
+  rate.addEventListener("input", () => { state.rate = Number(rate.value); rateOut.textContent = state.rate.toFixed(2) + "×"; save(); });
+  rate.addEventListener("change", () => speak("Gudde Moien"));
+  const goal = h("select", { id:"goal" }, [10, 30, 50, 100].map(n => h("option", { value:String(n), selected:state.goal === n }, `${n} XP por dia`)));
+  goal.addEventListener("change", () => { state.goal = Number(goal.value); save(); toast("Meta diária atualizada"); });
+  const unlock = h("input", { type:"checkbox", checked:state.unlockAll });
+  unlock.addEventListener("change", () => { state.unlockAll = unlock.checked; save(); toast(unlock.checked ? "Todas as unidades liberadas" : "Trilha sequencial ativada"); });
+  return h("div", { class:"view" },
+    h("h1", { class:"page-title" }, "⚙️ Ajustes"),
+    h("section", { class:"glass section" },
+      h("h2", {}, "Voz"),
+      status,
+      speakerField(status),
+      h("div", { class:"field" }, h("label", { for:"voice" }, "Voz do navegador (reserva)"), sel),
+      h("div", { class:"field" }, h("label", { for:"rate" }, "Velocidade ", rateOut), rate),
+      h("div", { class:"rec-row", style:"margin-top:16px" },
+        h("button", { class:"btn ghost", type:"button", onclick:() => speak("Moien! Ech léiere Lëtzebuergesch.") }, "🔊 Testar voz"))),
+    h("section", { class:"glass section" },
+      h("h2", {}, "Estudo"),
+      h("div", { class:"field" }, h("label", { for:"goal" }, "Meta diária"), goal),
+      h("div", { class:"field" }, h("label", { class:"check" }, unlock, "Liberar todas as unidades (para quem já sabe o básico)"))),
+    h("section", { class:"glass section" },
+      h("h2", {}, "Progresso"),
+      h("p", { class:"muted" }, "O progresso fica salvo apenas neste navegador."),
+      h("div", { class:"rec-row", style:"margin-top:12px" },
+        h("button", { class:"btn danger", type:"button", onclick:() => {
+          if (!confirm("Apagar todo o progresso? Esta ação não pode ser desfeita.")) return;
+          const theme = state.theme; state = defaults(); state.theme = theme; save(); toast("Progresso apagado"); go("home");
+        } }, "Apagar progresso"))));
+}
+
+/* ================= EFEITOS ================= */
+const fx = $("#fx"), ctx = fx.getContext("2d");
+let parts = [], fxRun = false;
+function sizeFx(){ const d = window.devicePixelRatio || 1; fx.width = innerWidth * d; fx.height = innerHeight * d; ctx.setTransform(d, 0, 0, d, 0, 0); }
+function confetti(){
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const colors = ["#ef3340", "#ffffff", "#00a3e0", "#fbbf24", "#8b5cf6", "#22c55e"];
+  for (let i = 0; i < 160; i++){
+    parts.push({ x:innerWidth / 2, y:innerHeight * 0.35, vx:(Math.random() - 0.5) * 16, vy:Math.random() * -14 - 4,
+      s:Math.random() * 8 + 4, r:Math.random() * Math.PI, vr:(Math.random() - 0.5) * 0.3, c:pick(colors), life:0 });
+  }
+  if (!fxRun){ fxRun = true; requestAnimationFrame(tick); }
+}
+function tick(){
+  ctx.clearRect(0, 0, innerWidth, innerHeight);
+  parts = parts.filter(p => p.life < 180 && p.y < innerHeight + 40);
+  for (const p of parts){
+    p.life++; p.vy += 0.35; p.vx *= 0.99; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r);
+    ctx.globalAlpha = Math.max(0, 1 - p.life / 180);
+    ctx.fillStyle = p.c; ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2);
+    ctx.restore();
+  }
+  if (parts.length) requestAnimationFrame(tick);
+  else { fxRun = false; ctx.clearRect(0, 0, innerWidth, innerHeight); }
+}
+
+/* ================= EVENTOS GLOBAIS ================= */
+document.addEventListener("click", e => {
+  const s = e.target.closest("[data-say]");
+  if (s) speak(s.dataset.say);
+});
+document.addEventListener("pointermove", e => {
+  const g = e.target.closest && e.target.closest(".glow");
+  if (!g) return;
+  const r = g.getBoundingClientRect();
+  g.style.setProperty("--mx", (e.clientX - r.left) + "px");
+  g.style.setProperty("--my", (e.clientY - r.top) + "px");
+}, { passive:true });
+document.addEventListener("keydown", e => {
+  if (view !== "lesson" || !lesson || !lesson.els) return;
+  const L = lesson, tag = e.target.tagName;
+  if (e.key === "Enter"){
+    if (tag === "BUTTON" || tag === "A") return;
+    if (!L.els.btn.disabled){ e.preventDefault(); check(); }
+    return;
+  }
+  if (tag === "INPUT") return;
+  if (L.state === "answer" && L.mode === "choice" && /^[1-4]$/.test(e.key)){
+    const o = L.els.box.querySelectorAll(".opt")[Number(e.key) - 1];
+    if (o) o.click();
+  }
+});
+document.querySelectorAll(".dock button").forEach(b => b.addEventListener("click", () => {
+  if (view === "lesson" && lesson && lesson.state !== "done" && !confirm("Sair da lição? O progresso desta lição será perdido.")) return;
+  lesson = null; go(b.dataset.view);
+}));
+$("#brand").addEventListener("click", () => {
+  if (view === "lesson" && lesson && lesson.state !== "done" && !confirm("Sair da lição? O progresso desta lição será perdido.")) return;
+  lesson = null; go("home");
+});
+$("#st-theme").addEventListener("click", () => { state.theme = state.theme === "light" ? "dark" : "light"; applyTheme(); save(); });
+if (hasTTS) speechSynthesis.addEventListener("voiceschanged", () => { if (view === "settings") render(); });
+window.addEventListener("resize", sizeFx);
+
+applyTheme();
+sizeFx();
+render();
+</script>
+</body>
+</html>
