@@ -1,5 +1,5 @@
 /* Service worker do Moien: deixa o app funcionar offline e guarda os áudios já tocados. */
-const VERSAO = "moien-v4";
+const VERSAO = "moien-v5";
 const CACHE_AUDIO = "moien-audio-v1";
 const NUCLEO = [
   "./",
