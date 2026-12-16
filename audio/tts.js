@@ -149,7 +149,6 @@ window.MOIEN_TTS = {
   "Kanns du mer mol hëllefen?": "a30f8d12986b",
   "Kee Problem!": "a4073174deaf",
   "Komm mol hei!": "d2639e82df17",
-  "Kéins du mer hëllefen?": "8fa0f7849bbf",
   "Kéint Dir mer Bescheed soen?": "6868df1296ca",
   "Kéints du mer hëllefen?": "2cdfcd438539",
   "Kënnt Dir dat widderhuelen, wann ech gelift?": "cfacb53a0ef7",

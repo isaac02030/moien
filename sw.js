@@ -1,5 +1,5 @@
 /* Service worker do Moien: deixa o app funcionar offline e guarda os áudios já tocados. */
-const VERSAO = "moien-v1";
+const VERSAO = "moien-v3";
 const CACHE_AUDIO = "moien-audio-v1";
 const NUCLEO = [
   "./",
@@ -68,21 +68,21 @@ async function respostaAudio(pedido){
 }
 
 /* Resto do app: primeiro a rede (para receber atualizações), depois o cache. */
-async function respostaApp(pedido){
+/* Resto do app: rede primeiro, mas se a rede demorar mais de 3 s (Wi-Fi ruim, metrô)
+   usa a cópia guardada; a rede continua em segundo plano e atualiza o cache. */
+async function respostaApp(evento){
+  const pedido = evento.request;
   const cache = await caches.open(VERSAO);
-  try {
-    const resposta = await fetch(pedido);
+  const daRede = fetch(pedido).then(async resposta => {
     if (resposta.status === 200) await cache.put(pedido, resposta.clone());
     return resposta;
-  } catch (erro) {
-    const guardada = await cache.match(pedido, { ignoreSearch: true });
-    if (guardada) return guardada;
-    if (pedido.mode === "navigate"){
-      const inicio = await cache.match("./index.html");
-      if (inicio) return inicio;
-    }
-    throw erro;
-  }
+  });
+  evento.waitUntil(daRede.catch(() => {}));
+  const guardada = (await cache.match(pedido, { ignoreSearch: true })) ||
+    (pedido.mode === "navigate" ? await cache.match("./index.html") : undefined);
+  if (!guardada) return daRede;
+  const espera = new Promise(ok => setTimeout(() => ok(guardada), 3000));
+  return Promise.race([daRede.catch(() => guardada), espera]);
 }
 
 self.addEventListener("fetch", evento => {
@@ -90,5 +90,5 @@ self.addEventListener("fetch", evento => {
   if (pedido.method !== "GET") return;
   const url = new URL(pedido.url);
   if (url.origin !== self.location.origin) return;
-  evento.respondWith(EXT_AUDIO.test(url.pathname) ? respostaAudio(pedido) : respostaApp(pedido));
+  evento.respondWith(EXT_AUDIO.test(url.pathname) ? respostaAudio(pedido) : respostaApp(evento));
 });
