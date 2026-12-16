@@ -86,7 +86,7 @@
 ["Isaac","Jo, an ech hunn esouguer bal alles verstanen! Den Accident op der A6, oder?","Vi, e até entendi quase tudo! O acidente na A6, né?"],
 ["Tom","Genau. Ech stoung eng Stonn am Stau. Ech sinn eréischt um aacht Auer heemkomm.","Exatamente. Fiquei uma hora parado no engarrafamento. Só cheguei em casa às oito."],
 ["Isaac","Wat fir e Pech! Ech hunn och héieren, datt eng nei Indextranche kënnt.","Que azar! Também ouvi que vem um novo reajuste."],
-["Tom","Dat wier jo flott, mee mat de Präisser, déi ëmmer méi héich ginn, merkt een et kaum.","Seria ótimo, mas com os preços, que ficam cada vez mais altos, a gente quase nem sente."],
+["Tom","Dat wier jo flott, mee mat de Präisser, déi ëmmer méi héich ginn, mierkt een et kaum.","Seria ótimo, mas com os preços, que ficam cada vez mais altos, a gente quase nem sente."],
 ["Isaac","Do hues de Recht. Ech liesen elo all Dag d'Schlagzeilen op rtl.lu, fir mäi Lëtzebuergesch ze verbesseren.","Nisso você tem razão. Agora leio todo dia as manchetes no rtl.lu para melhorar meu luxemburguês."],
 ["Tom","Gutt Iddi! Lauschter och de Radio 100,7, do schwätze se méi lues.","Boa ideia! Escuta também a rádio 100,7, lá eles falam mais devagar."]],
         questions:[{ q:"Quantas pessoas ficaram feridas no acidente?", options:["Duas","Uma","Mil"], answer:"Duas" },
@@ -101,8 +101,102 @@
 { lb:"Et gëtt erwaart, ___ d'Präisser weider klammen.", answer:"datt", pt:"Espera-se que os preços continuem subindo." },
 { lb:"D'Regierung ___ en neit Gesetz annoncéiert.", answer:"huet", pt:"O governo anunciou uma nova lei.", hint:"Perfekt com hunn" },
 { lb:"D'Police sicht ___.", answer:"Zeien", pt:"A polícia procura testemunhas." },
-{ lb:"Mat de Präisser, ___ ëmmer méi héich ginn, merkt een et kaum.", answer:"déi", pt:"Com os preços, que ficam cada vez mais altos, a gente quase nem sente.", hint:"pronome relativo plural" },
+{ lb:"Mat de Präisser, ___ ëmmer méi héich ginn, mierkt een et kaum.", answer:"déi", pt:"Com os preços, que ficam cada vez mais altos, a gente quase nem sente.", hint:"pronome relativo plural" },
 { lb:"Ech hunn et um Radio ___.", answer:"héieren", pt:"Ouvi no rádio.", hint:"héieren, particípio" },
 { lb:"Den Interview gëtt live ___.", answer:"gesent", accept:["iwwerdroen"], pt:"A entrevista é transmitida ao vivo.", hint:"senden, particípio" }] },
+    { id:"b2-12", icon:"🔀", title:"Multilinguismo no dia a dia",
+      goal:"Sei quando cada língua é usada no Luxemburgo, consigo pedir que falem luxemburguês comigo e entendo a mistura natural de francês dentro do luxemburguês.",
+      notes:`<p>O Luxemburgo tem <b>três línguas oficiais</b>, e cada uma tem o seu "território". Pela lei de 1984, o luxemburguês é a <b>língua nacional</b>; as leis são escritas em francês; na administração e na justiça valem luxemburguês, francês e alemão.</p>
+<div class="table-wrap"><table><tr><th>Situação</th><th>Língua mais comum</th></tr>
+<tr><td>Família, amigos, vizinhos, Gemeng, Chamber (debates)</td><td>luxemburguês</td></tr>
+<tr><td>Leis, placas de trânsito, cardápios, lojas, hospitais, trabalho com frontaliers</td><td>francês</td></tr>
+<tr><td>Jornais impressos, alfabetização tradicional na escola, missa</td><td>alemão</td></tr>
+<tr><td>Bancos, empresas internacionais, Kirchberg (instituições europeias)</td><td>inglês</td></tr>
+<tr><td>Obras, cafés, muitos comércios (comunidade portuguesa)</td><td>português!</td></tr></table></div>
+<p><b>Na escola:</b> a <i>Precoce</i> (a partir dos 3 anos) e a <i>Spillschoul</i> são em luxemburguês. Tradicionalmente as crianças são alfabetizadas em <b>alemão</b> e o <b>francês</b> entra no 2º ano; hoje algumas escolas oferecem também alfabetização em francês. No Lycée as matérias passam aos poucos para o francês. Resultado: um adulto luxemburguês troca de língua no meio da frase sem nem perceber.</p>
+<p><b>O problema do aluno:</b> quando um luxemburguês percebe o seu sotaque, ele <b>muda para o francês ou o inglês</b> por educação. Você precisa pedir, com simpatia, que continuem:</p>
+<ul><li><button class="say" data-say="Kënne mir op Lëtzebuergesch weiderschwätzen? Ech léieren et grad.">Kënne mir op Lëtzebuergesch weiderschwätzen? Ech léieren et grad.</button></li>
+<li><button class="say" data-say="Schwätzt w.e.g. Lëtzebuergesch mat mir, och wann ech Feeler maachen.">Schwätzt w.e.g. Lëtzebuergesch mat mir, och wann ech Feeler maachen.</button> (<i>w.e.g.</i> = <i>wann ech gelift</i> escrito abreviado)</li>
+<li><button class="say" data-say="Wéi seet een dat op Lëtzebuergesch?">Wéi seet een dat op Lëtzebuergesch?</button></li></ul>
+<p><b>Francês dentro do luxemburguês.</b> Muitas palavras do dia a dia vêm do francês e são luxemburguês de verdade (estão no dicionário): <i>de Frigo</i> (geladeira), <i>de Portmonni</i> (carteira), <i>d'Fotell</i> (poltrona), <i>d'Forschett</i> (garfo), <i>de Lavabo</i> (pia do banheiro). Há também expressões francesas que entram inteiras na conversa: <i>Salut!</i>, <i>Ça va?</i>, <i>Bonne journée!</i>, e marcadores como <b>allez</b> (bom, vamos lá), <b>bon</b> e <b>voilà</b>:</p>
+<ul><li><button class="say" data-say="Allez, ech muss elo goen. Merci fir alles!">Allez, ech muss elo goen. Merci fir alles!</button> (Bom, tenho que ir agora. Obrigado por tudo!)</li>
+<li><button class="say" data-say="Bon, da maache mir et esou. Voilà!">Bon, da maache mir et esou. Voilà!</button> (Bom, então fazemos assim. Pronto!)</li></ul>
+<p>Repare que <i>Merci fir alles</i> mistura <i>merci</i> (francês) com <i>fir alles</i> (luxemburguês). Isso é completamente normal e soa nativo. O mesmo vale para <b>Äddi</b>, que vem do francês <i>adieu</i>.</p>
+<p>🇱🇺 <b>Dica cultural:</b> no comércio da capital, muitos atendentes são frontaliers franceses e não falam luxemburguês. Se a resposta vier em francês, não é desfeita: é só a realidade do país. Já na Gemeng, no médico de família e com os vizinhos, o luxemburguês abre portas e sorrisos.</p>`,
+      vocab:[["d'Mammesprooch","a língua materna (pl. d'Mammesproochen)"],["d'Méisproochegkeet","o multilinguismo"],["méisproocheg","multilíngue"],["zweesproocheg","bilíngue"],["d'Nationalsprooch","a língua nacional"],["den Akzent","o sotaque (pl. d'Akzenter)"],["d'Alphabetiséierung","a alfabetização"],["d'Spillschoul","a pré-escola, o jardim de infância (pl. d'Spillschoulen)"],["d'Grondschoul","a escola primária (pl. d'Grondschoulen)"],["d'Verwaltung","a administração pública (pl. d'Verwaltungen)"],["wiesselen","trocar, mudar (gewiesselt)"],["weiderschwätzen","continuar falando (weidergeschwat)"],["de Frigo","a geladeira (pl. d'Frigoen)"],["de Portmonni","a carteira, o porta-moedas (pl. d'Portmonnien)"],["d'Forschett","o garfo (pl. d'Forschetten)"],["de Lavabo","a pia do banheiro (pl. d'Lavaboen)"],["allez","bom, vamos lá (para encerrar ou animar)"],["souwisou","de qualquer jeito, de todo modo"],
+["Kënne mir op Lëtzebuergesch weiderschwätzen?","Podemos continuar em luxemburguês?"],["Ech léieren et grad.","Estou aprendendo agora."],["Schwätzt w.e.g. Lëtzebuergesch mat mir, och wann ech Feeler maachen.","Por favor, fale luxemburguês comigo, mesmo que eu cometa erros."],["Wéi seet een dat op Lëtzebuergesch?","Como se diz isso em luxemburguês?"],["Wat heescht dat op Franséisch?","O que isso significa em francês?"],["Ech hunn op der Schoul Franséisch geléiert.","Aprendi francês na escola."],["Op der Aarbecht schwätze mir meeschtens Englesch.","No trabalho falamos quase sempre inglês."],["Doheem schwätze mir Portugisesch.","Em casa falamos português."],["Meng Kanner wiesselen d'Sprooch, ouni et ze mierken.","Meus filhos trocam de língua sem perceber."],["Allez, ech muss elo goen. Merci fir alles!","Bom, tenho que ir agora. Obrigado por tudo!"],["Bon, da maache mir et esou. Voilà!","Bom, então fazemos assim. Pronto!"],["Mäi Portmonni ass nach doheem.","Minha carteira ficou em casa."],["Ech hu kee Feeler gemaach!","Não cometi nenhum erro!"],["Dir schwätzt awer gutt Lëtzebuergesch!","Mas o senhor fala bem luxemburguês!"]],
+      dialog:{ title:"Na festa de aniversário do vizinho",
+        lines:[["Jeff","Moien Isaac! Schéin, datt s du komm bass. Bonjour, ça va?","Oi, Isaac! Que bom que você veio. Bonjour, ça va?"],
+["Isaac","Moien Jeff! Kënne mir op Lëtzebuergesch weiderschwätzen? Ech léieren et grad.","Oi, Jeff! Podemos continuar em luxemburguês? Estou aprendendo."],
+["Jeff","Majo, kloer! Pardon, ech wiesselen automatesch op Franséisch, wann ech en Akzent héieren.","Mas claro! Desculpa, eu troco automaticamente para o francês quando ouço um sotaque."],
+["Isaac","Dat mierken ech all Dag. Am Supermarché schwätzen se mat mir souwisou Franséisch.","Percebo isso todo dia. No supermercado falam francês comigo de qualquer jeito."],
+["Jeff","Dat ass normal, vill Leit, déi do schaffen, sinn Frontalieren aus Frankräich.","Isso é normal, muita gente que trabalha lá é fronteiriça da França."],
+["Jeff","Bei eis doheem ass et e richtege Mix: Meng Fra ass Däitsch, mir schwätze Lëtzebuergesch mat de Kanner, an d'Kanner schwätzen ënnerteneen Franséisch.","Lá em casa é uma mistura de verdade: minha esposa é alemã, falamos luxemburguês com as crianças, e as crianças falam francês entre si."],
+["Isaac","Wierklech? Firwat dat?","Sério? Por quê?"],
+["Jeff","Well hir Frënn an der Schoul all Franséisch schwätzen. Mee si liesen am beschten op Däitsch, well se op Däitsch alphabetiséiert goufen.","Porque os amigos delas na escola falam todos francês. Mas elas leem melhor em alemão, porque foram alfabetizadas em alemão."],
+["Isaac","A wat schwätzt Dir op der Aarbecht?","E o que vocês falam no trabalho?"],
+["Jeff","Meeschtens Englesch, d'Mailen sinn op Franséisch, an an der Kantin schwätze mir Lëtzebuergesch.","Quase sempre inglês, os e-mails são em francês, e na cantina falamos luxemburguês."],
+["Isaac","Dat ass jo verréckt! A Brasilien schwätzt jiddereen nëmmen eng Sprooch.","Isso é loucura! No Brasil todo mundo fala uma língua só."],
+["Jeff","Dir schwätzt awer gutt Lëtzebuergesch! Allez, komm, mir huelen eis eppes z'iessen.","Mas você fala bem luxemburguês! Bom, vem, vamos pegar algo para comer."],
+["Isaac","Merci fir dat Kompliment an och fir d'Invitatioun!","Obrigado pelo elogio e também pelo convite!"]],
+        questions:[{ q:"Por que o Jeff mudou para o francês no início?", options:["Porque ouviu um sotaque","Porque não fala luxemburguês","Porque a festa é em francês"], answer:"Porque ouviu um sotaque" },
+{ q:"Que língua os filhos do Jeff falam entre si?", options:["Francês","Alemão","Luxemburguês"], answer:"Francês" },
+{ q:"Por que os filhos leem melhor em alemão?", options:["Foram alfabetizados em alemão","A mãe é alemã e ensinou","Só têm livros em alemão"], answer:"Foram alfabetizados em alemão" },
+{ q:"Em que língua são os e-mails no trabalho do Jeff?", options:["Francês","Inglês","Luxemburguês"], answer:"Francês" }] },
+      drills:[{ lb:"Kënne mir op Lëtzebuergesch ___?", answer:"weiderschwätzen", pt:"Podemos continuar em luxemburguês?", hint:"continuar falando" },
+{ lb:"Wéi ___ een dat op Lëtzebuergesch?", answer:"seet", pt:"Como se diz isso em luxemburguês?", hint:"soen" },
+{ lb:"Meng Kanner wiesselen d'Sprooch, ouni et ze ___.", answer:"mierken", pt:"Meus filhos trocam de língua sem perceber.", hint:"perceber" },
+{ lb:"Si goufen op Däitsch ___.", answer:"alphabetiséiert", pt:"Elas foram alfabetizadas em alemão.", hint:"passiva, particípio" },
+{ lb:"Vill Leit, ___ am Supermarché schaffen, sinn Frontalieren.", answer:"déi", pt:"Muitas pessoas que trabalham no supermercado são fronteiriças.", hint:"pronome relativo plural" },
+{ lb:"Ech hunn op der Schoul Franséisch ___.", answer:"geléiert", pt:"Aprendi francês na escola.", hint:"léieren, particípio" },
+{ lb:"Doheem ___ mir Portugisesch.", answer:"schwätze", accept:["schwätzen"], pt:"Em casa falamos português.", hint:"schwätzen (regra do n antes de m)" },
+{ lb:"Merci ___ alles!", answer:"fir", pt:"Obrigado por tudo!" },
+{ lb:"Schwätzt w.e.g. Lëtzebuergesch mat mir, och ___ ech Feeler maachen.", answer:"wann", pt:"Por favor, fale luxemburguês comigo, mesmo que eu cometa erros." },
+{ lb:"Wann ech méi Zäit ___, géif ech och Däitsch léieren.", answer:"hätt", pt:"Se eu tivesse mais tempo, aprenderia alemão também.", hint:"hunn, conjuntivo II" }] },
+    { id:"b2-13", icon:"🌱", title:"Meio ambiente e mobilidade",
+      goal:"Consigo falar sobre trânsito, transporte público, frontaliers, reciclagem e economia de energia, e dar sugestões com o conjuntivo II.",
+      notes:`<p><b>Mobilidade:</b> desde <b>1º de março de 2020</b> o transporte público (ônibus, trem e Tram, em 2ª classe) é <b>gratuito</b> no país inteiro, para moradores e turistas. O <b>Tram</b> circula desde 2017 e liga o Kierchbierg ao centro e à Gare. Mesmo assim, o trânsito na hora do rush (<b>d'Spëtzestonn</b>) é famoso: mais de 200 mil <b>Frontalieren</b> (ou <b>Grenzgänger</b>) vêm todo dia da França, da Bélgica e da Alemanha, perto de metade de quem trabalha no país.</p>
+<ul><li><button class="say" data-say="Ech stoung eng hallef Stonn am Stau.">Ech stoung eng hallef Stonn am Stau.</button> (<i>stoung</i> = pretérito de <i>stoen</i>, muito usado para engarrafamento)</li>
+<li><button class="say" data-say="Ech steigen op der Gare ëm.">Ech steigen op der Gare ëm.</button> (Faço baldeação na estação: <i>ëmsteigen</i> é separável.)</li></ul>
+<p><b>Reciclagem:</b> o sistema é levado a sério, e cada Gemeng tem o seu calendário de coleta.</p>
+<div class="table-wrap"><table><tr><th>O quê</th><th>Onde</th></tr>
+<tr><td>Garrafas de plástico, latas, caixinhas de bebida</td><td>no saco azul da <b>Valorlux</b> (<i>de bloe Sak</i>)</td></tr>
+<tr><td>Pilhas, tintas, remédios vencidos, lâmpadas, óleo</td><td><b>SuperDrecksKëscht</b> (no Recyclingszenter ou na coleta móvel)</td></tr>
+<tr><td>Vidro</td><td>nos contêineres de vidro da rua</td></tr>
+<tr><td>Papel, resto de comida, lixo comum</td><td>nas <i>Poubellen</i> da Gemeng (as cores variam de comuna para comuna)</td></tr>
+<tr><td>Móveis, entulho, eletrônicos</td><td>no <b>Recyclingszenter</b></td></tr></table></div>
+<p><b>Passiva para regras:</b> <button class="say" data-say="De bloe Sak gëtt all zwou Wochen ofgeholl.">De bloe Sak gëtt all zwou Wochen ofgeholl.</button> · <button class="say" data-say="Eng al Batterie gëtt net mam normalen Dreck ewechgeheit.">Eng al Batterie gëtt net mam normalen Dreck ewechgeheit.</button> (Uma pilha velha não é jogada fora com o lixo comum.)</p>
+<p><b>Sugerir com o conjuntivo II:</b> <button class="say" data-say="Wann méi Leit den Tram huele géifen, hätte mir manner Stau.">Wann méi Leit den Tram huele géifen, hätte mir manner Stau.</button> · <button class="say" data-say="Et wier besser, mam Vëlo op d'Aarbecht ze fueren.">Et wier besser, mam Vëlo op d'Aarbecht ze fueren.</button></p>
+<p>🇱🇺 <b>Dica cultural:</b> o combustível é mais barato que nos vizinhos, então nas fronteiras há filas de carros estrangeiros para abastecer (o "turismo de tanque"). O governo dá subsídios (<b>Subsiden</b>) para painéis solares, bombas de calor, isolamento e carros elétricos: vale perguntar na Gemeng ou no site do governo antes de reformar.</p>`,
+      vocab:[["de Stau","o engarrafamento (pl. d'Stauen)"],["d'Spëtzestonn","a hora do rush (pl. d'Spëtzestonnen)"],["de Verkéier","o trânsito"],["de Frontalier","o trabalhador fronteiriço (pl. d'Frontalieren)"],["de Grenzgänger","o trabalhador fronteiriço (pl. d'Grenzgänger)"],["d'Grenz","a fronteira (pl. d'Grenzen)"],["d'Busspuer","a faixa de ônibus (pl. d'Busspueren)"],["d'Vëlospist","a ciclovia (pl. d'Vëlospisten)"],["de Busarrêt","o ponto de ônibus (pl. d'Busarrêten)"],["ëmsteigen","fazer baldeação (ëmgestigen)"],["de Covoiturage","a carona compartilhada"],["d'Ëmwelt","o meio ambiente"],["de Klimawandel","a mudança climática"],["d'Loftverschmotzung","a poluição do ar"],["d'Poubelle","a lata de lixo (pl. d'Poubellen)"],["de Recyclingszenter","o centro de reciclagem (pl. d'Recyclingszenteren)"],["recycléieren","reciclar (recycléiert)"],["ewechgeheien","jogar fora (ewechgeheit)"],["d'Batterie","a pilha, a bateria (pl. d'Batterien)"],["de Stroum","a eletricidade, a luz"],["d'Heizung","o aquecimento (pl. d'Heizungen)"],["de Subsid","o subsídio (pl. d'Subsiden)"],["ëmweltfrëndlech","ecológico, que não polui"],["spueren","economizar (gespuert)"],
+["Zënter 2020 fiert een am ganze Land gratis mam Bus, mam Zuch a mam Tram.","Desde 2020 se anda de graça no país inteiro de ônibus, trem e Tram."],["Ech stoung eng hallef Stonn am Stau.","Fiquei meia hora parado no engarrafamento."],["Ech steigen op der Gare ëm.","Faço baldeação na estação."],["Ech huelen den Tram op de Kierchbierg.","Pego o Tram para o Kirchberg."],["Vill Frontalieren fuere mam Auto op d'Aarbecht.","Muitos fronteiriços vão de carro para o trabalho."],["Wou kommen d'Fläschen aus Plastik hin?","Onde vão as garrafas de plástico?"],["Déi kommen an de bloe Sak.","Essas vão no saco azul."],["Eng al Batterie gëtt net mam normalen Dreck ewechgeheit.","Uma pilha velha não é jogada fora com o lixo comum."],["De bloe Sak gëtt all zwou Wochen ofgeholl.","O saco azul é recolhido a cada duas semanas."],["Maach d'Luucht aus, wann s de erausgees!","Apague a luz quando sair!"],["Wann méi Leit den Tram huele géifen, hätte mir manner Stau.","Se mais gente pegasse o Tram, teríamos menos engarrafamento."],["Et wier besser, mam Vëlo op d'Aarbecht ze fueren.","Seria melhor ir de bicicleta para o trabalho."]],
+      dialog:{ title:"Conversa no ponto de ônibus em Bertrange",
+        lines:[["Nadine","Moien! Waart Dir och op den 222? Hien huet schonn erëm zéng Minutte Retard.","Bom dia! O senhor também está esperando o 222? Ele já está de novo dez minutos atrasado."],
+["Isaac","Jo. Op der Route d'Arlon ass all Moie Stau. Do stinn all d'Frontalieren aus der Belsch.","Sim. Na Route d'Arlon tem engarrafamento toda manhã. Lá ficam parados todos os fronteiriços da Bélgica."],
+["Nadine","Dat stëmmt. Mäi Mann ass Belsch, hie fiert all Dag vun Arel aus. Hie brauch eng Stonn fir zwanzeg Kilometer!","É verdade. Meu marido é belga, ele vem todo dia de Arlon. Ele leva uma hora para vinte quilômetros!"],
+["Isaac","Firwat hëlt hien net den Zuch? Dee wier méi séier.","Por que ele não pega o trem? Seria mais rápido."],
+["Nadine","Den Zuch ass just op der Lëtzebuerger Säit gratis. Mee Dir hutt Recht, mir sollten dat eng Kéier ausrechnen.","O trem só é de graça do lado luxemburguês. Mas o senhor tem razão, a gente deveria fazer as contas um dia."],
+["Isaac","Ech sinn d'lescht Joer ganz op de Bus ëmgeklommen. Ech hunn domat vill Sue gespuert.","No ano passado mudei de vez para o ônibus. Economizei muito dinheiro com isso."],
+["Nadine","Mir hunn eisen zweeten Auto verkaf an e Vëlo kaf. D'Kanner fuere mam Vëlo an d'Schoul.","Nós vendemos o nosso segundo carro e compramos uma bicicleta. As crianças vão de bicicleta para a escola."],
+["Isaac","Gutt Iddi! Wann et méi Vëlospisten hei géif ginn, géif ech dat och maachen.","Boa ideia! Se houvesse mais ciclovias aqui, eu também faria isso."],
+["Nadine","Pardon, ech hunn nach eng Fro: Wësst Dir, wou ech al Batterien ofginn kann?","Desculpe, tenho mais uma pergunta: o senhor sabe onde posso entregar pilhas velhas?"],
+["Isaac","Am Recyclingszenter, bei der SuperDrecksKëscht. A vill Supermarchéen hunn och eng Këscht fir Batterien.","No centro de reciclagem, na SuperDrecksKëscht. E muitos supermercados também têm uma caixa para pilhas."],
+["Nadine","Super, merci! Ah, do kënnt de Bus endlech.","Ótimo, obrigada! Ah, lá vem o ônibus, finalmente."],
+["Isaac","Voilà. A gratis ass e jo och!","Pronto. E de graça ele é, né!"]],
+        questions:[{ q:"Por que o ônibus está atrasado?", options:["Por causa do engarrafamento na Route d'Arlon","Por causa de uma greve","Por causa da neve"], answer:"Por causa do engarrafamento na Route d'Arlon" },
+{ q:"De onde vem o marido da Nadine?", options:["De Arlon, na Bélgica","De Thionville, na França","De Trier, na Alemanha"], answer:"De Arlon, na Bélgica" },
+{ q:"O que a família da Nadine fez?", options:["Vendeu o segundo carro e comprou uma bicicleta","Comprou um carro elétrico","Mudou para perto da estação"], answer:"Vendeu o segundo carro e comprou uma bicicleta" },
+{ q:"Onde se entregam pilhas velhas?", options:["No centro de reciclagem ou em supermercados","No saco azul","Na lata de lixo comum"], answer:"No centro de reciclagem ou em supermercados" }] },
+      drills:[{ lb:"Ech ___ eng hallef Stonn am Stau.", answer:"stoung", pt:"Fiquei meia hora parado no engarrafamento.", hint:"stoen, pretérito" },
+{ lb:"Eng al Batterie gëtt net mam normalen Dreck ___.", answer:"ewechgeheit", pt:"Uma pilha velha não é jogada fora com o lixo comum.", hint:"ewechgeheien, particípio" },
+{ lb:"De bloe Sak ___ all zwou Wochen ofgeholl.", answer:"gëtt", pt:"O saco azul é recolhido a cada duas semanas.", hint:"passiva, presente" },
+{ lb:"Ech steigen op der Gare ___.", answer:"ëm", pt:"Faço baldeação na estação.", hint:"verbo separável" },
+{ lb:"Wann méi Leit den Tram huele ___, hätte mir manner Stau.", answer:"géifen", pt:"Se mais gente pegasse o Tram, teríamos menos engarrafamento.", hint:"conjuntivo II, plural" },
+{ lb:"Et ___ besser, mam Vëlo op d'Aarbecht ze fueren.", answer:"wier", pt:"Seria melhor ir de bicicleta para o trabalho.", hint:"sinn, conjuntivo II" },
+{ lb:"Ech hunn domat vill Sue ___.", answer:"gespuert", pt:"Economizei muito dinheiro com isso.", hint:"spueren, particípio" },
+{ lb:"Maach d'Luucht ___, wann s de erausgees!", answer:"aus", pt:"Apague a luz quando sair!", hint:"ausmaachen, imperativo" },
+{ lb:"Firwat ___ hien net den Zuch?", answer:"hëlt", pt:"Por que ele não pega o trem?", hint:"huelen, 3ª pessoa" },
+{ lb:"Den Zuch, ___ op Arel fiert, ass just op der Lëtzebuerger Säit gratis.", answer:"deen", pt:"O trem que vai para Arlon só é grátis do lado luxemburguês.", hint:"pronome relativo masculino" },
+{ lb:"Wann et méi Vëlospisten ___ ginn, géif ech mam Vëlo fueren.", answer:"géif", pt:"Se houvesse mais ciclovias, eu iria de bicicleta.", hint:"conjuntivo II de ginn" }] },
 ]}
 );
