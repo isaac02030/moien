@@ -6,6 +6,7 @@
 <meta name="color-scheme" content="dark light">
 <meta name="description" content="Aprenda luxemburguês (Lëtzebuergesch) do A1 ao C1, partindo do português.">
 <meta name="theme-color" content="#070a14">
+<script>try{var s=JSON.parse(localStorage.getItem("moien-lb-v1"));if(s&&s.theme==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="64x64" href="icones/favicon-64.png">
 <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
@@ -42,6 +43,8 @@ kbd{font:inherit}
 @media (prefers-reduced-motion:reduce){.pwa-instalar{transition:none}}
 .pwa-dica{position:fixed;left:12px;right:12px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--card-b);border-radius:var(--radius);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:var(--shadow)}
 .pwa-dica p{flex:1;font-size:.95rem}
+body.in-lesson .pwa-dica,body.in-lesson .pwa-instalar,body:not([data-view=home]) .pwa-dica{display:none}
+body[data-view=home]:has(.pwa-dica){padding-bottom:250px}
 .pwa-dica button{flex:none;padding:8px 14px;border:0;border-radius:999px;background:var(--blue);color:#fff;font-weight:700;cursor:pointer}
 
 /* Fundo aurora */
@@ -51,6 +54,7 @@ kbd{font:inherit}
 .aurora i:nth-child(2){background:var(--blue);bottom:-28vmax;right:-18vmax;animation-delay:-8s}
 .aurora i:nth-child(3){background:var(--violet);top:35%;left:35%;width:34vmax;height:34vmax;opacity:.16;animation-delay:-15s}
 [data-theme=light] .aurora i{opacity:.16}
+@media (max-width:640px),(prefers-reduced-motion:reduce){.aurora i{animation:none;filter:blur(70px)}}
 @keyframes float{to{transform:translate(9vmax,7vmax) scale(1.15) rotate(40deg)}}
 
 /* Topo */
@@ -176,7 +180,7 @@ th{color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.0
 .opts{display:grid;gap:12px;grid-template-columns:1fr 1fr}
 @media(max-width:640px){.opts{grid-template-columns:1fr}}
 .opt{display:flex;align-items:center;gap:12px;text-align:left;padding:16px;border-radius:16px;background:var(--card);border:2px solid var(--card-b);border-bottom-width:5px;cursor:pointer;font-weight:700;font-size:1rem;transition:transform .12s,border-color .2s,background .2s}
-.opt:hover:not(:disabled){transform:translateY(-2px);border-color:color-mix(in srgb,var(--blue) 50%,var(--card-b))}
+@media (hover:hover){.opt:hover:not(:disabled){transform:translateY(-2px);border-color:color-mix(in srgb,var(--blue) 50%,var(--card-b))}}
 .opt:active:not(:disabled){transform:translateY(2px)}
 .opt kbd{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-size:.8rem;border:1px solid var(--card-b);color:var(--muted)}
 .opt span{overflow-wrap:anywhere}
@@ -266,6 +270,28 @@ select{padding:12px;border-radius:12px;border:1px solid var(--card-b);background
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* === Conselho Moien: correções P0 de design === */
+[data-theme=light]{--ok:#15803d;--bad:#b91c1c;--gold:#a16207}
+[data-theme=light] .btn.primary{background:linear-gradient(135deg,#0369a1,#4338ca)}
+[data-theme=light] .eyebrow{color:#0369a1}
+[data-theme=light] .badge{color:#0b1020}
+.brand .dot{margin-left:-10px}
+.icon-btn,#st-theme{min-width:44px;min-height:44px}
+.back{min-height:44px}
+body.in-lesson .top{display:none}
+body.in-lesson main{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:0}
+.lesson{min-height:calc(100dvh - max(12px,env(safe-area-inset-top)))}
+.foot{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding:16px max(var(--pad),calc(50vw - 360px)) calc(16px + env(safe-area-inset-bottom))}
+@media (max-height:700px){.opt{padding:12px 14px}.prompt{padding:14px 16px;margin-bottom:16px}}
+.foot.ok .btn.primary{background:var(--ok);box-shadow:0 5px 0 color-mix(in srgb,var(--ok) 55%,#000)}
+.foot.bad .btn.primary{background:var(--bad);box-shadow:0 5px 0 color-mix(in srgb,var(--bad) 55%,#000)}
+.tinput.right{border-color:var(--ok)}
+.tinput.wrong{border-color:var(--bad)}
+.line .chip:disabled{opacity:1}
+.bank .chip:disabled{opacity:.35}
+.fb .yours{display:block;opacity:.85}
+.grades{margin-bottom:calc(100px + env(safe-area-inset-bottom));scroll-margin-bottom:calc(100px + env(safe-area-inset-bottom))}
 </style>
 </head>
 <body>
@@ -304,7 +330,7 @@ const COURSE = [
   { level:"A1", name:"Iniciante", color:"#22c55e", desc:"Saudações, apresentações, números, família, café, artigos, sinn e hunn, cores e comida.", units:[
     { id:"a1-1", icon:"👋", title:"Saudações",
       notes:`<p><b>Moien</b> é o cumprimento mais comum e vale a qualquer hora do dia. Com desconhecidos, chefes e pessoas mais velhas use <b>Dir</b> (o senhor / a senhora). Com amigos e crianças use <b>du</b> (você).</p>
-<p>Pronúncia: <b>ë</b> é um "e" fraco (como o "e" final de "leite" no português de Portugal). <b>é</b> é um "ê" fechado. <b>ue</b> soa como "u-a": <button class="say" data-say="Gutt Nuecht">Gutt Nuecht</button>.</p>
+<p>Pronúncia: <b>ë</b> é um "e" fraco (um "e" curto e neutro, como o "e" de "de" falado rápido em "gente de casa"). <b>é</b> é um "ê" fechado. <b>ue</b> soa como "u-a": <button class="say" data-say="Gutt Nuecht">Gutt Nuecht</button>.</p>
 <p>Dica para lusófonos: palavras francesas como <b>Merci</b> e <b>Pardon</b> são usadas no dia a dia.</p>`,
       vocab:[["Moien","Olá (a qualquer hora)"],["Gudde Moien","Bom dia"],["Gudde Mëtteg","Boa tarde"],["Gudden Owend","Boa noite (ao chegar)"],["Gutt Nuecht","Boa noite (ao dormir)"],["Äddi","Tchau"],["Wéi geet et?","Como vai?"],["Et geet gutt, merci.","Vou bem, obrigado."],["Wann ech gelift","Por favor"],["Merci villmools","Muito obrigado"],["Bis muer!","Até amanhã!"],["Pardon","Desculpe / Com licença"]]},
     { id:"a1-2", icon:"🙋", title:"Apresentar-se",
@@ -313,7 +339,7 @@ const COURSE = [
 <tr><td>ech (eu)</td><td>wunnen</td><td>heeschen</td></tr><tr><td>du (você)</td><td>wunns</td><td>heeschs</td></tr>
 <tr><td>hien / hatt (ele / ela)</td><td>wunnt</td><td>heescht</td></tr><tr><td>mir (nós)</td><td>wunnen</td><td>heeschen</td></tr>
 <tr><td>dir / Dir (vocês / o senhor)</td><td>wunnt</td><td>heescht</td></tr><tr><td>si (eles)</td><td>wunnen</td><td>heeschen</td></tr></table></div>
-<p>Para cidades e para o país usa-se <b>zu</b>: <button class="say" data-say="Ech wunnen zu Lëtzebuerg.">Ech wunnen zu Lëtzebuerg.</button></p>`,
+<p>Para cidades e para o próprio Luxemburgo usa-se <b>zu</b> (para outros países, <b>a</b>: <i>Ech wunnen a Brasilien</i>): <button class="say" data-say="Ech wunnen zu Lëtzebuerg.">Ech wunnen zu Lëtzebuerg.</button></p>`,
       vocab:[["Ech heeschen Ana.","Eu me chamo Ana."],["Wéi heeschs du?","Como você se chama?"],["Wéi heescht Dir?","Como o(a) senhor(a) se chama?"],["Ech kommen aus Brasilien.","Eu venho do Brasil."],["Ech kommen aus Portugal.","Eu venho de Portugal."],["Wou wunns du?","Onde você mora?"],["Ech wunnen zu Lëtzebuerg.","Eu moro em Luxemburgo."],["Ech schwätzen e bësse Lëtzebuergesch.","Eu falo um pouco de luxemburguês."],["Schwätzt Dir Portugisesch?","O(a) senhor(a) fala português?"],["Freet mech!","Prazer!"]]},
     { id:"a1-3", icon:"🔢", title:"Números",
       notes:`<p>Para contar diz-se <b>eent</b>. Antes de substantivo usa-se o artigo: <b>en</b> (masc./neutro) e <b>eng</b> (fem.).</p>
@@ -382,13 +408,13 @@ const COURSE = [
       vocab:[["Wéi vill kascht dat?","Quanto custa isso?"],["Dat ass ze deier.","Isso é caro demais."],["bëlleg","barato"],["deier","caro"],["d'Täsch","a bolsa"],["Kann ech mat Kaart bezuelen?","Posso pagar com cartão?"],["Ech kucken nëmmen.","Só estou olhando."]]},
     { id:"a2-6", icon:"📖", title:"Leitura: meu dia",
       notes:`<p>Leia o texto, ouça cada frase e tente contar a sua rotina do mesmo jeito.</p>
-<ul><li><button class="say" data-say="Ech stinn all Moien um sechs Auer op.">Ech stinn all Moien um sechs Auer op.</button> (Eu me levanto todo dia às seis horas.)</li>
+<ul><li><button class="say" data-say="Ech stinn all Moien um sechs Auer op.">Ech stinn all Moien um sechs Auer op.</button> (Eu me levanto toda manhã às seis horas.)</li>
 <li><button class="say" data-say="Ech huelen de Bus an d'Stad.">Ech huelen de Bus an d'Stad.</button> (Pego o ônibus para o centro.)</li>
 <li><button class="say" data-say="Moies drénken ech e Kaffi.">Moies drénken ech e Kaffi.</button> (De manhã eu tomo um café.)</li>
 <li><button class="say" data-say="Owes kachen ech mat menger Famill.">Owes kachen ech mat menger Famill.</button> (À noite cozinho com a minha família.)</li>
 <li><button class="say" data-say="Gëschter sinn ech an de Supermarché gaangen.">Gëschter sinn ech an de Supermarché gaangen.</button> (Ontem fui ao supermercado.)</li></ul>
 <p>Note a inversão: quando <b>Moies</b> ou <b>Owes</b> abre a frase, o verbo vem logo depois e o sujeito vai para a 3ª posição.</p>`,
-      vocab:[["Ech stinn all Moien um sechs Auer op.","Eu me levanto todo dia às seis horas."],["Ech huelen de Bus an d'Stad.","Pego o ônibus para o centro."],["Moies drénken ech e Kaffi.","De manhã eu tomo um café."],["Owes kachen ech mat menger Famill.","À noite cozinho com a minha família."],["Gëschter sinn ech an de Supermarché gaangen.","Ontem fui ao supermercado."]]},
+      vocab:[["Ech stinn all Moien um sechs Auer op.","Eu me levanto toda manhã às seis horas."],["Ech huelen de Bus an d'Stad.","Pego o ônibus para o centro."],["Moies drénken ech e Kaffi.","De manhã eu tomo um café."],["Owes kachen ech mat menger Famill.","À noite cozinho com a minha família."],["Gëschter sinn ech an de Supermarché gaangen.","Ontem fui ao supermercado."]]},
     { id:"a2-7", icon:"💪", title:"Verbos modais",
       notes:`<p>Os verbos modais ficam na 2ª posição e mandam o outro verbo, no infinitivo, para o fim da frase: <button class="say" data-say="Ech kann haut net kommen.">Ech kann haut net kommen.</button></p>
 <ul><li><b>kënnen</b> (poder, saber): ech kann, du kanns, hie kann</li>
@@ -422,9 +448,9 @@ const COURSE = [
       vocab:[["Ech si krank.","Estou doente."],["Mäi Kapp deet wéi.","Minha cabeça dói."],["Ech hu Féiwer.","Estou com febre."],["den Dokter","o médico"],["d'Medikament","o remédio"],["Ech brauch e Rendez-vous beim Dokter.","Preciso de uma consulta médica."],["Gutt Besserung!","Melhoras!"]]},
     { id:"b1-3", icon:"💭", title:"Condicional",
       notes:`<p>Condicional = <b>géif</b> + infinitivo no fim: <button class="say" data-say="Ech géif gär reesen.">Ech géif gär reesen.</button></p>
-<p>Alguns verbos têm forma própria: <b>hätt</b> (teria), <b>wier</b> (seria), <b>kéint</b> (poderia). Na 2ª pessoa: <b>Kéins du ...?</b></p>
+<p>Alguns verbos têm forma própria: <b>hätt</b> (teria), <b>wier</b> (seria), <b>kéint</b> (poderia). Na 2ª pessoa: <b>Kéints du ...?</b></p>
 <div class="table-wrap"><table><tr><th>ech</th><th>du</th><th>hien/hatt</th><th>mir</th><th>dir</th><th>si</th></tr><tr><td>géif</td><td>géifs</td><td>géif</td><td>géifen</td><td>géift</td><td>géifen</td></tr></table></div>`,
-      vocab:[["Ech géif gär reesen.","Eu gostaria de viajar."],["Wann ech Zäit hätt, géif ech méi liesen.","Se eu tivesse tempo, leria mais."],["Kéins du mer hëllefen?","Você poderia me ajudar?"],["Dat wier flott.","Isso seria legal."],["Ech hätt léiwer Téi.","Eu preferiria chá."]]},
+      vocab:[["Ech géif gär reesen.","Eu gostaria de viajar."],["Wann ech Zäit hätt, géif ech méi liesen.","Se eu tivesse tempo, leria mais."],["Kéints du mer hëllefen?","Você poderia me ajudar?"],["Dat wier flott.","Isso seria legal."],["Ech hätt léiwer Téi.","Eu preferiria chá."]]},
     { id:"b1-4", icon:"🔗", title:"Conectores",
       notes:`<p><b>well</b> (porque) e <b>datt</b> (que) abrem orações subordinadas, e nelas o verbo vai para o <b>fim</b>: <button class="say" data-say="well ech hei wunnen">... well ech hei wunnen</button>.</p>
 <p><b>awer</b> (mas) e <b>oder</b> (ou) não mudam a ordem. Com <b>dofir</b> (por isso) e <b>trotzdeem</b> (mesmo assim) o verbo vem logo depois, pela regra V2.</p>`,
@@ -448,17 +474,17 @@ const COURSE = [
     { id:"b1-8", icon:"🎨", title:"Adjetivos e comparação",
       notes:`<p>Depois do verbo o adjetivo não muda: <button class="say" data-say="D'Haus ass grouss.">D'Haus ass grouss.</button> Antes do substantivo ele concorda com o gênero: <i>e klengen Hond</i> (masculino), <i>eng kleng Kaz</i> (feminino), <i>e klengt Kand</i> (neutro).</p>
 <p>Comparativo com <b>méi ... wéi</b> e superlativo com <b>am ...sten</b>: <button class="say" data-say="Lëtzebuerg ass méi kleng wéi Portugal.">Lëtzebuerg ass méi kleng wéi Portugal.</button></p>`,
-      vocab:[["D'Haus ass grouss.","A casa é grande."],["e klengen Hond","um cão pequeno"],["eng kleng Kaz","uma gata pequena"],["e klengt Kand","uma criança pequena"],["Lëtzebuerg ass méi kleng wéi Portugal.","Luxemburgo é menor que Portugal."],["Dat ass am beschten.","Isso é o melhor."],["Hien ass méi al wéi ech.","Ele é mais velho que eu."]]},
+      vocab:[["D'Haus ass grouss.","A casa é grande."],["e klengen Hond","um cachorro pequeno"],["eng kleng Kaz","uma gata pequena"],["e klengt Kand","uma criança pequena"],["Lëtzebuerg ass méi kleng wéi Portugal.","Luxemburgo é menor que Portugal."],["Dat ass am beschten.","Assim é melhor."],["Hien ass méi al wéi ech.","Ele é mais velho que eu."]]},
     { id:"b1-9", icon:"💛", title:"Sentimentos",
       notes:`<p>A maioria dos sentimentos usa <b>sinn</b> + adjetivo: <button class="say" data-say="Ech si frou.">Ech si frou.</button> Medo usa <b>hunn</b>: <button class="say" data-say="Ech hunn Angscht.">Ech hunn Angscht.</button></p>
-<p>Verbos reflexivos com <b>mech</b> e <b>mer</b>: <i>sech freeën</i> (ficar contente), <i>sech Suergen maachen</i> (preocupar-se).</p>`,
+<p>Verbos reflexivos com <b>mech</b> e <b>mer</b>: <i>sech freeën</i> (ficar contente), <i>sech Suerge maachen</i> (preocupar-se).</p>`,
       vocab:[["frou","feliz"],["traureg","triste"],["rosen","zangado"],["nervös","nervoso"],["Ech si frou.","Estou feliz."],["Hien ass traureg.","Ele está triste."],["Ech hunn Angscht.","Estou com medo."],["Ech freeë mech.","Fico contente."],["Ech maache mer Suergen.","Estou preocupado."]]},
     { id:"b1-10", icon:"⏳", title:"Pretérito (Imperfekt)",
       notes:`<p>Na fala o passado normal é o Perfekt. Alguns verbos muito frequentes preferem o Imperfekt:</p>
 <ul><li><b>sinn</b> → ech war, du wars, hie war, mir waren</li>
 <li><b>hunn</b> → ech hat, du has, hien hat, mir haten</li>
-<li><b>ginn</b> (haver) → et gouf</li>
-<li><b>kënnen</b> → ech konnt · <b>wëllen</b> → ech wollt · <b>mussen</b> → ech misst · <b>wëssen</b> → ech wousst</li></ul>`,
+<li><b>ginn</b> (dar; <i>et gëtt</i> = há) → et gouf (havia)</li>
+<li><b>kënnen</b> → ech konnt · <b>wëllen</b> → ech wollt · <b>mussen</b> → ech musst · <b>wëssen</b> → ech wousst</li></ul>`,
       vocab:[["Ech war gëschter krank.","Ontem eu estava doente."],["Mir haten e schéine Weekend.","Tivemos um fim de semana bonito."],["Hie konnt net kommen.","Ele não pôde vir."],["Ech wousst dat net.","Eu não sabia disso."],["Et gouf vill Leit.","Havia muita gente."],["Ech wollt just Moien soen.","Eu só queria dizer olá."]]}
   ]},
   { level:"B2", name:"Intermediário superior", color:"#8b5cf6", desc:"Opiniões, cultura, voz passiva, orações relativas, hipóteses, moradia e cartas formais.", units:[
@@ -481,7 +507,7 @@ const COURSE = [
       notes:`<p>Para hipóteses e desejos usa-se o conjuntivo II: <b>wier</b> (seria/estaria), <b>hätt</b> (teria) e <b>géif</b> + infinitivo para os outros verbos.</p>
 <p>Com <b>wann</b> (se) o verbo vai para o fim da oração: <button class="say" data-say="Wann ech Zäit hätt, géif ech reesen.">Wann ech Zäit hätt, géif ech reesen.</button></p>
 <p>Para o passado use <b>hätt</b> ou <b>wier</b> + particípio: <button class="say" data-say="Wann ech dat gewosst hätt, wier ech komm.">Wann ech dat gewosst hätt, wier ech komm.</button></p>`,
-      vocab:[["Wann ech Zäit hätt, géif ech reesen.","Se eu tivesse tempo, viajaria."],["Wann ech räich wier, géif ech en Haus kafen.","Se eu fosse rico, compraria uma casa."],["Wann ech dat gewosst hätt, wier ech komm.","Se eu soubesse disso, teria vindo."],["Ech géif léiwer doheem bleiwen.","Eu preferiria ficar em casa."],["Kéints du mer hëllefen?","Você poderia me ajudar?"],["Ech hätt gär méi Zäit.","Eu gostaria de ter mais tempo."],["Dat wier flott!","Isso seria ótimo!"]]},
+      vocab:[["Wann ech Zäit hätt, géif ech reesen.","Se eu tivesse tempo, viajaria."],["Wann ech räich wier, géif ech en Haus kafen.","Se eu fosse rico, compraria uma casa."],["Wann ech dat gewosst hätt, wier ech komm.","Se eu tivesse sabido disso, teria vindo."],["Ech géif léiwer doheem bleiwen.","Eu preferiria ficar em casa."],["Kéints du mer hëllefen?","Você poderia me ajudar?"],["Ech hätt gär méi Zäit.","Eu gostaria de ter mais tempo."],["Dat wier flott!","Isso seria ótimo!"]]},
     { id:"b2-6", icon:"🔑", title:"Moradia",
       notes:`<p>Diálogo numa visita a um apartamento:</p>
 <ul><li><button class="say" data-say="Ech sichen eng Wunneng mat zwou Schlofkummeren.">Ech sichen eng Wunneng mat zwou Schlofkummeren.</button> (Procuro um apartamento com dois quartos.)</li>
@@ -582,7 +608,14 @@ function h(tag, attrs, ...kids){
 }
 function shuffle(a){ for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 const pick = a => a[Math.floor(Math.random() * a.length)];
-const norm = s => s.toLowerCase().replace(/[’`´]/g, "'").replace(/[.,!?;:"«»()…]/g, " ").replace(/\s+/g, " ").trim();
+const norm = s => s.normalize("NFC").toLowerCase().replace(/[’‘ʼ`´]/g, "'").replace(/[.,!?;:"«»“”„()…]/g, " ").replace(/-/g, " ").replace(/\s+/g, " ").trim();
+function lev(a, b){ // distância de edição (para aceitar 1 erro de digitação)
+  const d = Array.from({ length:a.length + 1 }, (_, i) => [i]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+    d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+  return d[a.length][b.length];
+}
 const strip = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 function dayStr(offset = 0){
   const d = new Date(); d.setDate(d.getDate() + offset);
@@ -591,10 +624,33 @@ function dayStr(offset = 0){
 
 /* ================= ESTADO ================= */
 const STORE = "moien-lb-v1";
-const defaults = () => ({ xp:0, streak:0, lastDay:null, done:{}, srs:{}, voice:"", speaker:"doreen", rate:0.85, theme:"dark", goal:30, unlockAll:false, today:{ date:"", xp:0 } });
+const defaults = () => ({ v:2, xp:0, streak:0, lastDay:null, done:{}, srs:{}, voice:"", speaker:"doreen", rate:0.85, theme:"dark", goal:30, unlockAll:false, today:{ date:"", xp:0 } });
+const SCHEMA = 2;
+function migrate(s){
+  if (!s.v || s.v < 2){ // v1 → v2: cartões "a1-1|3" (índice) viram "Moien" (a própria expressão)
+    const srs = {};
+    for (const [k, card] of Object.entries(s.srs || {})){
+      if (!card || typeof card !== "object") continue;
+      const [uid, idx] = k.split("|");
+      const u = ALL.find(x => x.id === uid);
+      const v = u && /^\d+$/.test(idx || "") ? u.vocab[Number(idx)] : null;
+      const nk = v ? v[0] : k;
+      if (!srs[nk] || (card.interval || 0) > (srs[nk].interval || 0)) srs[nk] = card;
+    }
+    s.srs = srs; s.v = 2;
+  }
+  return s;
+}
 function load(){
-  try { const s = JSON.parse(localStorage.getItem(STORE)); return s && typeof s === "object" ? { ...defaults(), ...s } : defaults(); }
-  catch { return defaults(); }
+  try {
+    const s = JSON.parse(localStorage.getItem(STORE));
+    if (!s || typeof s !== "object") return defaults();
+    const st = { ...defaults(), ...migrate(s) };
+    if (![10, 30, 50, 100].includes(st.goal)) st.goal = 30;
+    if (!(st.rate >= 0.5 && st.rate <= 1.2)) st.rate = 0.85;
+    if (!st.done || typeof st.done !== "object") st.done = {};
+    return st;
+  } catch { return defaults(); }
 }
 function save(){ try { localStorage.setItem(STORE, JSON.stringify(state)); } catch { /* armazenamento indisponível */ } }
 let state = load();
@@ -608,17 +664,20 @@ function bumpStreak(){
   state.lastDay = t;
 }
 const effectiveStreak = () => (state.lastDay === dayStr() || state.lastDay === dayStr(-1)) ? state.streak : 0;
-const isUnlocked = gi => state.unlockAll || gi === 0 || !!state.done[ALL[gi - 1].id];
+const isUnlocked = gi => state.unlockAll || gi === 0 || !!state.done[ALL[gi].id] || !!state.done[ALL[gi - 1].id];
 function nextUnitIndex(){ for (let i = 0; i < ALL.length; i++){ if (isUnlocked(i) && !state.done[ALL[i].id]) return i; } return -1; }
+let vocabIndex = null;
 function getItem(key){
-  const [uid, idx] = key.split("|");
-  const u = ALL.find(x => x.id === uid);
-  const v = u && u.vocab[Number(idx)];
-  return v ? { lb:v[0], pt:v[1] } : null;
+  if (!vocabIndex){ vocabIndex = new Map(); ALL.forEach(u => u.vocab.forEach(v => { if (!vocabIndex.has(v[0])) vocabIndex.set(v[0], { lb:v[0], pt:v[1] }); })); }
+  return vocabIndex.get(key) || null;
 }
 const dueKeys = () => Object.keys(state.srs).filter(k => state.srs[k].due <= Date.now() && getItem(k));
 
-function applyTheme(){ document.documentElement.dataset.theme = state.theme === "light" ? "light" : "dark"; }
+function applyTheme(){
+  const light = state.theme === "light";
+  document.documentElement.dataset.theme = light ? "light" : "dark";
+  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = light ? "#f3f6ff" : "#070a14";
+}
 function updateStats(){
   $("#st-streak").textContent = effectiveStreak();
   $("#st-xp").textContent = state.xp;
@@ -689,6 +748,8 @@ function speakTTS(clean, rate){
   u.rate = rate || state.rate;
   speechSynthesis.speak(u);
 }
+let speakTimer = null;
+function speakLater(text){ clearTimeout(speakTimer); speakTimer = setTimeout(() => speak(text), 300); }
 function speak(text, rate){
   const clean = String(text).replace(/\.\.\.|…/g, " ").trim();
   if (!clean) return;
@@ -700,8 +761,12 @@ function speak(text, rate){
   a.playbackRate = Math.min(1.2, Math.max(0.5, rate || state.rate));
   currentAudio = a;
   a.play().catch(err => {
+    if (currentAudio !== a) return;
+    currentAudio = null;
     if (err && err.name === "AbortError") return;
-    if (currentAudio === a){ currentAudio = null; speakTTS(clean, rate); }
+    if (err && err.name === "NotAllowedError"){ toast("Toque em 🔊 para ouvir"); return; }
+    if (!navigator.onLine){ toast("Este áudio ainda não foi baixado para uso offline."); return; }
+    speakTTS(clean, rate);
   });
 }
 function speakerField(status){
@@ -732,7 +797,9 @@ function voiceStatus(){
 /* ================= NAVEGAÇÃO ================= */
 const app = $("#app");
 let view = "home", curUnit = 0, lesson = null, rv = null, recorder = null;
+let navigated = false;
 function go(v){
+  clearTimeout(speakTimer); stopAudio(); navigated = true;
   if (recorder && recorder.state === "recording") recorder.stop();
   if (v !== "review") rv = null;
   view = v; render();
@@ -752,7 +819,12 @@ function render(){
   app.replaceChildren(el);
   document.querySelectorAll(".dock button").forEach(b => b.classList.toggle("active", b.dataset.view === view || (view === "unit" && b.dataset.view === "home")));
   updateStats();
+  document.body.dataset.view = view;
   window.scrollTo(0, 0);
+  if (navigated){
+    const t = app.querySelector("h1, .q-title");
+    if (t){ t.setAttribute("tabindex", "-1"); t.focus({ preventScroll:true }); }
+  }
 }
 
 /* ================= TRILHA ================= */
@@ -874,7 +946,7 @@ function distractors(it, unit, key){
 function renderLesson(){
   const L = lesson;
   if (!L){ view = "home"; return renderHome(); }
-  const bar = h("i"), hearts = h("span", { class:"hearts", "aria-label":"Vidas" });
+  const bar = h("i"), hearts = h("span", { class:"hearts", role:"img" });
   const box = h("div", { class:"ex-box" });
   const fb = h("div", { class:"fb", role:"status", "aria-live":"polite" });
   const btn = h("button", { class:"btn primary", type:"button", onclick:check }, "Verificar");
@@ -900,6 +972,7 @@ function updateBar(){
   L.els.bar.style.width = Math.min(100, p) + "%";
   L.els.bar.parentElement.setAttribute("aria-valuenow", String(Math.min(100, p)));
   L.els.hearts.textContent = "❤️ " + L.hearts;
+  L.els.hearts.setAttribute("aria-label", `${L.hearts} ${L.hearts === 1 ? "vida" : "vidas"}`);
 }
 function promptBox(text){
   return h("div", { class:"prompt glass glow" },
@@ -933,7 +1006,7 @@ function renderExercise(){
     case "lb2pt":
       L.mode = "choice"; L.answer = it.pt;
       wrap.append(h("h2", { class:"q-title" }, "O que significa?"), promptBox(it.lb), optList(distractors(it, unit, "pt"), false));
-      setTimeout(() => speak(it.lb), 300);
+      speakLater(it.lb);
       break;
     case "pt2lb":
       L.mode = "choice"; L.answer = it.lb;
@@ -948,7 +1021,7 @@ function renderExercise(){
           h("button", { class:"listen-big", type:"button", "aria-label":"Ouvir de novo", onclick:() => speak(it.lb) }, "🔊"),
           h("button", { class:"listen-slow", type:"button", "aria-label":"Ouvir devagar", onclick:() => speak(it.lb, 0.55) }, "🐢")),
         optList(distractors(it, unit, "lb"), false));
-      setTimeout(() => speak(it.lb), 300);
+      speakLater(it.lb);
       break;
     case "type": {
       L.mode = "type"; L.answer = it.lb;
@@ -979,13 +1052,13 @@ function renderExercise(){
         line.replaceChildren(...chosen.map(t => h("button", { class:"chip", type:"button", onclick:() => {
           if (L.state !== "answer") return;
           chosen.splice(chosen.indexOf(t), 1); draw();
-        } }, t.w)));
+        } }, t.w.replace(/[.,!?;:…]+$/, ""))));
         bank.replaceChildren(...sh.map(t => h("button", { class:"chip", type:"button", disabled:chosen.includes(t), onclick:() => {
           if (L.state !== "answer") return;
           chosen.push(t); draw();
-        } }, t.w)));
+        } }, t.w.replace(/[.,!?;:…]+$/, ""))));
         L.built = chosen.map(t => t.w);
-        L.els.btn.disabled = chosen.length === 0;
+        L.els.btn.disabled = chosen.length < tokens.length;
       };
       draw();
       wrap.append(h("h2", { class:"q-title" }, "Monte a frase em luxemburguês"),
@@ -999,9 +1072,9 @@ function check(){
   const L = lesson;
   if (!L) return;
   if (L.state === "done"){ const to = L.exitTo; lesson = null; go(to); return; }
-  if (L.state === "answered"){ advance(); return; }
+  if (L.state === "answered"){ if (performance.now() - (L.answeredAt || 0) > 400) advance(); return; }
   const ex = L.queue[L.idx];
-  let ok = false, note = "";
+  let ok = false, note = "", almost = false;
   if (L.mode === "choice"){
     if (L.sel == null) return;
     ok = L.sel === L.answer;
@@ -1014,23 +1087,27 @@ function check(){
     const a = norm(L.input.value), b = norm(L.answer);
     if (!a) return;
     if (a === b) ok = true;
-    else if (strip(a) === strip(b)){ ok = true; note = "Atenção aos acentos: " + L.answer; }
+    else if (strip(a) === strip(b)){ ok = true; almost = true; note = "Quase! Atenção aos acentos: " + L.answer; }
+    else if (b.length >= 6 && lev(a, b) === 1){ ok = true; almost = true; note = "Quase! Um errinho de digitação: " + L.answer; }
     L.input.disabled = true;
+    L.input.classList.add(ok ? "right" : "wrong");
   } else {
     if (!L.built.length) return;
     ok = L.built.join(" ") === L.answer;
     L.els.box.querySelectorAll(".chip").forEach(c => { c.disabled = true; });
   }
-  L.state = "answered";
+  L.state = "answered"; L.answeredAt = performance.now();
   if (ok){
-    L.correct++; if (!ex.retry) L.firstTry++;
+    L.correct++; if (!ex.retry && !almost) L.firstTry++;
     L.els.foot.className = "foot ok";
     L.els.fb.replaceChildren(h("strong", {}, pick(PRAISE)), h("small", {}, note || `${ex.item.lb} = ${ex.item.pt}`));
     speak(ex.item.lb);
   } else {
     L.mistakes++; L.hearts--;
     L.els.foot.className = "foot bad";
-    L.els.fb.replaceChildren(h("strong", {}, "Resposta correta:"), h("small", {}, `${ex.item.lb} = ${ex.item.pt}`));
+    const yours = L.mode === "type" ? L.input.value.trim() : L.mode === "order" ? L.built.join(" ") : "";
+    L.els.fb.replaceChildren(h("strong", {}, "Resposta correta:"), h("small", {}, `${ex.item.lb} = ${ex.item.pt}`),
+      yours ? h("small", { class:"yours" }, `Você escreveu: ${yours}`) : "");
     if (L.hearts > 0) L.queue.push({ ...ex, retry:true });
   }
   updateBar();
@@ -1049,7 +1126,8 @@ function finishLesson(){
   const firstTime = !state.done[u.id];
   addXP(xp); bumpStreak();
   state.done[u.id] = true;
-  u.vocab.forEach((_, i) => { const k = u.id + "|" + i; if (!state.srs[k]) state.srs[k] = { ease:2.5, interval:0, reps:0, due:Date.now() }; });
+  u.vocab.forEach(([lb]) => { if (!state.srs[lb]) state.srs[lb] = { ease:2.5, interval:0, reps:0, due:Date.now() + DAY }; });
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
   save(); updateStats();
   L.state = "done"; L.exitTo = "home";
   const acc = Math.round(L.firstTry / L.total * 100);
@@ -1085,9 +1163,9 @@ const DAY = 864e5;
 function schedule(card, g){
   const c = { ...card };
   if (g === 0){ c.reps = 0; c.interval = 0; c.ease = Math.max(1.3, c.ease - 0.2); c.due = Date.now() + 10 * 60e3; return c; }
-  if (g === 1){ c.interval = Math.max(1, Math.round((c.interval || 1) * 1.2)); c.ease = Math.max(1.3, c.ease - 0.15); }
-  else if (g === 2){ c.interval = c.reps === 0 ? 1 : c.reps === 1 ? 3 : Math.round(c.interval * c.ease); }
-  else { c.interval = c.reps === 0 ? 3 : Math.round((c.interval || 1) * c.ease * 1.3); c.ease += 0.15; }
+  if (g === 1){ c.interval = c.reps === 0 ? 1 : Math.max(1, Math.round((c.interval || 1) * 1.2)); c.ease = Math.max(1.3, c.ease - 0.15); }
+  else if (g === 2){ c.interval = c.reps === 0 ? 2 : c.reps === 1 ? 4 : Math.max((c.interval || 1) + 1, Math.round(c.interval * c.ease)); }
+  else { c.interval = c.reps === 0 ? 4 : Math.max((c.interval || 1) + 2, Math.round((c.interval || 1) * c.ease * 1.3)); c.ease += 0.15; }
   c.reps++; c.due = Date.now() + c.interval * DAY;
   return c;
 }
@@ -1129,26 +1207,30 @@ function renderReview(){
       h("div", { class:"face glass" },
         h("span", { class:"big" }, it.lb),
         h("button", { class:"spk", type:"button", "aria-label":`Ouvir: ${it.lb}`, "data-say":it.lb }, "🔊")),
-      h("div", { class:"face back-face glass" },
+      h("div", { class:"face back-face glass", "aria-hidden":"true", inert:true },
         h("span", { class:"big" }, it.lb),
         h("span", { class:"pt" }, it.pt),
         h("button", { class:"spk", type:"button", "aria-label":`Ouvir: ${it.lb}`, "data-say":it.lb }, "🔊"))));
   const controls = h("div", {});
   const grade = g => {
     state.srs[key] = schedule(card, g);
+    if (g === 0 && rv.queue.filter(k => k === key).length < 3) rv.queue.push(key);
     addXP(2); bumpStreak(); save();
     rv.done++; rv.idx++;
     render();
   };
   const showGrades = () => {
     flash.classList.add("flipped");
+    const bf = flash.querySelector(".back-face"); bf.removeAttribute("aria-hidden"); bf.inert = false;
+    flash.querySelector(".face:not(.back-face)").inert = true;
     const names = ["De novo","Difícil","Bom","Fácil"];
     controls.replaceChildren(h("div", { class:"grades", role:"group", "aria-label":"Como foi lembrar?" },
       names.map((n, g) => h("button", { class:`g${g}`, type:"button", onclick:() => grade(g) }, n, h("small", {}, label(schedule(card, g)))))));
+    requestAnimationFrame(() => controls.querySelector(".grades").scrollIntoView({ block:"end", behavior:"smooth" }));
   };
   controls.append(h("div", { class:"center" }, h("button", { class:"btn primary big-btn", type:"button", onclick:showGrades }, "Mostrar resposta")));
   wrap.append(h("div", { class:"meta" }, h("span", { class:"pill" }, `${rv.idx + 1} / ${rv.queue.length}`)), flash, controls);
-  setTimeout(() => speak(it.lb), 300);
+  speakLater(it.lb);
   return wrap;
 }
 
@@ -1275,12 +1357,48 @@ function renderSettings(){
       h("div", { class:"field" }, h("label", { class:"check" }, unlock, "Liberar todas as unidades (para quem já sabe o básico)"))),
     h("section", { class:"glass section" },
       h("h2", {}, "Progresso"),
-      h("p", { class:"muted" }, "O progresso fica salvo apenas neste navegador."),
+      h("p", { class:"muted" }, "O progresso fica salvo apenas neste navegador. Faça um backup de vez em quando (o Safari pode apagar dados de sites não instalados após 7 dias sem uso)."),
+      h("div", { class:"rec-row", style:"margin-top:12px" },
+        h("button", { class:"btn ghost", type:"button", onclick:exportProgress }, "⬇️ Exportar progresso"),
+        h("button", { class:"btn ghost", type:"button", onclick:importProgress }, "⬆️ Importar progresso"),
+        h("button", { class:"btn ghost", type:"button", onclick:e => downloadAudio(e.currentTarget) }, "📥 Baixar áudios (offline)")),
       h("div", { class:"rec-row", style:"margin-top:12px" },
         h("button", { class:"btn danger", type:"button", onclick:() => {
           if (!confirm("Apagar todo o progresso? Esta ação não pode ser desfeita.")) return;
           const theme = state.theme; state = defaults(); state.theme = theme; save(); toast("Progresso apagado"); go("home");
         } }, "Apagar progresso"))));
+}
+
+function exportProgress(){
+  const blob = new Blob([JSON.stringify({ app:"moien", exported:new Date().toISOString(), state }, null, 1)], { type:"application/json" });
+  const a = h("a", { href:URL.createObjectURL(blob), download:`moien-progresso-${dayStr()}.json` });
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function importProgress(){
+  const inp = h("input", { type:"file", accept:"application/json,.json" });
+  inp.addEventListener("change", async () => {
+    try {
+      const data = JSON.parse(await inp.files[0].text());
+      const s = data && data.app === "moien" ? data.state : data;
+      if (!s || typeof s !== "object" || typeof s.xp !== "number" || typeof s.srs !== "object") throw new Error("formato");
+      if (!confirm("Substituir o progresso atual pelo do arquivo?")) return;
+      localStorage.setItem(STORE, JSON.stringify(s)); state = load(); save(); applyTheme(); toast("Progresso importado ✅"); go("home");
+    } catch { toast("Arquivo inválido."); }
+  });
+  inp.click();
+}
+async function downloadAudio(btn){
+  if (!("serviceWorker" in navigator) || !navigator.serviceWorker.controller){ toast("Recarregue a página e tente de novo."); return; }
+  const texts = new Set(PRON.map(p => p[2]));
+  ALL.forEach(u => { u.vocab.forEach(v => texts.add(v[0])); const d = document.createElement("div"); d.innerHTML = u.notes; d.querySelectorAll("[data-say]").forEach(e => texts.add(e.dataset.say)); });
+  const files = new Set([...texts].map(t => audioFile(cleanSay(t))).filter(Boolean));
+  Object.values(window.MOIEN_EXAMPLES || {}).flat().forEach(e => e && e.id && files.add(`audio/lod/${e.id}.m4a`));
+  const list = [...files]; let n = 0, fail = 0; btn.disabled = true;
+  for (let i = 0; i < list.length; i += 6){
+    await Promise.all(list.slice(i, i + 6).map(f => fetch(f).then(r => { if (!r.ok) fail++; return r.arrayBuffer(); }).catch(() => { fail++; })));
+    n = Math.min(list.length, i + 6); btn.textContent = `📥 ${n}/${list.length}`;
+  }
+  btn.disabled = false; btn.textContent = fail ? `⚠️ ${fail} falharam, tente de novo` : "✅ Áudios offline prontos";
 }
 
 /* ================= EFEITOS ================= */

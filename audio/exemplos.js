@@ -18,7 +18,7 @@ window.MOIEN_EXAMPLES = {
    "id": "060a45508579"
   },
   {
-   "lb": "Mir gesinn eis en Donneschdeg mir gesinn eis nächsten Donneschdeg.",
+   "lb": "Mir gesinn eis en Donneschdeg.",
    "pt": "quinta-feira",
    "id": "6914608bf1e5"
   }
@@ -35,7 +35,7 @@ window.MOIEN_EXAMPLES = {
    "id": "3b6b13a41669"
   },
   {
-   "lb": "Mir gesinn eis en Dënschdeg mir gesinn eis nächsten Dënschdeg.",
+   "lb": "Mir gesinn eis en Dënschdeg.",
    "pt": "terça-feira",
    "id": "004115d2d36d"
   }
@@ -59,12 +59,12 @@ window.MOIEN_EXAMPLES = {
    "id": "47fbc0e3986d"
   },
   {
-   "lb": "Mir gesinn eis e Freideg mir gesinn eis nächste Freideg.",
+   "lb": "Mir gesinn eis e Freideg.",
    "pt": "sexta-feira",
    "id": "7de460c221da"
   },
   {
-   "lb": "Mir hunn eis e Freideg gesinn mir hunn eis leschte Freideg gesinn.",
+   "lb": "Mir hunn eis e Freideg gesinn.",
    "pt": "sexta-feira",
    "id": "626e8219d765"
   }
@@ -110,12 +110,12 @@ window.MOIEN_EXAMPLES = {
    "id": "6adeff57c3c3"
   },
   {
-   "lb": "Mir gesinn eis e Méindeg mir gesinn eis nächste Méindeg.",
+   "lb": "Mir gesinn eis e Méindeg.",
    "pt": "segunda-feira",
    "id": "bdbc30762419"
   },
   {
-   "lb": "Ech sinn him e Méindeg begéint ech sinn him leschte Méindeg begéint.",
+   "lb": "Ech sinn him e Méindeg begéint.",
    "pt": "segunda-feira",
    "id": "f3a4865e1534"
   }
@@ -127,12 +127,12 @@ window.MOIEN_EXAMPLES = {
    "id": "2c434e32fde2"
   },
   {
-   "lb": "Mir gesinn eis e Mëttwoch mir gesinn eis nächste Mëttwoch.",
+   "lb": "Mir gesinn eis e Mëttwoch.",
    "pt": "quarta-feira",
    "id": "092a2c5269e8"
   },
   {
-   "lb": "Ech sinn him e Mëttwoch begéint ech sinn him leschte Mëttwoch begéint.",
+   "lb": "Ech sinn him e Mëttwoch begéint.",
    "pt": "quarta-feira",
    "id": "8370592da4ac"
   }
@@ -161,7 +161,7 @@ window.MOIEN_EXAMPLES = {
    "id": "9a6d2fe236af"
   },
   {
-   "lb": "EGS eis Direktesch kennt kee Pardon! eis Direktesch gräift duerch, ouni Rücksicht ze huelen.",
+   "lb": "Eis Direktesch kennt kee Pardon!",
    "pt": "perdão",
    "id": "c4604a3aa841"
   },
@@ -195,7 +195,7 @@ window.MOIEN_EXAMPLES = {
    "id": "a8f2490e1d92"
   },
   {
-   "lb": "Mir gesinn eis e Samschdeg mir gesinn eis nächste Samschdeg.",
+   "lb": "Mir gesinn eis e Samschdeg.",
    "pt": "sábado",
    "id": "94028916ca72"
   }
@@ -241,7 +241,7 @@ window.MOIEN_EXAMPLES = {
    "id": "ebb7e0e114f7"
   },
   {
-   "lb": "Mir gesinn eis e Sonndeg mir gesinn eis nächste Sonndeg.",
+   "lb": "Mir gesinn eis e Sonndeg.",
    "pt": "domingo",
    "id": "7c37dd5e6436"
   }
@@ -350,12 +350,12 @@ window.MOIEN_EXAMPLES = {
    "id": "b0ebe8468efc"
   },
   {
-   "lb": "EGS ech krut dat Blot vum Himmel versprach ech krut Versprieche gemaach, déi net konnte gehale ginn.",
+   "lb": "Ech krut dat Blot vum Himmel versprach.",
    "pt": "azul",
    "id": "ba0497d7804c"
   },
   {
-   "lb": "EGS mäi Cousin kann dat Blot vum Himmel léien, ouni eng Minn ze verzéien mäi Cousin kann onverschimmt léien, ouni eng Minn ze verzéien.",
+   "lb": "Mäi Cousin kann dat Blot vum Himmel léien, ouni eng Minn ze verzéien.",
    "pt": "azul",
    "id": "26c3e8c70e4a"
   }
@@ -372,7 +372,7 @@ window.MOIEN_EXAMPLES = {
    "id": "7ff1521f0cfb"
   },
   {
-   "lb": "EGS du bass net hei, fir brong ze ginn! seet een zu engem, deen net effikass schafft.",
+   "lb": "Du bass net hei, fir brong ze ginn!",
    "pt": "bronzeado, moreno",
    "id": "6d7157ad8aa0"
   }
@@ -384,12 +384,12 @@ window.MOIEN_EXAMPLES = {
    "id": "ad19359b2c34"
   },
   {
-   "lb": "EGS hei kritt ee gutt Qualitéit fir bëllegt Geld hei kritt ee gutt Qualitéit fir wéineg Suen.",
+   "lb": "Hei kritt ee gutt Qualitéit fir bëllegt Geld.",
    "pt": "barato",
    "id": "a144517ddff3"
   },
   {
-   "lb": "Fuer mam Bus, dat gëtt dech méi bëlleg! fuer mam Bus, dat kascht dech manner Suen!",
+   "lb": "Fuer mam Bus, dat gëtt dech méi bëlleg!",
    "pt": "barato",
    "id": "11017fbd82b3"
   }
@@ -446,12 +446,12 @@ window.MOIEN_EXAMPLES = {
    "id": "f2c488c03b19"
   },
   {
-   "lb": "EGS dat do ass mir esou wichteg ewéi dat deeglecht Brout! dat do ass mir ganz wichteg.",
+   "lb": "Dat do ass mir esou wichteg ewéi dat deeglecht Brout!",
    "pt": "pão",
    "id": "1808069f5d69"
   },
   {
-   "lb": "EGS de Brigang sëtzt elo bei Waasser a Brout de Brigang ass elo am Prisong.",
+   "lb": "De Brigang sëtzt elo bei Waasser a Brout.",
    "pt": "pão",
    "id": "00c2f40553d0"
   }
@@ -470,7 +470,7 @@ window.MOIEN_EXAMPLES = {
    "id": "5e4dbe3ba600"
   },
   {
-   "lb": "De Grand-Duc huet d'Chamber op eng Receptioun an de Palais agelueden de Grand-Duc huet d'Membere vun der Chamber op eng Receptioun an de Palais agelueden.",
+   "lb": "De Grand-Duc huet d'Chamber op eng Receptioun an de Palais agelueden.",
    "pt": "Câmara dos Deputados",
    "id": "cf086bc9b3a8"
   },
@@ -657,7 +657,7 @@ window.MOIEN_EXAMPLES = {
    "id": "cc5d3c5296e9"
   },
   {
-   "lb": "Ech maachen eis e Sonndeg eng Gromper fir bei de Fësch ech kachen eis e Sonndeg Grompere fir bei de Fësch.",
+   "lb": "Ech maachen eis e Sonndeg eng Gromper fir bei de Fësch.",
    "pt": "batata",
    "id": "7862a1985316"
   }
@@ -737,7 +737,7 @@ window.MOIEN_EXAMPLES = {
    "id": "10d212811115"
   },
   {
-   "lb": "EGS si verdroe sech ewéi Hond a Kaz si verdroe sech guer net.",
+   "lb": "Si verdroe sech ewéi Hond a Kaz.",
    "pt": "gato",
    "id": "eb6124b6c1c8"
   }
@@ -749,7 +749,7 @@ window.MOIEN_EXAMPLES = {
    "id": "23e5b63a09ed"
   },
   {
-   "lb": "Mir brauchen eng nei Kichen mir brauchen eng nei Ariichtung fir an eis Kichen.",
+   "lb": "Mir brauchen eng nei Kichen.",
    "pt": "cozinha",
    "id": "bcc93419b187"
   },
@@ -786,12 +786,12 @@ window.MOIEN_EXAMPLES = {
  "d'Meedchen": [
   {
    "lb": "Wat ass dat e léift Meedchen!",
-   "pt": "rapariga",
+   "pt": "menina, moça",
    "id": "d31759ec79a6"
   },
   {
    "lb": "Hie bestit e räicht Meedchen.",
-   "pt": "rapariga",
+   "pt": "menina, moça",
    "id": "ddcd1352ba80"
   },
   {
@@ -807,7 +807,7 @@ window.MOIEN_EXAMPLES = {
    "id": "431f367e8118"
   },
   {
-   "lb": "EGS wann s du séngs, geet d'Mëllech ëm! du séngs ganz falsch!",
+   "lb": "Wann s du séngs, geet d'Mëllech ëm!",
    "pt": "leite",
    "id": "6c7a86679ceb"
   }
@@ -850,7 +850,7 @@ window.MOIEN_EXAMPLES = {
    "id": "b2b86ac6396d"
   },
   {
-   "lb": "EGS de Vendeur wollt eis uschmieren, mee seng Rechnung goung net op de Vendeur wollt eis uschmieren, mee et ass em net gelongen.",
+   "lb": "De Vendeur wollt eis uschmieren, mee seng Rechnung goung net op.",
    "pt": "cálculo",
    "id": "7b211a8d3cf7"
   },
@@ -1051,7 +1051,7 @@ window.MOIEN_EXAMPLES = {
    "id": "2959af450536"
   },
   {
-   "lb": "EGS dat gëtt en deiere Spaass! dat wäert vill Sue kaschten.",
+   "lb": "Dat gëtt en deiere Spaass!",
    "pt": "caro",
    "id": "66ca3119b3cf"
   }
@@ -1140,12 +1140,12 @@ window.MOIEN_EXAMPLES = {
    "id": "0ade70d1a49b"
   },
   {
-   "lb": "EGS mäi Papp huet sech gréng a giel geiergert mäi Papp huet sech ganz vill geiergert.",
+   "lb": "Mäi Papp huet sech gréng a giel geiergert.",
    "pt": "amarelo",
    "id": "6fcea1759e34"
   },
   {
-   "lb": "EGS dat do ass net dat Gielt vum Ee! dat do ass net optimal.",
+   "lb": "Dat do ass net dat Gielt vum Ee!",
    "pt": "amarelo",
    "id": "250501bd5976"
   }
@@ -1162,7 +1162,7 @@ window.MOIEN_EXAMPLES = {
    "id": "0793e715b9ea"
   },
   {
-   "lb": "EGS et ass, fir gro Hoer ze kréien! et ass fir ze verzweiwelen!",
+   "lb": "Et ass, fir gro Hoer ze kréien!",
    "pt": "cinzento",
    "id": "0f82129e7ffa"
   }
@@ -1174,12 +1174,12 @@ window.MOIEN_EXAMPLES = {
    "id": "49b9376c07dd"
   },
   {
-   "lb": "Du däerfs eréischt iwwer d'Strooss goen, wann et gréng gëtt! du däerfs eréischt iwwer d'Strooss goen, wann d'Luucht gréng gëtt.",
+   "lb": "Du däerfs eréischt iwwer d'Strooss goen, wann et gréng gëtt!",
    "pt": "verde",
    "id": "d884aa8ad04d"
   },
   {
-   "lb": "EGS ech hu mech gréng a giel geiergert! ech hu mech ganz vill geiergert.",
+   "lb": "Ech hu mech gréng a giel geiergert!",
    "pt": "verde",
    "id": "24bf240a0db3"
   }
@@ -1220,7 +1220,7 @@ window.MOIEN_EXAMPLES = {
    "id": "a3f6d6a9d87a"
   },
   {
-   "lb": "EGS ech brauch en neit Puer Schong, ech hunn dat hei schonn honnert Joer ech brauch en neit Puer Schong, ech hunn dat hei scho ganz laang.",
+   "lb": "Ech brauch en neit Puer Schong, ech hunn dat hei schonn honnert Joer.",
    "pt": "cem",
    "id": "28f6ff7f3656"
   }
@@ -1249,7 +1249,7 @@ window.MOIEN_EXAMPLES = {
    "id": "4a37f411124d"
   },
   {
-   "lb": "EGS well hatt rose mat him war, huet hatt hie lénks leie gelooss well hatt rose mat him war, huet hatt hien ignoréiert.",
+   "lb": "Well hatt rose mat him war, huet hatt hie lénks leie gelooss.",
    "pt": "(à) esquerda",
    "id": "81ac2a0f6dd2"
   },
@@ -1266,12 +1266,12 @@ window.MOIEN_EXAMPLES = {
    "id": "90f7d60dbda1"
   },
   {
-   "lb": "Eis Hochzäit ass nach net fir haut a muer! eis Hochzäit ass nach wäit ewech.",
+   "lb": "Eis Hochzäit ass nach net fir haut a muer!",
    "pt": "amanhã",
    "id": "2672e3434174"
   },
   {
-   "lb": "EGS muer ass nach en Dag! seet een, wann ee sech net brauch ze fläissen.",
+   "lb": "Muer ass nach en Dag!",
    "pt": "amanhã",
    "id": "bde49ab1bf43"
   }
@@ -1341,7 +1341,7 @@ window.MOIEN_EXAMPLES = {
    "id": "8fd8debf593e"
   },
   {
-   "lb": "Hal dech riets! fuer op der rietser Säit!",
+   "lb": "Hal dech riets!",
    "pt": "(à) direita",
    "id": "122e2fed02bb"
   }
@@ -1537,7 +1537,7 @@ window.MOIEN_EXAMPLES = {
    "id": "ce79409fadb5"
   },
   {
-   "lb": "Ech kann der dat schwaarz op wäiss ginn ech kann der dat schrëftlech ginn.",
+   "lb": "Ech kann der dat schwaarz op wäiss ginn.",
    "pt": "branco",
    "id": "507444a0270d"
   }
