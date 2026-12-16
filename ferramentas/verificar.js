@@ -10,7 +10,8 @@ const err = m => { errors++; console.log("ERRO  " + m); }, warn = m => { warns++
 for (const f of files){
   try { require(path.resolve(f)); } catch (e){ err(`${f}: não carrega: ${e.message}`); }
 }
-const nRule = (text, where) => { // regra do n (Eifeler Regel): -n final cai antes de consoante que não seja n, d, t, z, h
+const nRule = () => {}; // a checagem da regra do n agora é feita com o LOD: python3 ferramentas/regra_n.py
+const nRuleHeur = (text, where) => { // regra do n (Eifeler Regel): -n final cai antes de consoante que não seja n, d, t, z, h
   const re = /([A-Za-zÀ-ÿ']+n)\s+([A-Za-zÀ-ÿ])/g; let m;
   while ((m = re.exec(text))){
     const w = m[1], next = m[2].toLowerCase();
