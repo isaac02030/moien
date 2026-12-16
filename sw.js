@@ -1,5 +1,5 @@
 /* Service worker do Moien: deixa o app funcionar offline e guarda os áudios já tocados. */
-const VERSAO = "moien-v3";
+const VERSAO = "moien-v5";
 const CACHE_AUDIO = "moien-audio-v1";
 const NUCLEO = [
   "./",
@@ -9,6 +9,16 @@ const NUCLEO = [
   "./audio/manifest.js",
   "./audio/exemplos.js",
   "./audio/tts.js",
+  "./conteudo/a1.js",
+  "./conteudo/a1-mais.js",
+  "./conteudo/a2.js",
+  "./conteudo/a2-mais.js",
+  "./conteudo/b1.js",
+  "./conteudo/b1-mais.js",
+  "./conteudo/b2.js",
+  "./conteudo/b2-mais.js",
+  "./conteudo/c1.js",
+  "./conteudo/c1-mais.js",
   "./icones/icone-192.png",
   "./icones/icone-512.png",
   "./icones/icone-maskable-512.png",
