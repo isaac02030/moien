@@ -158,7 +158,7 @@
 <p><b>Mann</b> é "homem" e também "marido"; <b>Fra</b> é "mulher" e também "esposa": <button class="say" data-say="Dat ass meng Fra.">Dat ass meng Fra.</button></p>
 <p>Detalhe cultural: para mulheres e meninas tratadas pelo primeiro nome, os luxemburgueses costumam usar o pronome neutro <b>hatt</b> em vez de <b>si</b>: <button class="say" data-say="Meng Schwëster heescht Bia. Hatt wunnt zu Rio.">Meng Schwëster heescht Bia. Hatt wunnt zu Rio.</button> Não é falta de respeito, é carinhoso e muito comum.</p>
 <p>As crianças chamam os avós de <b>Bomi</b> e <b>Bopi</b>.</p>`,
-      vocab:[["d'Mamm","a mãe (pl. d'Mammen)"],["de Papp","o pai (pl. d'Pappen)"],["d'Elteren","os pais"],["de Brudder","o irmão (pl. d'Bridder)"],["d'Schwëster","a irmã (pl. d'Schwësteren)"],["d'Geschwëster","os irmãos (irmãos e irmãs)"],["de Jong","o filho / o menino (pl. d'Jongen)"],["d'Duechter","a filha (pl. d'Diechter)"],["d'Kand","a criança / o filho (pl. d'Kanner)"],["d'Kanner","as crianças / os filhos"],["d'Bomi","a avó (pl. d'Bomien)"],["de Bopi","o avô (pl. d'Bopien)"],["d'Grousselteren","os avós"],["de Monni","o tio (pl. d'Monnien)"],["d'Tatta","a tia (pl. d'Tattaen)"],["de Koseng","o primo (pl. d'Kosengen)"],["d'Kusin","a prima (pl. d'Kusinnen)"],["den Enkel","o neto (pl. d'Enkelen)"],["de Mann","o homem / o marido (pl. d'Männer)"],["d'Fra","a mulher / a esposa (pl. d'Fraen)"],["d'Famill","a família (pl. d'Famillen)"],["bestuet","casado"],["Ech hunn zwee Kanner.","Eu tenho dois filhos."],["Dat ass mäi Brudder.","Este é o meu irmão."],["Hatt ass meng Schwëster.","Ela é a minha irmã."],["Ech hunn zwee Bridder an eng Schwëster.","Tenho dois irmãos e uma irmã."],["Hues du Geschwëster?","Você tem irmãos?"],["Ech hu keng Geschwëster.","Não tenho irmãos."],["Sidd Dir bestuet?","O(a) senhor(a) é casado(a)?"],["Jo, ech si bestuet.","Sim, sou casado."],["Dat ass meng Fra.","Esta é a minha esposa."],["Wéi heescht däi Papp?","Como se chama o seu pai?"],["Meng Eltere wunnen a Brasilien.","Meus pais moram no Brasil."],["Mäi Jong ass fënnef Joer al.","Meu filho tem cinco anos."],["Hutt Dir Kanner?","O(a) senhor(a) tem filhos?"],["Meng Duechter geet an d'Schoul.","Minha filha vai à escola."]],
+      vocab:[["d'Mamm","a mãe (pl. d'Mammen)"],["de Papp","o pai (pl. d'Pappen)"],["d'Elteren","os pais"],["de Brudder","o irmão (pl. d'Bridder)"],["d'Schwëster","a irmã (pl. d'Schwësteren)"],["d'Geschwëster","os irmãos (irmãos e irmãs)"],["de Jong","o filho / o menino (pl. d'Jongen)"],["d'Duechter","a filha (pl. d'Diechter)"],["d'Kand","a criança / o filho (pl. d'Kanner)"],["d'Kanner","as crianças / os filhos"],["d'Bomi","a avó (pl. d'Bomien)"],["de Bopi","o avô (pl. d'Bopien)"],["d'Grousselteren","os avós"],["de Monni","o tio (pl. d'Monnien)"],["d'Tatta","a tia (pl. d'Tattaen)"],["de Koseng","o primo (pl. d'Kosengen)"],["d'Kusin","a prima (pl. d'Kusinnen)"],["den Enkel","o neto (pl. d'Enkelen)"],["de Mann","o homem / o marido (pl. d'Männer)"],["d'Fra","a mulher / a esposa (pl. d'Fraen)"],["d'Famill","a família (pl. d'Famillen)"],["bestuet","casado"],["Ech hunn zwee Kanner.","Eu tenho dois filhos."],["Dat ass mäi Brudder.","Este é o meu irmão."],["Hatt ass meng Schwëster.","Ela é a minha irmã."],["Ech hunn zwee Bridder an eng Schwëster.","Tenho dois irmãos e uma irmã."],["Hues du Geschwëster?","Você tem irmãos?"],["Ech hu keng Geschwëster.","Não tenho irmãos."],["Sidd Dir bestuet?","O(a) senhor(a) é casado(a)?"],["Jo, ech si bestuet.","Sim, sou casado."],["Dat ass meng Fra.","Esta é a minha esposa."],["Wéi heescht däi Papp?","Como se chama o seu pai?"],["Meng Eltere wunnen a Brasilien.","Meus pais moram no Brasil."],["Mäi Jong ass fënnef Joer al.","Meu filho tem cinco anos."],["Hutt Dir Kanner?","O(a) senhor(a) tem filhos?"],["Wéi vill Kanner hues du?","Quantos filhos você tem?"],["Meng Duechter geet an d'Schoul.","Minha filha vai à escola."]],
       dialog:{ title:"Fotos da família",
         lines:[["Laura","Ass dat deng Famill?","Esta é a sua família?"],
           ["Isaac","Jo! Dat hei ass meng Mamm, an dat ass mäi Papp.","Sim! Esta aqui é a minha mãe, e este é o meu pai."],
@@ -227,6 +227,217 @@
         { lb:"Zesummen oder ___?", answer:"getrennt", pt:"Junto ou separado?" },
         { lb:"___ dës Plaz fräi?", answer:"Ass", pt:"Este lugar está livre?", hint:"sinn (3ª pessoa)" },
         { lb:"D'___, wann ech gelift.", answer:"Rechnung", pt:"A conta, por favor." }] },
-//PARTE2
+    { id:"a1-6", icon:"🏘️", title:"Diálogo: primeiro encontro com vizinhos",
+      goal:"Consigo me apresentar aos vizinhos, dizer onde moro no prédio, entender uma oferta de ajuda e aceitar quando alguém propõe nos tratarmos por du.",
+      notes:`<p>Ouça o diálogo inteiro, depois repita cada fala em voz alta. Isaac acabou de se mudar e encontra os vizinhos na escada. Ele junta tudo o que você aprendeu até aqui: saudações, apresentação, família e números.</p>
+<p><b>Onde você mora no prédio:</b> <button class="say" data-say="Ech wunnen uewen.">Ech wunnen uewen.</button> (em cima) · <button class="say" data-say="Mir wunnen ënnen.">Mir wunnen ënnen.</button> (embaixo) · <button class="say" data-say="Ech wunnen niewendrun.">Ech wunnen niewendrun.</button> (ao lado) · <button class="say" data-say="Ech wunnen am drëtte Stack.">Ech wunnen am drëtte Stack.</button> (no terceiro andar). Os andares: <i>am éischte, am zweete, am drëtte Stack</i>; também se diz <i>Etage</i>, do francês.</p>
+<p><b>Du ou Dir com os vizinhos?</b> Comece sempre com <b>Dir</b>. Normalmente a pessoa mais velha propõe a mudança: <button class="say" data-say="Mir kënnen eis duzen, oder?">Mir kënnen eis duzen, oder?</button> (a gente pode se tratar por du, não é?). Responda <b>Jo, gär!</b> A partir daí, use du.</p>
+<p><b>Nome de mulher com artigo neutro:</b> <i>de Mann vum Monique</i> (o marido da Monique). Assim como o pronome <i>hatt</i>, mulheres chamadas pelo primeiro nome costumam levar artigo neutro.</p>
+<p>Repare em <b>eisen neien Noper</b> (nosso novo vizinho): o adjetivo antes de substantivo masculino ganha <b>-en</b>; você vai ver isso a fundo na unidade de cores.</p>
+<p><b>Cultura:</b> em Luxemburgo é educado se apresentar aos vizinhos quando você se muda, e as regras do prédio (lixo, barulho depois das 22h, limpeza da escada) são levadas a sério. Uma boa relação com os vizinhos ajuda muito no dia a dia: são eles que recebem suas encomendas e avisam sobre o dia da coleta de lixo.</p>`,
+      vocab:[["de Noper","o vizinho (pl. d'Noperen)"],["d'Nopesch","a vizinha (pl. d'Nopeschen)"],["de Stack","o andar (pl. d'Stäck)"],["d'Etage","o andar (pl. d'Etagen)"],["de Lift","o elevador (pl. d'Lifter)"],["d'Trap","a escada (pl. d'Trapen)"],["de Keller","o porão (pl. d'Kelleren)"],["d'Bréifkëscht","a caixa de correio (pl. d'Bréifkëschten)"],["uewen","em cima"],["ënnen","embaixo"],["niewendrun","ao lado"],["nei","novo"],["roueg","tranquilo, silencioso"],["Ech sinn Ären neien Noper.","Sou o seu novo vizinho."],["Ech wunnen am drëtte Stack.","Moro no terceiro andar."],["Mir wunnen ënnen.","Nós moramos embaixo."],["Ech wunnen niewendrun.","Moro ao lado."],["Sidd Dir nei hei?","O(a) senhor(a) é novo(a) aqui?"],["Wëllkomm am Haus!","Bem-vindo ao prédio!"],["Wunnt Dir och hei?","O(a) senhor(a) também mora aqui?"],["Wou kommt Dir hier?","De onde o(a) senhor(a) é?"],["An Dir?","E o(a) senhor(a)?"],["Mir kënnen eis duzen.","A gente pode se tratar por du."],["Jo, gär!","Sim, com prazer!"],["Wann Dir eppes braucht, sot Bescheed.","Se precisar de alguma coisa, é só avisar."],["Du kanns ëmmer bei eis schellen.","Você pode tocar a nossa campainha quando quiser."],["D'Haus ass ganz roueg.","O prédio é bem tranquilo."],["Dat ass flott!","Que bacana!"],["Schéinen Owend nach!","Tenha uma boa noite!"],["Bis eng aner Kéier!","Até a próxima!"]],
+      dialog:{ title:"Na escada do prédio",
+        lines:[["Isaac","Gudde Moien! Ech sinn Ären neien Noper. Ech heeschen Isaac.","Bom dia! Sou o seu novo vizinho. Eu me chamo Isaac."],
+          ["Monique","Moien, Isaac! Wëllkomm am Haus! Ech sinn d'Monique Reuter.","Olá, Isaac! Bem-vindo ao prédio! Eu sou a Monique Reuter."],
+          ["Isaac","Freet mech! Wunnt Dir och hei?","Prazer! A senhora também mora aqui?"],
+          ["Monique","Jo, mir wunnen ënnen, am éischte Stack. Sidd Dir eleng hei?","Sim, nós moramos embaixo, no primeiro andar. O senhor mora sozinho?"],
+          ["Isaac","Jo, ech wunnen eleng, uewen am drëtte Stack.","Sim, moro sozinho, lá em cima, no terceiro andar."],
+          ["Monique","Wou kommt Dir hier?","De onde o senhor é?"],
+          ["Isaac","Ech kommen aus Brasilien. Ech léieren elo Lëtzebuergesch.","Eu venho do Brasil. Estou aprendendo luxemburguês agora."],
+          ["Monique","Dat ass flott! Dir schwätzt scho gutt.","Que bacana! O senhor já fala bem."],
+          ["Isaac","Merci, ech schwätzen e bëssen.","Obrigado, eu falo um pouquinho."],
+          ["Jos","Moien! Ech sinn de Jos, de Mann vum Monique.","Olá! Eu sou o Jos, o marido da Monique."],
+          ["Monique","Den Isaac ass eisen neien Noper.","O Isaac é o nosso novo vizinho."],
+          ["Jos","Wëllkomm! Mir kënnen eis duzen, oder?","Bem-vindo! A gente pode se tratar por du, não é?"],
+          ["Isaac","Jo, gär!","Sim, com prazer!"],
+          ["Monique","Du kanns ëmmer bei eis schellen, Isaac.","Você pode tocar a nossa campainha quando quiser, Isaac."],
+          ["Isaac","Villmools merci! Schéinen Owend nach!","Muito obrigado! Tenham uma boa noite!"],
+          ["Jos","Merci, gläichfalls. Bis eng aner Kéier!","Obrigado, igualmente. Até a próxima!"]],
+        questions:[{ q:"Em que andar o Isaac mora?", options:["No terceiro andar","No primeiro andar","No térreo"], answer:"No terceiro andar" },
+          { q:"Quem é o Jos?", options:["O marido da Monique","O irmão da Monique","Outro vizinho novo"], answer:"O marido da Monique" },
+          { q:"O que o Jos propõe?", options:["Que eles se tratem por du","Que tomem um café","Que falem francês"], answer:"Que eles se tratem por du" },
+          { q:"Onde moram os Reuter?", options:["No primeiro andar","No terceiro andar","Na casa ao lado"], answer:"No primeiro andar" }] },
+      drills:[{ lb:"Ech sinn Ären ___ Noper.", answer:"neien", pt:"Sou o seu novo vizinho.", hint:"nei (antes de substantivo masculino)" },
+        { lb:"Mir wunnen ___, am éischte Stack.", answer:"ënnen", pt:"Nós moramos embaixo, no primeiro andar." },
+        { lb:"Ech wunnen ___ am drëtte Stack.", answer:"uewen", pt:"Moro lá em cima, no terceiro andar." },
+        { lb:"___ am Haus!", answer:"Wëllkomm", pt:"Bem-vindo ao prédio!" },
+        { lb:"Mir kënnen eis ___.", answer:"duzen", pt:"A gente pode se tratar por du." },
+        { lb:"Ech sinn ___ Isaac.", answer:"den", pt:"Eu sou o Isaac.", hint:"artigo + nome masculino com vogal" },
+        { lb:"Ech sinn ___ Monique.", answer:"d'", pt:"Eu sou a Monique.", hint:"artigo + nome feminino" },
+        { lb:"___ Dir och hei?", answer:"Wunnt", pt:"O senhor também mora aqui?", hint:"wunnen (Dir)" },
+        { lb:"Wou ___ Dir hier?", answer:"kommt", pt:"De onde o senhor é?", hint:"kommen (Dir)" },
+        { lb:"Ech léieren ___ Lëtzebuergesch.", answer:"elo", pt:"Estou aprendendo luxemburguês agora." },
+        { lb:"Bis eng ___ Kéier!", answer:"aner", pt:"Até a próxima!" }] },
+
+    { id:"a1-7", icon:"🏷️", title:"Artigos e gênero",
+      goal:"Consigo usar o artigo certo (den/d', en/eng, keen/keng) e as formas de ênfase dee/déi/dat com os objetos e pessoas do dia a dia.",
+      notes:`<p>O luxemburguês tem três gêneros. O artigo definido é <b>den</b> (masculino) e <b>d'</b> (feminino, neutro e plural). O indefinido é <b>en</b> (masculino e neutro) e <b>eng</b> (feminino). A negação de um substantivo usa <b>keen / keng</b> ("nenhum").</p>
+<div class="table-wrap"><table><tr><th></th><th>masculino</th><th>feminino</th><th>neutro</th><th>plural</th></tr>
+<tr><td>definido (o, a)</td><td>den / de</td><td>d'</td><td>d'</td><td>d'</td></tr>
+<tr><td>indefinido (um, uma)</td><td>en / e</td><td>eng</td><td>en / e</td><td>–</td></tr>
+<tr><td>negativo (nenhum)</td><td>keen / kee</td><td>keng</td><td>keen / kee</td><td>keng</td></tr>
+<tr><td>ênfase (esse, essa)</td><td>deen / dee</td><td>déi</td><td>dat</td><td>déi</td></tr></table></div>
+<p>Pela regra do n, <b>den</b>, <b>en</b>, <b>keen</b> e <b>deen</b> perdem o n antes da maioria das consoantes: <button class="say" data-say="de Mann">de Mann</button>, <button class="say" data-say="e Kand">e Kand</button>, <button class="say" data-say="Ech hu kee Bic.">Ech hu kee Bic.</button> Antes de vogal ou de n, d, t, z, h o n fica: <button class="say" data-say="den Hond">den Hond</button>, <button class="say" data-say="Ech hu keen Auto.">Ech hu keen Auto.</button></p>
+<p><b>Boa notícia:</b> diferente do alemão, no luxemburguês o objeto direto (acusativo) usa os mesmos artigos do sujeito: <i>Den Hond ass hei</i> e <i>Ech gesinn den Hond</i>.</p>
+<p>Para apontar algo, use a forma de ênfase com <b>do</b> (ali): <button class="say" data-say="Déi Fra do schwätzt Lëtzebuergesch.">Déi Fra do schwätzt Lëtzebuergesch.</button></p>
+<p>Aprenda cada substantivo sempre junto com o artigo. O gênero nem sempre é igual ao do português: <i>d'Meedchen</i> (a menina) é neutro, <i>de Computer</i> é masculino. Algumas pistas: palavras em <b>-chen</b> são neutras; em <b>-ung</b> são femininas (<i>d'Zeitung</i>, <i>d'Rechnung</i>).</p>`,
+      vocab:[["den Hond","o cachorro (pl. d'Hënn)"],["d'Kaz","o gato / a gata (pl. d'Kazen)"],["en Hond","um cachorro"],["eng Kaz","um gato / uma gata"],["e Kand","uma criança"],["d'Meedchen","a menina, neutro (pl. d'Meedercher)"],["de Bouf","o menino (pl. d'Bouwen)"],["den Auto","o carro (pl. d'Autoen)"],["d'Buch","o livro, neutro (pl. d'Bicher)"],["de Schlëssel","a chave (pl. d'Schlësselen)"],["d'Zeitung","o jornal (pl. d'Zeitungen)"],["de Portmonni","a carteira (pl. d'Portmonnien)"],["de Brëll","os óculos (pl. d'Brëller)"],["de Bic","a caneta (pl. d'Bicken)"],["d'Heft","o caderno, neutro (pl. d'Hefter)"],["de Computer","o computador (pl. d'Computeren)"],["d'Auer","o relógio / a hora (pl. d'Aueren)"],["do","ali, lá"],["Dat ass keen Hond, dat ass eng Kaz!","Isso não é um cachorro, é um gato!"],["Ech hu keen Auto.","Não tenho carro."],["Ech hu kee Bic.","Não tenho caneta."],["Hues du e Bic?","Você tem uma caneta?"],["Wou ass mäi Schlëssel?","Cadê a minha chave?"],["Wou ass den Handy?","Cadê o celular?"],["Dat Buch ass gutt.","Esse livro é bom."],["Dee Mann do ass mäin Noper.","Aquele homem ali é o meu vizinho."],["Déi Fra do schwätzt Lëtzebuergesch.","Aquela mulher ali fala luxemburguês."],["Ech liesen d'Zeitung.","Eu leio o jornal."],["Ech hunn e Buch an eng Zeitung.","Tenho um livro e um jornal."],["D'Meedchen ass ganz léif.","A menina é muito querida."],["Dat ass eng gutt Fro.","Essa é uma boa pergunta."]],
+      dialog:{ title:"Cadê a chave?",
+        lines:[["Isaac","Ana, wou ass mäi Schlëssel?","Ana, cadê a minha chave?"],
+          ["Ana","Den Hausschlëssel? Um Dësch.","A chave de casa? Na mesa."],
+          ["Isaac","Nee, um Dësch ass kee Schlëssel.","Não, na mesa não tem chave nenhuma."],
+          ["Ana","Kuck an denger Täsch.","Olha na sua bolsa."],
+          ["Isaac","An der Täsch sinn e Bic, en Heft an eng Zeitung. Mee kee Schlëssel!","Na bolsa tem uma caneta, um caderno e um jornal. Mas nenhuma chave!"],
+          ["Ana","An dee Schlëssel do, beim Computer?","E aquela chave ali, perto do computador?"],
+          ["Isaac","Dat ass den Autosschlëssel.","Essa é a chave do carro."],
+          ["Ana","An den Handy? Hues du den Handy?","E o celular? Você está com o celular?"],
+          ["Isaac","Jo, den Handy hunn ech.","Sim, o celular eu tenho."],
+          ["Ana","Ah! Do ass e Schlëssel, ënnert der Zeitung!","Ah! Ali tem uma chave, embaixo do jornal!"],
+          ["Isaac","Super! Merci, Ana!","Ótimo! Obrigado, Ana!"],
+          ["Ana","Gär geschitt. An elo séier, de Bus kënnt!","De nada. E agora rápido, o ônibus está chegando!"]],
+        questions:[{ q:"O que o Isaac está procurando?", options:["A chave de casa","O celular","Um livro"], answer:"A chave de casa" },
+          { q:"O que tem na bolsa?", options:["Uma caneta, um caderno e um jornal","O celular e a chave","Um livro e um relógio"], answer:"Uma caneta, um caderno e um jornal" },
+          { q:"Onde estava a chave?", options:["Embaixo do jornal","Na mesa","Perto do computador"], answer:"Embaixo do jornal" },
+          { q:"Por que eles precisam se apressar?", options:["O ônibus está chegando","Estão atrasados para o trabalho","O café vai fechar"], answer:"O ônibus está chegando" }] },
+      drills:[{ lb:"___ Hond ass grouss.", answer:"Den", pt:"O cachorro é grande.", hint:"o (masc., H mantém o n)" },
+        { lb:"___Kaz ass hei.", answer:"D'", pt:"O gato está aqui.", hint:"a (fem.)" },
+        { lb:"Ech hunn ___ Hond.", answer:"en", pt:"Eu tenho um cachorro.", hint:"um (masc.)" },
+        { lb:"Ech hunn ___ Kaz.", answer:"eng", pt:"Eu tenho uma gata.", hint:"uma (fem.)" },
+        { lb:"Ech hunn ___ Buch.", answer:"e", pt:"Eu tenho um livro.", hint:"um (neutro, regra do n antes de B)" },
+        { lb:"Ech hu ___ Auto.", answer:"keen", pt:"Não tenho carro.", hint:"nenhum (masc., antes de vogal)" },
+        { lb:"Ech hu ___ Bic.", answer:"kee", pt:"Não tenho caneta.", hint:"keen + regra do n" },
+        { lb:"Ech hu ___ Zeitung.", answer:"keng", pt:"Não tenho jornal.", hint:"nenhum (fem.)" },
+        { lb:"___ Fra do schwätzt Lëtzebuergesch.", answer:"Déi", pt:"Aquela mulher ali fala luxemburguês.", hint:"ênfase, fem." },
+        { lb:"___ Buch ass gutt.", answer:"Dat", pt:"Esse livro é bom.", hint:"ênfase, neutro" },
+        { lb:"___ Mann do ass mäin Noper.", answer:"Dee", pt:"Aquele homem ali é o meu vizinho.", hint:"ênfase, masc. (regra do n antes de M)" },
+        { lb:"___Meedchen ass sechs Joer al.", answer:"D'", pt:"A menina tem seis anos.", hint:"a menina (neutro)" }] },
+
+    { id:"a1-8", icon:"⚙️", title:"Verbos sinn e hunn",
+      goal:"Consigo dizer como estou, o que tenho e o que não tenho, e fazer perguntas de sim ou não com sinn e hunn.",
+      notes:`<div class="table-wrap"><table><tr><th>Pessoa</th><th>sinn (ser/estar)</th><th>hunn (ter)</th></tr>
+<tr><td>ech</td><td>sinn</td><td>hunn</td></tr><tr><td>du</td><td>bass</td><td>hues</td></tr>
+<tr><td>hien / hatt / si / et</td><td>ass</td><td>huet</td></tr><tr><td>mir</td><td>sinn</td><td>hunn</td></tr>
+<tr><td>dir / Dir</td><td>sidd</td><td>hutt</td></tr><tr><td>si (eles)</td><td>sinn</td><td>hunn</td></tr></table></div>
+<p>Particípios (para o passado, no A2): <b>gewiescht</b> (sinn) e <b>gehat</b> (hunn).</p>
+<p>Pela regra do n, <i>sinn</i> e <i>hunn</i> viram <b>si</b> e <b>hu</b> antes da maioria das consoantes: <button class="say" data-say="Ech si midd.">Ech si midd.</button> · <button class="say" data-say="Ech hu keng Zäit.">Ech hu keng Zäit.</button> Antes de vogal e de n, d, t, z, h o n fica: <button class="say" data-say="Ech sinn net midd.">Ech sinn net midd.</button> · <button class="say" data-say="Ech hunn Honger.">Ech hunn Honger.</button></p>
+<p><b>Perguntas de sim ou não:</b> o verbo vai para o começo. <button class="say" data-say="Bass du midd?">Bass du midd?</button> · <button class="say" data-say="Hutt Dir Zäit?">Hutt Dir Zäit?</button></p>
+<p><b>Negação:</b> <b>net</b> nega o verbo ou o adjetivo (<i>Ech sinn net krank</i>); <b>keen / keng</b> nega um substantivo (<i>Ech hu keen Hond</i>).</p>
+<p><b>Cuidado, brasileiro!</b> Onde dizemos "estou com fome/frio/medo", o luxemburguês usa <b>hunn</b>: <i>Ech hunn Honger</i>, <i>Ech hunn Angscht</i>, <i>Ech hunn et kal</i> (estou com frio), <i>Ech hunn et waarm</i> (estou com calor). Mas a idade é com <b>sinn</b>: <i>Ech sinn drësseg Joer al.</i></p>`,
+      vocab:[["sinn","ser / estar (gewiescht)"],["hunn","ter (gehat)"],["midd","cansado"],["krank","doente"],["frou","contente, feliz"],["zefridden","satisfeito"],["doheem","em casa"],["d'Äntwert","a resposta (pl. d'Äntwerten)"],["de Problem","o problema (pl. d'Problemer)"],["Ech si midd.","Estou cansado."],["Ech sinn net midd.","Não estou cansado."],["Bass du midd?","Você está cansado?"],["Ech si krank.","Estou doente."],["Du bass ganz léif.","Você é muito gentil."],["Si ass Dokter.","Ela é médica."],["Mir sinn aus Portugal.","Somos de Portugal."],["Mir si frou.","Estamos contentes."],["Sidd Dir zefridden?","O(a) senhor(a) está satisfeito(a)?"],["Si sinn doheem.","Eles estão em casa."],["Ass hien doheem?","Ele está em casa?"],["Mir hunn en Hond.","Temos um cachorro."],["Hues du Zäit?","Você tem tempo?"],["Hien huet zwee Kanner.","Ele tem dois filhos."],["Ech hu keng Zäit.","Não tenho tempo."],["Hutt Dir eng Fro?","O(a) senhor(a) tem alguma pergunta?"],["Hues du en Auto?","Você tem carro?"],["Mir hunn e Problem.","Temos um problema."],["Ech hunn Angscht.","Estou com medo."],["Ech hunn et kal.","Estou com frio."],["Hues du et waarm?","Você está com calor?"],["Ech hu keen Hond.","Não tenho cachorro."]],
+      dialog:{ title:"Convite para uma festa",
+        lines:[["Tom","Moien Isaac! Hues du haut Zäit?","Oi, Isaac! Você tem tempo hoje?"],
+          ["Isaac","Haut? Nee, ech hu keng Zäit. Ech sinn um Bureau.","Hoje? Não, não tenho tempo. Estou no escritório."],
+          ["Tom","An de Weekend? Mir hunn e Fest doheem.","E no fim de semana? Vamos ter uma festa em casa."],
+          ["Isaac","De Weekend hunn ech Zäit! Wien ass do?","No fim de semana eu tenho tempo! Quem vai estar lá?"],
+          ["Tom","Meng Schwëster an hire Mann, an e puer Frënn.","Minha irmã e o marido dela, e alguns amigos."],
+          ["Isaac","Super. Sinn och Kanner do?","Ótimo. Vai ter criança também?"],
+          ["Tom","Jo, meng Schwëster huet zwee Kanner. Si sinn ganz léif.","Sim, minha irmã tem dois filhos. Eles são muito queridos."],
+          ["Isaac","An hues du nach en Hond?","E você ainda tem um cachorro?"],
+          ["Tom","Nee, mir hu keen Hond méi. Mee mir hunn elo eng Kaz.","Não, não temos mais cachorro. Mas agora temos uma gata."],
+          ["Isaac","Eng Kaz? Kee Problem, ech hu Kaze gär.","Uma gata? Sem problema, eu gosto de gatos."],
+          ["Tom","Perfekt! Bass du um siwen Auer do?","Perfeito! Você chega às sete?"],
+          ["Isaac","Jo, ech sinn do. Bis Samschdeg!","Sim, eu estarei lá. Até sábado!"]],
+        questions:[{ q:"Por que o Isaac não tem tempo hoje?", options:["Está no escritório","Está doente","Está cansado"], answer:"Está no escritório" },
+          { q:"Quem vai à festa?", options:["A irmã do Tom, o marido dela e alguns amigos","Os pais do Tom","Os vizinhos do Isaac"], answer:"A irmã do Tom, o marido dela e alguns amigos" },
+          { q:"Quantos filhos a irmã do Tom tem?", options:["Dois","Um","Três"], answer:"Dois" },
+          { q:"Que animal o Tom tem agora?", options:["Uma gata","Um cachorro","Nenhum"], answer:"Uma gata" }] },
+      drills:[{ lb:"Ech ___ midd.", answer:"si", pt:"Estou cansado.", hint:"sinn + regra do n antes de m" },
+        { lb:"Du ___ ganz léif.", answer:"bass", pt:"Você é muito gentil.", hint:"sinn (du)" },
+        { lb:"Hien ___ doheem.", answer:"ass", pt:"Ele está em casa.", hint:"sinn (hien)" },
+        { lb:"Mir ___ aus Brasilien.", answer:"sinn", pt:"Somos do Brasil.", hint:"sinn (antes de vogal o n fica)" },
+        { lb:"___ Dir zefridden?", answer:"Sidd", pt:"O senhor está satisfeito?", hint:"sinn (Dir)" },
+        { lb:"Ech ___ eng Fro.", answer:"hunn", pt:"Tenho uma pergunta.", hint:"hunn (antes de vogal)" },
+        { lb:"Du ___ e Problem.", answer:"hues", pt:"Você tem um problema.", hint:"hunn (du)" },
+        { lb:"Hatt ___ zwou Kazen.", answer:"huet", pt:"Ela tem duas gatas.", hint:"hunn (hatt)" },
+        { lb:"Mir ___ keen Hond.", answer:"hu", pt:"Não temos cachorro.", hint:"hunn + regra do n antes de k" },
+        { lb:"___ Dir Zäit?", answer:"Hutt", pt:"O senhor tem tempo?", hint:"hunn (Dir)" },
+        { lb:"Ech hunn et ___.", answer:"kal", pt:"Estou com frio." },
+        { lb:"Ech sinn ___ krank.", answer:"net", pt:"Não estou doente." }] },
+
+    { id:"a1-9", icon:"🎨", title:"Cores",
+      goal:"Consigo dizer e perguntar a cor das coisas, dizer de que cor eu gosto e descrever objetos com cor e tamanho.",
+      notes:`<p>Depois do verbo a cor não muda: <button class="say" data-say="Mäin Auto ass blo.">Mäin Auto ass blo.</button> Para perguntar a cor: <button class="say" data-say="Wat fir eng Faarf huet däin Auto?">Wat fir eng Faarf huet däin Auto?</button></p>
+<p><b>Antes do substantivo</b> o adjetivo ganha terminação (depois de <i>en / eng</i>):</p>
+<div class="table-wrap"><table><tr><th>gênero</th><th>terminação</th><th>exemplo</th></tr>
+<tr><td>masculino</td><td>-en (regra do n: -e)</td><td>e schwaarzen Hond · e roude Bic</td></tr>
+<tr><td>feminino</td><td>nenhuma</td><td>eng wäiss Kaz · eng blo Taass</td></tr>
+<tr><td>neutro</td><td>-t</td><td>e grousst Haus · e klengt Kand</td></tr>
+<tr><td>plural</td><td>nenhuma</td><td>grouss Beem</td></tr></table></div>
+<p>Repare: <b>rout</b> vira <b>roud-</b> com terminação (<i>e roude Bic</i>), como no nome da bandeira civil: <b>de Roude Léiw</b> (o Leão Vermelho).</p>
+<p>Tons claros e escuros: <b>hell</b> + cor e <b>donkel</b> + cor, numa palavra só: <i>hellblo</i> (azul-claro), <i>donkelgréng</i> (verde-escuro).</p>
+<p>Para dizer de que cor você gosta, use <b>gär</b> com <b>hunn</b>: <button class="say" data-say="Ech hu gréng gär.">Ech hu gréng gär.</button> (eu gosto de verde).</p>
+<p>As cores da bandeira luxemburguesa são <b>rout, wäiss a blo</b>, parecidas com as da Holanda, mas com um azul mais claro.</p>`,
+      vocab:[["rout","vermelho"],["wäiss","branco"],["blo","azul"],["giel","amarelo"],["gréng","verde"],["schwaarz","preto"],["brong","marrom"],["gro","cinza"],["rosa","rosa"],["orange","laranja (cor)"],["beige","bege"],["hellblo","azul-claro"],["donkel","escuro"],["grouss","grande"],["kleng","pequeno"],["d'Faarf","a cor (pl. d'Faarwen)"],["de Fändel","a bandeira (pl. d'Fändelen)"],["den Himmel","o céu"],["de Bam","a árvore (pl. d'Beem)"],["d'Blumm","a flor (pl. d'Blummen)"],["d'Sonn","o sol"],["Mäin Auto ass blo.","Meu carro é azul."],["Wat fir eng Faarf huet däin Auto?","De que cor é o seu carro?"],["Den Himmel ass haut gro.","O céu está cinza hoje."],["De Fändel ass rout, wäiss a blo.","A bandeira é vermelha, branca e azul."],["De Roude Léiw","O Leão Vermelho (bandeira civil de Luxemburgo)"],["Ech hunn e schwaarzen Hond.","Tenho um cachorro preto."],["Hues du e roude Bic?","Você tem uma caneta vermelha?"],["Ech hätt gär eng blo Taass.","Eu queria uma xícara azul."],["D'Beem si gréng.","As árvores estão verdes."],["D'Blumme si rosa.","As flores são cor-de-rosa."],["D'Sonn ass giel.","O sol é amarelo."],["Meng Kaz ass ganz kleng.","Minha gata é bem pequena."],["Ass den Auto nei oder al?","O carro é novo ou velho?"],["Ech hu gréng gär.","Eu gosto de verde."],["Ech hunn e grousst Haus.","Tenho uma casa grande."]],
+      dialog:{ title:"A gata sumiu!",
+        lines:[["Monique","Isaac, mir sichen eis Kaz!","Isaac, estamos procurando a nossa gata!"],
+          ["Isaac","Oh nee! Wéi gesäit se aus?","Ah, não! Como ela é?"],
+          ["Monique","Si ass kleng a schwaarz. D'Patte si wäiss.","Ela é pequena e preta. As patas são brancas."],
+          ["Isaac","A wéi heescht se?","E como ela se chama?"],
+          ["Monique","Si heescht Mimi. D'Halsband ass rout.","Ela se chama Mimi. A coleira é vermelha."],
+          ["Isaac","Kuck do, bei de Blummen! Ass dat d'Mimi?","Olha ali, perto das flores! É a Mimi?"],
+          ["Monique","Nee, déi Kaz ass gro. D'Mimi ass schwaarz.","Não, aquela gata é cinza. A Mimi é preta."],
+          ["Isaac","An do, bei deem grousse Bam?","E ali, perto daquela árvore grande?"],
+          ["Monique","Jo! Dat ass d'Mimi! Schwaarz, mat wäisse Patten an engem rouden Halsband.","Sim! É a Mimi! Preta, com patas brancas e uma coleira vermelha."],
+          ["Isaac","Wat fir eng schéi Kaz!","Que gata bonita!"],
+          ["Monique","Merci, Isaac! Du bass e Schatz.","Obrigada, Isaac! Você é um amor."]],
+        questions:[{ q:"Como é a gata da Monique?", options:["Pequena e preta, com patas brancas","Grande e cinza","Branca com patas pretas"], answer:"Pequena e preta, com patas brancas" },
+          { q:"De que cor é a coleira?", options:["Vermelha","Azul","Verde"], answer:"Vermelha" },
+          { q:"Que gato está perto das flores?", options:["Um gato cinza","A Mimi","Um gato branco"], answer:"Um gato cinza" },
+          { q:"Onde eles encontram a Mimi?", options:["Perto da árvore grande","Embaixo do carro","Nas flores"], answer:"Perto da árvore grande" }] },
+      drills:[{ lb:"D'Sonn ass ___.", answer:"giel", pt:"O sol é amarelo." },
+        { lb:"Den Himmel ass ___.", answer:"blo", pt:"O céu é azul." },
+        { lb:"De Fändel ass rout, ___ a blo.", answer:"wäiss", pt:"A bandeira é vermelha, branca e azul." },
+        { lb:"Ech hunn e schwaarz___ Hond.", answer:"en", pt:"Tenho um cachorro preto.", hint:"terminação masc. (H mantém o n)" },
+        { lb:"Hues du e roud___ Bic?", answer:"e", pt:"Você tem uma caneta vermelha?", hint:"terminação masc. + regra do n antes de B" },
+        { lb:"Ech hunn eng ___ Kaz.", answer:"wäiss", pt:"Tenho uma gata branca.", hint:"branco (fem.: sem terminação)" },
+        { lb:"Ech hunn e grouss___ Haus.", answer:"t", pt:"Tenho uma casa grande.", hint:"terminação neutra" },
+        { lb:"Wat fir eng ___ huet däin Auto?", answer:"Faarf", pt:"De que cor é o seu carro?" },
+        { lb:"D'Beem ___ gréng.", answer:"si", pt:"As árvores estão verdes.", hint:"sinn + regra do n antes de g" },
+        { lb:"Mäin Auto ass ___.", answer:"hellblo", pt:"Meu carro é azul-claro." },
+        { lb:"D'Kaz ass ___, net grouss.", answer:"kleng", pt:"A gata é pequena, não é grande." }] },
+
+    { id:"a1-10", icon:"🍽️", title:"Comida e bebida",
+      goal:"Consigo dizer do que gosto e do que não gosto de comer e beber, falar das refeições do dia e reconhecer pratos típicos luxemburgueses.",
+      notes:`<p>Para dizer do que você gosta, use <b>gär</b> depois do verbo: <button class="say" data-say="Ech drénke gär Waasser.">Ech drénke gär Waasser.</button> Para dizer do que não gosta, use <b>net gär</b>: <button class="say" data-say="Ech iessen net gär Fleesch.">Ech iessen net gär Fleesch.</button> Para o que você prefere, <b>léiwer</b>: <button class="say" data-say="Ech iesse léiwer Fësch wéi Fleesch.">Ech iesse léiwer Fësch wéi Fleesch.</button></p>
+<div class="table-wrap"><table><tr><th>Pessoa</th><th>iessen (comer)</th><th>drénken (beber)</th></tr>
+<tr><td>ech</td><td>iessen</td><td>drénken</td></tr><tr><td>du</td><td><b>ëss</b></td><td>drénks</td></tr>
+<tr><td>hien / hatt</td><td><b>ësst</b></td><td>drénkt</td></tr><tr><td>mir</td><td>iessen</td><td>drénken</td></tr>
+<tr><td>dir / Dir</td><td>iesst</td><td>drénkt</td></tr><tr><td>si</td><td>iessen</td><td>drénken</td></tr></table></div>
+<p>Repare na regra do n: <i>Ech iesse gär</i>, <i>Ech drénke gär</i> (o n cai antes de g), mas <i>Ech iessen net gär</i> (o n fica antes de n).</p>
+<p><b>As refeições:</b> <b>d'Moiesiessen</b> (café da manhã), <b>d'Mëttegiessen</b> (almoço) e <b>d'Owesiessen</b> (jantar). Muitas empresas e escolas têm <b>Kantin</b> (cantina) com prato do dia.</p>
+<p><b>Pratos típicos:</b> <b>Judd mat Gaardebounen</b> (carne de porco defumada com favas, o prato nacional), <b>Bouneschlupp</b> (sopa de vagem), <b>Kniddelen</b> (bolinhos de farinha), <b>Rieslingspaschtéit</b> (torta de carne com vinho Riesling) e as <b>Gromperekichelcher</b>, bolinhos de batata fritos vendidos nas feiras. A <b>Gromper</b> (batata) está em quase tudo!</p>`,
+      vocab:[["d'Brout","o pão"],["de Botter","a manteiga"],["de Kéis","o queijo"],["d'Fleesch","a carne"],["de Fësch","o peixe"],["de Poulet","o frango"],["d'Bouneschlupp","a sopa de vagem (pl. d'Bouneschluppen)"],["d'Kniddelen","os bolinhos de farinha (prato típico)"],["d'Gromper","a batata (pl. d'Gromperen)"],["d'Nuddelen","o macarrão, a massa"],["d'Zopp","a sopa (pl. d'Zoppen)"],["d'Geméis","os legumes, as verduras"],["d'Uebst","a fruta"],["de Schockela","o chocolate"],["de Béier","a cerveja"],["de Wäin","o vinho"],["d'Moiesiessen","o café da manhã"],["d'Mëttegiessen","o almoço"],["d'Owesiessen","o jantar"],["Ech hunn Honger.","Estou com fome."],["Ech hunn Duuscht.","Estou com sede."],["Ech drénke gär Waasser.","Eu gosto de beber água."],["Ech iessen net gär Fleesch.","Não gosto de comer carne."],["Ech drénken net gär Béier.","Não gosto de beber cerveja."],["Wat ëss du gär?","O que você gosta de comer?"],["Ëss du gär Geméis?","Você gosta de comer legumes?"],["Ech iesse léiwer Fësch wéi Fleesch.","Prefiro comer peixe a carne."],["Ech iesse kee Fleesch.","Eu não como carne."],["Ech iessen all Dag en Apel.","Eu como uma maçã todo dia."],["Moies iessen ech Brout mat Botter.","De manhã eu como pão com manteiga."],["Mir iessen owes waarm.","À noite a gente come comida quente."],["Wat gëtt et haut z'iessen?","O que tem para comer hoje?"],["Dat schmaacht gutt!","Isso tem um gosto bom!"],["D'Gromperekichelcher si lecker.","Os bolinhos de batata são gostosos."]],
+      dialog:{ title:"Almoço na cantina",
+        lines:[["Laura","Ech hunn Honger! Wat gëtt et haut z'iessen?","Estou com fome! O que tem para comer hoje?"],
+          ["Isaac","Haut gëtt et Bouneschlupp oder Fësch mat Gromperen.","Hoje tem sopa de vagem ou peixe com batatas."],
+          ["Laura","Ech iesse gär Bouneschlupp. An du?","Eu gosto de sopa de vagem. E você?"],
+          ["Isaac","Ech kennen dat net. Wat ass dat?","Eu não conheço. O que é isso?"],
+          ["Laura","Dat ass eng Zopp mat Bounen, Gromperen a Speck.","É uma sopa com vagem, batatas e bacon."],
+          ["Isaac","Hmm, ech iesse léiwer Fësch. Ech iessen net gär Speck.","Hmm, prefiro peixe. Não gosto de bacon."],
+          ["Laura","Wat drénks du?","O que você vai beber?"],
+          ["Isaac","E Glas Waasser. Ech hunn Duuscht.","Um copo de água. Estou com sede."],
+          ["Laura","Ech och.","Eu também."],
+          ["Laura","An? Schmaacht et?","E aí? Está gostoso?"],
+          ["Isaac","Jo, de Fësch ass ganz lecker!","Sim, o peixe está muito gostoso!"],
+          ["Laura","D'Zopp och. Samschdes iesse mir Judd mat Gaardebounen bei menger Bomi.","A sopa também. Aos sábados a gente come Judd com favas na casa da minha avó."],
+          ["Isaac","Judd? Dat kennen ech net.","Judd? Isso eu não conheço."],
+          ["Laura","Dat ass Schwéngefleesch mat décke Bounen. Dat ass typesch lëtzebuergesch!","É carne de porco com favas. É típico de Luxemburgo!"]],
+        questions:[{ q:"Que pratos tem na cantina hoje?", options:["Sopa de vagem ou peixe com batatas","Frango com arroz","Macarrão"], answer:"Sopa de vagem ou peixe com batatas" },
+          { q:"O que o Isaac escolhe?", options:["Peixe","Sopa","Carne de porco"], answer:"Peixe" },
+          { q:"O que o Isaac bebe?", options:["Água","Cerveja","Vinho"], answer:"Água" },
+          { q:"Onde a Laura come Judd mat Gaardebounen?", options:["Na casa da avó","Na cantina","Num restaurante"], answer:"Na casa da avó" }] },
+      drills:[{ lb:"Ech ___ gär Fësch.", answer:"iesse", pt:"Eu gosto de comer peixe.", hint:"iessen + regra do n antes de g" },
+        { lb:"Wat ___ du gär?", answer:"ëss", pt:"O que você gosta de comer?", hint:"iessen (du)" },
+        { lb:"Hatt ___ gär Uebst.", answer:"ësst", pt:"Ela gosta de comer fruta.", hint:"iessen (hatt)" },
+        { lb:"Du ___ gär Kaffi.", answer:"drénks", pt:"Você gosta de beber café.", hint:"drénken (du)" },
+        { lb:"Mir ___ gär Wäin.", answer:"drénke", pt:"A gente gosta de beber vinho.", hint:"drénken + regra do n antes de g" },
+        { lb:"Ech iessen ___ gär Fleesch.", answer:"net", pt:"Não gosto de comer carne." },
+        { lb:"Ech iesse ___ Fësch wéi Fleesch.", answer:"léiwer", pt:"Prefiro comer peixe a carne." },
+        { lb:"Ech iesse ___ Fleesch.", answer:"kee", pt:"Eu não como carne.", hint:"nenhum (keen + regra do n)" },
+        { lb:"Ech ___ Honger.", answer:"hunn", pt:"Estou com fome." },
+        { lb:"Dat ___ gutt!", answer:"schmaacht", pt:"Isso tem um gosto bom!", hint:"schmaachen" },
+        { lb:"Wat gëtt et haut z'___?", answer:"iessen", pt:"O que tem para comer hoje?" },
+        { lb:"Moies iessen ech Brout mat ___.", answer:"Botter", pt:"De manhã eu como pão com manteiga." }] }
+
   ]}
 );
