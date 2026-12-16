@@ -27,7 +27,7 @@
       dialog:{ title:"Ligando para o consultório",
         lines:[["Sekretärin","Cabinet Dokter Weber, gudde Moien!","Consultório do Dr. Weber, bom dia!"],
           ["Isaac","Gudde Moien, hei ass den Isaac Santos. Ech hätt gär e Rendez-vous beim Dokter Weber.","Bom dia, aqui é o Isaac Santos. Eu gostaria de marcar uma consulta com o Dr. Weber."],
-          ["Sekretärin","Gär. Sidd Dir schonn Patient bei eis?","Claro. O senhor já é paciente nosso?"],
+          ["Sekretärin","Gär. Sidd Dir scho Patient bei eis?","Claro. O senhor já é paciente nosso?"],
           ["Isaac","Nee, nach net. Ech hu gëschter schonn ugeruff, mee et war ëmmer besat.","Não, ainda não. Eu já liguei ontem, mas estava sempre ocupado."],
           ["Sekretärin","Jo, mir haten e schwéieren Dag. Wéi ass Ären Numm? Wéi schreift een dat?","Pois é, tivemos um dia difícil. Qual é o seu nome? Como se escreve?"],
           ["Isaac","Santos: S, A, N, T, O, S.","Santos: S, A, N, T, O, S."],
@@ -36,7 +36,7 @@
           ["Sekretärin","Dach: de Mëttwoch, den eenanzwanzegsten, um hallwer sechs.","Tenho sim: quarta-feira, dia 21, às cinco e meia."],
           ["Isaac","Perfekt, dat passt mir.","Perfeito, isso fica bom para mim."],
           ["Sekretärin","Gutt. Bréngt wann ech gelift Är CNS-Kaart mat.","Ótimo. Traga, por favor, o seu cartão da CNS."],
-          ["Isaac","Maachen ech. A wann ech krank ginn an net kommen kann?","Pode deixar. E se eu ficar doente e não puder vir?"],
+          ["Isaac","Maachen ech. A wann ech krank ginn an net komme kann?","Pode deixar. E se eu ficar doente e não puder vir?"],
           ["Sekretärin","Da rufft eis een Dag virdrun un a sot de Rendez-vous of.","Então ligue para nós um dia antes e desmarque a consulta."],
           ["Isaac","Ok, merci villmools. Äddi!","Ok, muito obrigado. Tchau!"],
           ["Sekretärin","Gär geschitt. Bis Mëttwoch!","De nada. Até quarta!"]],
@@ -44,7 +44,7 @@
           { q:"Por que o Isaac não pode na terça?", options:["Porque trabalha até as cinco","Porque está doente","Porque vai viajar"], answer:"Porque trabalha até as cinco" },
           { q:"O que aconteceu quando ele ligou ontem?", options:["A linha estava sempre ocupada","O consultório estava fechado","Ele deixou um recado"], answer:"A linha estava sempre ocupada" },
           { q:"O que ele deve levar à consulta?", options:["O cartão da CNS","O passaporte","Uma receita"], answer:"O cartão da CNS" }] },
-      drills:[{ lb:"Ech ___ muer den Dokter un.", answer:"ruffen", pt:"Amanhã eu ligo para o médico.", hint:"uruffen, ech" },
+      drills:[{ lb:"Ech ___ muer den Dokter un.", answer:"ruffe", accept:["ruffen"], pt:"Amanhã eu ligo para o médico.", hint:"uruffen, ech" },
         { lb:"Ech hunn den Dokter gëschter ___.", answer:"ugeruff", pt:"Eu liguei para o médico ontem.", hint:"uruffen, particípio" },
         { lb:"Ech muss mäi Rendez-vous ___.", answer:"ofsoen", pt:"Preciso desmarcar minha consulta.", hint:"desmarcar, infinitivo" },
         { lb:"Si huet de Rendez-vous ___.", answer:"ofgesot", pt:"Ela desmarcou a consulta.", hint:"ofsoen, particípio" },
@@ -58,7 +58,7 @@
     { id:"a2-12", icon:"🍽️", title:"No restaurante",
       goal:"Consigo reservar mesa, pedir pratos típicos luxemburgueses, falar de alergias e preferências, elogiar a comida e pagar a conta.",
       notes:`<p><b>Reservar:</b> use o que você aprendeu ao telefone. <button class="say" data-say="Ech hätt gär en Dësch fir véier Persounen, de Samschdeg owes.">Ech hätt gär en Dësch fir véier Persounen, de Samschdeg owes.</button> (Eu gostaria de uma mesa para quatro pessoas, sábado à noite.) Ao chegar: <button class="say" data-say="Mir hu reservéiert op den Numm Santos.">Mir hu reservéiert op den Numm Santos.</button> — repare: o Perfekt com <b>hunn</b> e a regra do n (<b>hu</b> antes de r).</p>
-<p><b>Pedir:</b> o garçom pergunta <button class="say" data-say="Hutt Dir schonn gewielt?">Hutt Dir schonn gewielt?</button> (Já escolheram?). Você responde com <b>huelen</b> (pegar) ou <b>hätt gär</b>:</p>
+<p><b>Pedir:</b> o garçom pergunta <button class="say" data-say="Hutt Dir scho gewielt?">Hutt Dir scho gewielt?</button> (Já escolheram?). Você responde com <b>huelen</b> (pegar) ou <b>hätt gär</b>:</p>
 <div class="table-wrap"><table><tr><th>Momento</th><th>Frase</th></tr>
 <tr><td>Entrada</td><td>Als Entrée huelen ech d'Bouneschlupp.</td></tr>
 <tr><td>Prato principal</td><td>Als Haaptplat hätt ech gär de Judd mat Gaardebounen.</td></tr>
@@ -77,7 +77,7 @@
 <li><b>Kachkéis</b>: queijo cozido cremoso, para passar no pão. <b>Quetschentaart</b>: torta de ameixa, no fim do verão.</li></ul>
 <p>Para beber, o espumante local é o <b>Cremant</b>, feito na região do Mosel. Brindando, diga <b>Prost!</b> olhando nos olhos da pessoa.</p>`,
       vocab:[["reservéieren","reservar (reservéiert)"],["bestellen","pedir, encomendar (bestallt)"],["recommandéieren","recomendar (recommandéiert)"],["wielen","escolher (gewielt)"],["d'Serveuse","a garçonete (pl. d'Serveusen)"],["de Garçon","o garçom (pl. d'Garçonen)"],["d'Entrée","a entrada (pl. d'Entréeën)"],["den Haaptplat","o prato principal (pl. d'Haaptplaten)"],["den Dessert","a sobremesa (pl. d'Desserten)"],["d'Karaff","a jarra (pl. d'Karaffen)"],["Drénkgeld ginn","dar gorjeta"],["d'Spezialitéit","a especialidade (pl. d'Spezialitéiten)"],["d'Terrasse","o terraço, as mesas de fora (pl. d'Terrassen)"],["dobannen","lá dentro"],["de Judd mat Gaardebounen","cangote de porco defumado com favas"],["Als Entrée huelen ech d'Bouneschlupp.","De entrada vou querer a sopa de vagem."],["de Gromperekichelchen","o bolinho de batata ralada (pl. d'Gromperekichelcher)"],["d'Kniddel","o nhoque de farinha (pl. d'Kniddelen)"],["d'Rieslingspaschtéit","a torta de patê ao Riesling (pl. d'Rieslingspaschtéiten)"],["d'Quetschentaart","a torta de ameixa (pl. d'Quetschentaarten)"],["de Cremant","o espumante luxemburguês"],
-        ["Ech hätt gär en Dësch fir véier Persounen.","Eu gostaria de uma mesa para quatro pessoas."],["Mir hu reservéiert op den Numm Santos.","Reservamos no nome Santos."],["Ass dësen Dësch nach fräi?","Esta mesa ainda está livre?"],["Hutt Dir schonn gewielt?","Já escolheram?"],["Wat kënnt Dir eis recommandéieren?","O que o senhor nos recomenda?"],["Als Haaptplat huelen ech de Judd.","Como prato principal vou querer o Judd."],["Hutt Dir och eppes Vegetaresches?","Vocês têm algo vegetariano?"],["Kann ech dat ouni Speck kréien?","Posso pedir isso sem bacon?"],["Dat gesäit lecker aus!","Isso parece gostoso!"],["Bon Appetit!","Bom apetite!"],["Huet et Iech geschmaacht?","Gostaram da comida? (formal)"],["Et war immens gutt.","Estava muito bom."],["Mir géife gär bezuelen.","Gostaríamos de pagar."],["Zesummen oder separat?","Junto ou separado?"],["Stëmmt esou.","Pode ficar com o troco."],["Ass de Service abegraff?","O serviço está incluído?"]],
+        ["Ech hätt gär en Dësch fir véier Persounen.","Eu gostaria de uma mesa para quatro pessoas."],["Mir hu reservéiert op den Numm Santos.","Reservamos no nome Santos."],["Ass dësen Dësch nach fräi?","Esta mesa ainda está livre?"],["Hutt Dir scho gewielt?","Já escolheram?"],["Wat kënnt Dir eis recommandéieren?","O que o senhor nos recomenda?"],["Als Haaptplat huelen ech de Judd.","Como prato principal vou querer o Judd."],["Hutt Dir och eppes Vegetaresches?","Vocês têm algo vegetariano?"],["Kann ech dat ouni Speck kréien?","Posso pedir isso sem bacon?"],["Dat gesäit lecker aus!","Isso parece gostoso!"],["Bon Appetit!","Bom apetite!"],["Huet et Iech geschmaacht?","Gostaram da comida? (formal)"],["Et war immens gutt.","Estava muito bom."],["Mir géife gär bezuelen.","Gostaríamos de pagar."],["Zesummen oder separat?","Junto ou separado?"],["Stëmmt esou.","Pode ficar com o troco."],["Ass de Service abegraff?","O serviço está incluído?"]],
       dialog:{ title:"Jantar com a Ana",
         lines:[["Serveuse","Gudden Owend! Hutt Dir reservéiert?","Boa noite! Vocês fizeram reserva?"],
           ["Isaac","Jo, ech hu gëschter ugeruff. Op den Numm Santos, fir zwou Persounen.","Sim, liguei ontem. No nome Santos, para duas pessoas."],
@@ -85,7 +85,7 @@
           ["Ana","Op der Terrasse, wann ech gelift. Et ass haut esou waarm.","No terraço, por favor. Hoje está tão quente."],
           ["Serveuse","Hei ass d'Kaart. Wëllt Dir schonn eppes drénken?","Aqui está o cardápio. Já querem beber alguma coisa?"],
           ["Isaac","Fir mech e Glas Rosé, a fir meng Frëndin eng Karaff Waasser.","Para mim uma taça de rosé, e para a minha namorada uma jarra de água."],
-          ["Serveuse","Sou, hutt Dir schonn gewielt?","Então, já escolheram?"],
+          ["Serveuse","Sou, hutt Dir scho gewielt?","Então, já escolheram?"],
           ["Ana","Wat kënnt Dir eis recommandéieren? Mir wëllen eng lëtzebuergesch Spezialitéit probéieren.","O que a senhora nos recomenda? Queremos provar uma especialidade luxemburguesa."],
           ["Serveuse","Haut hu mir Judd mat Gaardebounen oder Kniddele mat Speck. Als Entrée ass d'Bouneschlupp ganz gutt.","Hoje temos Judd com favas ou Kniddelen com bacon. De entrada, a sopa de vagem é muito boa."],
           ["Isaac","Ech huelen d'Bouneschlupp an dann de Judd mat Gaardebounen.","Eu vou querer a sopa de vagem e depois o Judd com favas."],
@@ -100,7 +100,7 @@
           { q:"O que a Ana pede de diferente?", options:["Kniddelen sem bacon","Sopa sem batata","Água com gás"], answer:"Kniddelen sem bacon" },
           { q:"Quanto o Isaac deixa de gorjeta?", options:["6 euros","4 euros","Nada"], answer:"6 euros" }] },
       drills:[{ lb:"Mir hu fir zwou Persounen ___.", answer:"reservéiert", pt:"Reservamos para duas pessoas.", hint:"reservéieren, particípio" },
-        { lb:"Hutt Dir schonn ___?", answer:"gewielt", pt:"Já escolheram?", hint:"wielen, particípio" },
+        { lb:"Hutt Dir scho ___?", answer:"gewielt", pt:"Já escolheram?", hint:"wielen, particípio" },
         { lb:"Ech ___ de Judd mat Gaardebounen probéieren.", answer:"wëll", pt:"Quero provar o Judd com favas.", hint:"wëllen, ech" },
         { lb:"D'Serveuse huet eis d'Bouneschlupp ___.", answer:"recommandéiert", pt:"A garçonete nos recomendou a sopa de vagem.", hint:"recommandéieren, particípio" },
         { lb:"Huet et Iech ___?", answer:"geschmaacht", pt:"Gostaram da comida?", hint:"schmaachen, particípio" },
@@ -126,7 +126,7 @@
 <li>Aceitar: <b>Jo, gär!</b> / <b>Kloer!</b> — Recusar com educação: <button class="say" data-say="Leider net, ech hu schonn eppes vir.">Leider net, ech hu schonn eppes vir.</button> <button class="say" data-say="Vläicht en anert Mol.">Vläicht en anert Mol.</button></li></ul>
 <p><b>Língua falada:</b> <b>Hues de</b>, <b>Wëlls de</b>, <b>wann s de wëlls</b> (se você quiser) são as formas normais entre amigos; <b>du</b> vira <b>de</b> depois do verbo.</p>
 <p><b>Dica cultural: entre num Veräin!</b> Luxemburgo tem milhares de associações: futebol, corrida, coral, fanfarra (Musek), bombeiros voluntários, teatro, xadrez. É lá que a vida social acontece em luxemburguês, e é o jeito mais rápido de fazer amigos locais e praticar. Para trilhas, o <b>Mëllerdall</b> (a "Pequena Suíça") é o destino favorito; a rede de ciclovias também é ótima.</p>`,
-      vocab:[["den Hobby","o hobby (pl. d'Hobbyen)"],["de Veräin","o clube, a associação (pl. d'Veräiner)"],["trainéieren","treinar (trainéiert)"],["wanderen","fazer trilha, caminhar (gewandert)"],["joggen","correr, fazer cooper (gejoggt)"],["d'Schwämm","a piscina (pl. d'Schwämmen)"],["den Chouer","o coral (pl. d'Chéier)"],["sangen","cantar (gesongen)"],["danzen","dançar (gedanzt)"],["d'Gittar","o violão (pl. d'Gittaren)"],["d'Gesellschaftsspill","o jogo de tabuleiro (pl. d'Gesellschaftsspiller)"],["Ech hu mech ausgerout.","Eu descansei. (sech ausrouen)"],["d'Loscht","a vontade"],["zweemol an der Woch","duas vezes por semana"],["gemittlech","tranquilo, aconchegante"],["Ech maache léiwer Sport.","Prefiro fazer esporte."],["am léifsten","o que eu mais gosto (superlativo de gär)"],["e Patt drénke goen","ir tomar alguma coisa"],
+      vocab:[["den Hobby","o hobby (pl. d'Hobbyen)"],["de Veräin","o clube, a associação (pl. d'Veräiner)"],["trainéieren","treinar (trainéiert)"],["wanderen","fazer trilha, caminhar (gewandert)"],["joggen","correr, fazer cooper (gejoggt)"],["d'Schwämm","a piscina (pl. d'Schwämmen)"],["de Chouer","o coral (pl. d'Chéier)"],["sangen","cantar (gesongen)"],["danzen","dançar (gedanzt)"],["d'Gittar","o violão (pl. d'Gittaren)"],["d'Gesellschaftsspill","o jogo de tabuleiro (pl. d'Gesellschaftsspiller)"],["Ech hu mech ausgerout.","Eu descansei. (sech ausrouen)"],["d'Loscht","a vontade"],["zweemol an der Woch","duas vezes por semana"],["gemittlech","tranquilo, aconchegante"],["Ech maache léiwer Sport.","Prefiro fazer esporte."],["am léifsten","o que eu mais gosto (superlativo de gär)"],["e Patt drénke goen","ir tomar alguma coisa"],
         ["Wat méchs du gär an denger Fräizäit?","O que você gosta de fazer no tempo livre?"],["Ech spille gär Fussball.","Eu gosto de jogar futebol."],["Ech schwamme léiwer.","Eu prefiro nadar."],["Am léifste ginn ech wanderen.","O que eu mais gosto é fazer trilha."],["Ech sinn an engem Veräin.","Eu faço parte de um clube."],["Wat hues du de Weekend gemaach?","O que você fez no fim de semana?"],["Mir si wandere gaangen.","Fomos fazer trilha."],["Ech hunn de Match gekuckt.","Eu assisti ao jogo."],["Hues de Loscht, mat an de Kino ze kommen?","Está a fim de vir ao cinema?"],["Wëlls de de Freideg matkommen?","Quer vir junto na sexta?"],["Leider net, ech hu schonn eppes vir.","Infelizmente não, já tenho compromisso."],["Vläicht en anert Mol.","Quem sabe outra vez."],["Dat mécht mir Spaass.","Isso me diverte. / Eu curto isso."],["Solle mir eis um aacht Auer treffen?","Vamos nos encontrar às oito?"]],
       dialog:{ title:"Segunda de manhã no trabalho",
         lines:[["Tom","Moien Isaac! Wat hues du de Weekend gemaach?","Oi, Isaac! O que você fez no fim de semana?"],
@@ -188,15 +188,15 @@
           ["Lisa","D'Schueberfouer! Dat ass eng grouss Kiermes um Glacis. Si ass bal siwenhonnert Joer al!","A Schueberfouer! É uma grande feira no Glacis. Ela tem quase setecentos anos!"],
           ["Isaac","Wow! A wat mécht een do?","Uau! E o que se faz lá?"],
           ["Lisa","Et gëtt Attraktiounen, Gromperekichelcher, Fritten a vill Leit. Du muss dat gesinn!","Tem brinquedos, bolinhos de batata, batata frita e muita gente. Você tem que ver isso!"],
-          ["Isaac","Dann ginn ech de Weekend mat menger Frëndin dohinner.","Então vou lá no fim de semana com a minha namorada."],
+          ["Isaac","Da ginn ech de Weekend mat menger Frëndin dohinner.","Então vou lá no fim de semana com a minha namorada."],
           ["Lisa","Gutt Iddi! Wéi hutt dir eigentlech den Nationalfeierdag gefeiert?","Boa ideia! E como vocês comemoraram o Dia Nacional?"],
           ["Isaac","Mir sinn den Owend virdrun an d'Stad gaangen an hunn d'Freedefeier gekuckt. Et war wonnerschéin!","Fomos ao centro na noite anterior e assistimos aos fogos. Foi lindíssimo!"],
           ["Lisa","An am Dezember kënnt de Kleeschen. Hues du Kanner?","E em dezembro vem o São Nicolau. Você tem filhos?"],
           ["Isaac","Nach net. Wat bréngt de Kleeschen dann?","Ainda não. E o que o São Nicolau traz?"],
           ["Lisa","De sechsten Dezember kréien d'Kanner Kaddoen a Séissegkeeten.","No dia 6 de dezembro as crianças ganham presentes e doces."],
           ["Isaac","A Chrëschtdag? Feiert dir mat der ganzer Famill?","E o Natal? Vocês comemoram com a família toda?"],
-          ["Lisa","Jo, um Hellegowend iesse mir all bei menger Mamm. A virdrun gi mir op de Chrëschtmaart.","Sim, na véspera de Natal todos jantamos na casa da minha mãe. E antes vamos ao mercado de Natal."],
-          ["Isaac","Dat kléngt gemittlech. Ech wënschen dir elo schonn schéi Feierdeeg!","Parece aconchegante. Já te desejo boas festas!"],
+          ["Lisa","Jo, um Hellegowend iesse mir all bei menger Mamm. A virdru gi mir op de Chrëschtmaart.","Sim, na véspera de Natal todos jantamos na casa da minha mãe. E antes vamos ao mercado de Natal."],
+          ["Isaac","Dat kléngt gemittlech. Ech wënschen dir elo scho schéi Feierdeeg!","Parece aconchegante. Já te desejo boas festas!"],
           ["Lisa","Haha, merci! Dat ass awer nach e bësse fréi!","Haha, obrigada! Mas ainda está um pouco cedo!"]],
         questions:[{ q:"O que é a Schueberfouer?", options:["Uma grande feira no Glacis","Um mercado de Natal","Um desfile militar"], answer:"Uma grande feira no Glacis" },
           { q:"O que o Isaac fez na véspera do Dia Nacional?", options:["Assistiu aos fogos no centro","Ficou em casa","Foi à Catedral"], answer:"Assistiu aos fogos no centro" },
@@ -204,15 +204,15 @@
           { q:"Onde a Lisa passa a véspera de Natal?", options:["Na casa da mãe","No mercado de Natal","Num restaurante"], answer:"Na casa da mãe" }] },
       drills:[{ lb:"Mir hunn den Nationalfeierdag an der Stad ___.", answer:"gefeiert", pt:"Comemoramos o Dia Nacional no centro.", hint:"feieren, particípio" },
         { lb:"Bass du schonn op der Fouer ___?", answer:"gewiescht", pt:"Você já foi à Fouer?", hint:"sinn, particípio" },
-        { lb:"Den Owend virdrun ___ mir an d'Stad gaangen.", answer:"sinn", pt:"Na noite anterior fomos ao centro.", hint:"hunn ou sinn?" },
+        { lb:"Den Owend virdru ___ mir an d'Stad gaangen.", answer:"si", accept:["sinn"], pt:"Na noite anterior fomos ao centro.", hint:"hunn ou sinn?" },
         { lb:"D'Kanner hu sech fir d'Fuesent ___.", answer:"verkleet", pt:"As crianças se fantasiaram para o Carnaval.", hint:"sech verkleeden, particípio" },
         { lb:"Alles ___ fir däi Gebuertsdag!", answer:"Guddes", pt:"Feliz aniversário!", hint:"felicitação" },
         { lb:"Schéi ___!", answer:"Feierdeeg", pt:"Boas festas!", hint:"plural de Feierdag" },
-        { lb:"De Kleeschen ___ de sechsten Dezember.", answer:"kënnt", pt:"São Nicolau vem no dia 6 de dezembro.", hint:"kommen, hien" },
+        { lb:"De Kleesche ___ de sechsten Dezember.", answer:"kënnt", pt:"São Nicolau vem no dia 6 de dezembro.", hint:"kommen, hien" },
         { lb:"Du ___ d'Gromperekichelcher probéieren!", answer:"muss", pt:"Você tem que provar os bolinhos de batata!", hint:"mussen, du" },
-        { lb:"Virdrun gi mir op ___ Chrëschtmaart.", answer:"de", pt:"Antes vamos ao mercado de Natal.", hint:"artigo masculino, acusativo" },
+        { lb:"Virdru gi mir op ___ Chrëschtmaart.", answer:"de", pt:"Antes vamos ao mercado de Natal.", hint:"artigo masculino, acusativo" },
         { lb:"E gudde ___!", answer:"Rutsch", pt:"Boa passagem de ano!", hint:"passagem de ano" },
-        { lb:"Op Éimaischen kafen d'Leit ___.", answer:"Péckvillercher", pt:"Na Éimaischen as pessoas compram apitos de barro.", hint:"plural de Péckvillchen" }] },
+        { lb:"Op Éimaische kafen d'Leit ___.", answer:"Péckvillercher", pt:"Na Éimaischen as pessoas compram apitos de barro.", hint:"plural de Péckvillchen" }] },
     { id:"a2-15", icon:"🚑", title:"Farmácia e emergências",
       goal:"Consigo pedir um remédio na farmácia, entender como tomá-lo, falar de alergias, chamar socorro, descrever um acidente e comunicar a perda ou o roubo de documentos.",
       notes:`<p><b>Os números que salvam vidas:</b></p>
@@ -230,7 +230,7 @@
 <p>Depois vá à polícia fazer um boletim de ocorrência (<b>eng Plainte maachen</b>) e, se for documento luxemburguês, avise a Gemeng. Brasileiros: em caso de perda do passaporte, procure também a Embaixada do Brasil.</p>
 <p><b>Perfekt com sinn</b> nas emergências: <b>geschéien</b> (acontecer) → <b>ass geschitt</b>; <b>falen</b> (cair) → <b>ass gefall</b>.</p>`,
       vocab:[["d'Apdikt vu Gard","a farmácia de plantão"],["den Apdikter","o farmacêutico (pl. d'Apdikter)"],["e Medikament ouni Ordonnance","um remédio sem receita (pl. d'Medikamenter)"],["eng Tablett géint d'Péng","um comprimido contra a dor (pl. d'Tabletten)"],["e Sirop géint den Houscht","um xarope para tosse (pl. d'Siropen)"],["d'Salef","a pomada (pl. d'Salefen)"],["de Plooschter","o band-aid, o curativo (pl. d'Plooschteren)"],["Dat gëtt et nëmmen op Ordonnance.","Isso só se vende com receita."],["allergesch op","alérgico a"],["eng Ambulanz ruffen","chamar uma ambulância (pl. d'Ambulanzen)"],["d'Police","a polícia"],["de Pompjee","o bombeiro (pl. d'Pompjeeën)"],["op d'Urgence goen","ir ao pronto-socorro"],["den Noutfall","a emergência (pl. d'Noutfäll)"],["den Accident","o acidente (pl. d'Accidenter)"],["verletzt","ferido"],["bludden","sangrar (geblutt)"],["klauen","roubar (geklaut)"],["d'Carte d'identité","a carteira de identidade (pl. d'Carte-d'identitéen)"],["eng Plainte maachen","registrar uma queixa, fazer B.O."],
-        ["Ech brauch Hëllef!","Preciso de ajuda!"],["Rufft den 112!","Liguem para o 112!"],["Et ass en Accident geschitt.","Aconteceu um acidente."],["Ass een verletzt?","Tem alguém ferido?"],["Hutt Dir eppes géint Halswéi?","Tem algo para dor de garganta?"],["Brauch ech dofir eng Ordonnance?","Preciso de receita para isso?"],["Huelt se no dem Iessen.","Tome-os depois de comer."],["Sidd Dir allergesch op eppes?","O senhor é alérgico a alguma coisa?"],["Wéi eng Apdikt ass haut vu Gard?","Qual farmácia está de plantão hoje?"],["Ech hu meng Carte d'identité verluer.","Perdi minha carteira de identidade."],["Mäi Pass ass geklaut ginn.","Meu passaporte foi roubado."],["Ech brauch en Dokter.","Preciso de um médico."],["Et brennt!","Está pegando fogo!"]],
+        ["Ech brauch Hëllef!","Preciso de ajuda!"],["Rufft den 112!","Liguem para o 112!"],["Et ass en Accident geschitt.","Aconteceu um acidente."],["Ass ee verletzt?","Tem alguém ferido?"],["Hutt Dir eppes géint Halswéi?","Tem algo para dor de garganta?"],["Brauch ech dofir eng Ordonnance?","Preciso de receita para isso?"],["Huelt se no dem Iessen.","Tome-os depois de comer."],["Sidd Dir allergesch op eppes?","O senhor é alérgico a alguma coisa?"],["Wéi eng Apdikt ass haut vu Gard?","Qual farmácia está de plantão hoje?"],["Ech hu meng Carte d'identité verluer.","Perdi minha carteira de identidade."],["Mäi Pass ass geklaut ginn.","Meu passaporte foi roubado."],["Ech brauch en Dokter.","Preciso de um médico."],["Et brennt!","Está pegando fogo!"]],
       dialog:{ title:"Na farmácia e, dois dias depois, na rua",
         lines:[["Apdikter","Moien! Wat kann ech fir Iech maachen?","Bom dia! Em que posso ajudar?"],
           ["Isaac","Moien. Ech hunn zënter zwee Deeg Halswéi an e bësse Féiwer. Hutt Dir eppes dogéint?","Bom dia. Estou com dor de garganta e um pouco de febre há dois dias. O senhor tem algo para isso?"],
@@ -274,19 +274,19 @@
 <tr><td>Mir soen hei all du.</td><td>Aqui todos se tratam por du.</td></tr>
 <tr><td>Solle mir eis duzen?</td><td>Vamos nos tratar por du?</td></tr>
 <tr><td>Du kanns mech gär duzen.</td><td>Pode me chamar de du.</td></tr></table></div>
-<p><b>Horários e pausas:</b> <b>ufänken</b> (começar) e <b>ophalen</b> (parar) são separáveis: <button class="say" data-say="Mir fänken um aacht Auer un an halen um fënnef op.">Mir fänken um aacht Auer un an halen um fënnef op.</button> Com modal, o verbo vai inteiro para o fim: <button class="say" data-say="Ech muss um fënnef Auer ophalen.">Ech muss um fënnef Auer ophalen.</button> Muitas empresas têm horário flexível: <b>Eis Aarbechtszäite sinn flexibel.</b> A pausa do almoço (<b>Mëttespaus</b>) costuma ser de uma hora, e muita gente come na <b>Kantin</b>.</p>
+<p><b>Horários e pausas:</b> <b>ufänken</b> (começar) e <b>ophalen</b> (parar) são separáveis: <button class="say" data-say="Mir fänken um aacht Auer un an halen um fënnef op.">Mir fänken um aacht Auer un an halen um fënnef op.</button> Com modal, o verbo vai inteiro para o fim: <button class="say" data-say="Ech muss um fënnef Auer ophalen.">Ech muss um fënnef Auer ophalen.</button> Muitas empresas têm horário flexível: <b>Eis Aarbechtszäite si flexibel.</b> A pausa do almoço (<b>Mëttespaus</b>) costuma ser de uma hora, e muita gente come na <b>Kantin</b>.</p>
 <p><b>Onde fica…?</b> Os andares: <b>de Rez-de-chaussée</b> (térreo), <b>den éischte Stack</b> (1º andar), <b>den zweete Stack</b>, <b>de Keller</b> (subsolo). Lugar com dativo: <button class="say" data-say="D'Kantin ass am éischte Stack.">D'Kantin ass am éischte Stack.</button></p>
 <p><b>Pedir ajuda:</b> <button class="say" data-say="Kanns de mir weisen, wéi den Drécker funktionéiert?">Kanns de mir weisen, wéi den Drécker funktionéiert?</button> — repare: depois de <b>wéi</b> o verbo vai para o fim (oração subordinada).</p>
 <p><b>Contar o dia (Perfekt):</b> <button class="say" data-say="Ech hunn nach kee Badge kritt.">Ech hunn nach kee Badge kritt.</button> (kréien → <b>kritt</b>) — <button class="say" data-say="D'Sandra huet mir alles gewisen.">D'Sandra huet mir alles gewisen.</button> (weisen → <b>gewisen</b>) — <button class="say" data-say="Ech hu mech der Equipe virgestallt.">Ech hu mech der Equipe virgestallt.</button> (sech virstellen → <b>virgestallt</b>).</p>
 <p>Dica cultural: falar luxemburguês no trabalho, mesmo pouco, causa ótima impressão, porque a maioria dos estrangeiros usa só francês ou inglês. Um simples <b>Moien</b> ao chegar e <b>Schéine Mëtteg</b> ou <b>Bis muer</b> ao sair já fazem diferença.</p>`,
       vocab:[["den neie Kolleeg","o colega novo (pl. d'Kolleegen)"],["eng nei Kolleegin","uma colega nova (pl. d'Kolleeginnen)"],["Äre Chef","o seu chefe (formal; pl. d'Cheffen)"],["d'Cheffin","a chefe (pl. d'Cheffinnen)"],["d'Equipe","a equipe (pl. d'Equippen)"],["am Büro","no escritório (de Büro, pl. d'Büroen)"],["eng Stonn Mëttespaus","uma hora de almoço"],["d'Kaffispaus","a pausa para o café (pl. d'Kaffispausen)"],["d'Aarbechtszäit","o horário de trabalho (pl. d'Aarbechtszäiten)"],["de Badge","o crachá (pl. d'Badgen)"],["d'Passwuert","a senha (pl. d'Passwierder)"],["den Drécker","a impressora (pl. d'Drécker)"],["D'Reunioun fänkt um néng Auer un.","A reunião começa às nove."],["de Rez-de-chaussée","o térreo"],["ophalen","parar, terminar (opgehalen)"],["duzen","tratar por du (geduuzt)"],["weisen","mostrar (gewisen)"],["sech virstellen","apresentar-se (virgestallt)"],
-        ["Ech fänken haut hei un.","Começo hoje aqui."],["Ech sinn den neie Kolleeg.","Sou o colega novo."],["Wëllkomm am Team!","Bem-vindo à equipe!"],["Mir soen hei all du.","Aqui todos se tratam por du."],["Solle mir eis duzen?","Vamos nos tratar por du?"],["Wou ass d'Kantin?","Onde fica o refeitório?"],["D'Kantin ass am éischte Stack.","O refeitório fica no primeiro andar."],["Wéini maache mir Mëttespaus?","Quando fazemos a pausa do almoço?"],["Kanns de mir weisen, wéi den Drécker funktionéiert?","Pode me mostrar como funciona a impressora?"],["Ech hunn nach kee Badge kritt.","Ainda não recebi o crachá."],["Wéi war däin éischten Dag?","Como foi seu primeiro dia?"],["Ech muss um fënnef Auer ophalen.","Tenho que parar às cinco."],["Eis Aarbechtszäite sinn flexibel.","Nosso horário de trabalho é flexível."]],
+        ["Ech fänken haut hei un.","Começo hoje aqui."],["Ech sinn den neie Kolleeg.","Sou o colega novo."],["Wëllkomm am Team!","Bem-vindo à equipe!"],["Mir soen hei all du.","Aqui todos se tratam por du."],["Solle mir eis duzen?","Vamos nos tratar por du?"],["Wou ass d'Kantin?","Onde fica o refeitório?"],["D'Kantin ass am éischte Stack.","O refeitório fica no primeiro andar."],["Wéini maache mir Mëttespaus?","Quando fazemos a pausa do almoço?"],["Kanns de mir weisen, wéi den Drécker funktionéiert?","Pode me mostrar como funciona a impressora?"],["Ech hunn nach kee Badge kritt.","Ainda não recebi o crachá."],["Wéi war däin éischten Dag?","Como foi seu primeiro dia?"],["Ech muss um fënnef Auer ophalen.","Tenho que parar às cinco."],["Eis Aarbechtszäite si flexibel.","Nosso horário de trabalho é flexível."]],
       dialog:{ title:"Segunda-feira, 8h30, no escritório",
         lines:[["Marc","Moien Isaac, wëllkomm bei eis! Ech sinn de Marc Kremer, Äre Chef.","Bom dia, Isaac, bem-vindo! Eu sou o Marc Kremer, seu chefe."],
           ["Isaac","Moien, Här Kremer. Ech freeë mech, hei unzefänken.","Bom dia, senhor Kremer. Estou contente de começar aqui."],
           ["Marc","Hei an der Equipe soe mir all du. Ech sinn de Marc.","Aqui na equipe todos se tratam por du. Eu sou o Marc."],
           ["Isaac","Super, merci! Wéini fänkt d'Aarbecht moies un?","Ótimo, obrigado! A que horas começa o trabalho de manhã?"],
-          ["Marc","Eis Aarbechtszäite sinn flexibel: du kanns tëscht siwen an néng Auer ufänken. Dat hei ass d'Sandra, si weist dir alles.","Nosso horário é flexível: você pode começar entre sete e nove horas. Esta é a Sandra, ela vai te mostrar tudo."],
+          ["Marc","Eis Aarbechtszäite si flexibel: du kanns tëscht siwen an néng Auer ufänken. Dat hei ass d'Sandra, si weist dir alles.","Nosso horário é flexível: você pode começar entre sete e nove horas. Esta é a Sandra, ela vai te mostrar tudo."],
           ["Sandra","Moien Isaac! Komm, ech weisen dir de Büro. Hei ass deng Plaz.","Oi, Isaac! Vem, vou te mostrar o escritório. Aqui é o seu lugar."],
           ["Isaac","Merci! Ech hunn nach kee Badge kritt. Wou kréien ech deen?","Obrigado! Ainda não recebi o crachá. Onde eu pego?"],
           ["Sandra","Um Accueil, am Rez-de-chaussée. An d'Kantin ass am éischte Stack.","Na recepção, no térreo. E o refeitório fica no primeiro andar."],
@@ -296,7 +296,7 @@
           ["Sandra","Jo, et ass gutt an och gënschteg.","Sim, é boa e também em conta."],
           ["Marc","Sou, Isaac, wéi war däin éischten Dag?","Então, Isaac, como foi seu primeiro dia?"],
           ["Isaac","Ganz gutt! Ech hu mech der Equipe virgestallt, an d'Sandra huet mir alles gewisen.","Muito bom! Eu me apresentei para a equipe e a Sandra me mostrou tudo."],
-          ["Marc","Prima. Dann bis muer!","Ótimo. Então até amanhã!"]],
+          ["Marc","Prima. Da bis muer!","Ótimo. Então até amanhã!"]],
         questions:[{ q:"Como as pessoas se tratam na equipe?", options:["Por du","Por Dir","Pelo sobrenome"], answer:"Por du" },
           { q:"Quando o Isaac pode começar de manhã?", options:["Entre sete e nove horas","Às oito em ponto","Depois das nove"], answer:"Entre sete e nove horas" },
           { q:"Onde ele pega o crachá?", options:["Na recepção, no térreo","No primeiro andar","Com o chefe"], answer:"Na recepção, no térreo" },
