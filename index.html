@@ -292,6 +292,52 @@ body.in-lesson main{padding-top:max(12px,env(safe-area-inset-top));padding-botto
 .bank .chip:disabled{opacity:.35}
 .fb .yours{display:block;opacity:.85}
 .grades{margin-bottom:calc(100px + env(safe-area-inset-bottom));scroll-margin-bottom:calc(100px + env(safe-area-inset-bottom))}
+
+/* === Fase 1: lições, diálogos, exercícios novos === */
+.small{font-size:.85rem}
+p.center{text-align:center;display:block}
+.goal-line{margin:14px 0 4px;font-weight:700;color:var(--muted)}
+.sub0{font-size:1.1rem;margin-bottom:12px}
+.lessons{list-style:none;padding:0!important;display:grid;gap:8px}
+.lessons li+li{margin-top:0!important}
+.lesson-btn{width:100%;display:flex;align-items:center;gap:14px;padding:12px 14px;min-height:56px;border-radius:16px;border:2px solid var(--card-b);border-bottom-width:4px;background:var(--card);cursor:pointer;text-align:left}
+.lesson-btn .li-ic{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:900;background:var(--card-b)}
+.lesson-btn .li-t{flex:1;display:flex;flex-direction:column;line-height:1.25}
+.lesson-btn small{color:var(--muted);font-weight:600}
+.lesson-btn .li-go{font-weight:900;font-size:1.2rem;color:var(--muted)}
+.lesson-btn.done .li-ic{background:var(--ok);color:#fff}
+.lesson-btn.next{border-color:var(--blue)}
+.lesson-btn.next .li-ic{background:var(--blue);color:#fff}
+.lesson-btn:disabled{opacity:.55;cursor:default}
+.src{flex:none;font-size:.72rem;font-weight:800;padding:3px 8px;border-radius:999px;border:1px solid var(--card-b);color:var(--muted);white-space:nowrap}
+.src.nat{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,transparent)}
+.dlg-wrap{padding:16px;display:grid;gap:12px}
+.dlg{list-style:none;display:grid;gap:8px;max-height:min(60vh,560px);overflow:auto;padding:2px}
+.dlg-line{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:14px;background:var(--card);border:1px solid var(--card-b);transition:border-color .2s,background .2s}
+.dlg-line.now{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 14%,var(--card))}
+.dlg-line .who{flex:none;min-width:64px;max-width:96px;font-weight:800;font-size:.8rem;color:var(--blue);padding-top:3px;overflow-wrap:anywhere}
+.dlg-line.narr .who{display:none}
+.dlg-body{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.dlg-lb{background:none;border:0;text-align:left;font-weight:700;font-size:1rem;cursor:pointer;padding:0;color:var(--text)}
+.dlg-pt{color:var(--muted);font-size:.92rem}
+.spk.sm{width:36px;height:36px;font-size:.95rem;border-radius:12px}
+.cloze .gap{display:inline-block;min-width:3.5em;border-bottom:3px dashed var(--blue);color:transparent;margin:0 .15em}
+.hint{color:var(--gold);font-weight:700}
+.verdict{font-weight:800;margin:6px 0 12px;display:block}
+.verdict.ok{color:var(--ok)}.verdict.near{color:var(--gold)}.verdict.bad{color:var(--bad)}
+.grades button:disabled{opacity:.35;cursor:default}
+.btn.recording{border-color:var(--bad);color:var(--bad);animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.6}}
+.next-card{margin-top:18px;width:100%;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;border:2px solid var(--blue);border-bottom-width:5px;background:var(--card);cursor:pointer;text-align:left}
+.next-ic{font-size:1.8rem}
+.next-t{flex:1;display:flex;flex-direction:column;line-height:1.25}
+.next-t small{color:var(--muted);font-weight:700}
+.next-t b{font-size:1.1rem}
+.next-go{font-size:1.5rem;font-weight:900;color:var(--blue)}
+.hero.today h1{font-size:clamp(1.5rem,5vw,2.2rem)}
+.node-prog{display:block;font-size:.75rem;color:var(--muted);font-weight:700}
+.hero.today{position:relative}
+@media(max-width:640px){.hero.today .goal{position:absolute;top:14px;right:14px;width:74px}.hero.today .goal::after{inset:6px}.hero.today .goal b{font-size:1.25rem}.hero.today .goal small{font-size:.58rem}.hero.today .eyebrow,.hero.today h1{padding-right:84px}}
 </style>
 </head>
 <body>
@@ -396,7 +442,7 @@ function dayStr(offset = 0){
 
 /* ================= ESTADO ================= */
 const STORE = "moien-lb-v1";
-const defaults = () => ({ v:2, xp:0, streak:0, lastDay:null, done:{}, srs:{}, voice:"", speaker:"doreen", rate:0.85, theme:"dark", goal:30, unlockAll:false, today:{ date:"", xp:0 } });
+const defaults = () => ({ v:2, xp:0, streak:0, lastDay:null, done:{}, srs:{}, voice:"", speaker:"doreen", rate:0.85, theme:"dark", goal:30, goalMin:15, lessons:{}, unlockAll:false, today:{ date:"", xp:0, secs:0 } });
 const SCHEMA = 2;
 function migrate(s){
   if (!s.v || s.v < 2){ // v1 → v2: cartões "a1-1|3" (índice) viram "Moien" (a própria expressão)
@@ -419,6 +465,8 @@ function load(){
     if (!s || typeof s !== "object") return defaults();
     const st = { ...defaults(), ...migrate(s) };
     if (![10, 30, 50, 100].includes(st.goal)) st.goal = 30;
+    if (![5, 10, 15, 20, 30, 45, 60].includes(st.goalMin)) st.goalMin = 15;
+    if (!st.lessons || typeof st.lessons !== "object") st.lessons = {};
     if (!(st.rate >= 0.5 && st.rate <= 1.2)) st.rate = 0.85;
     if (!st.done || typeof st.done !== "object") st.done = {};
     return st;
@@ -427,7 +475,14 @@ function load(){
 function save(){ try { localStorage.setItem(STORE, JSON.stringify(state)); } catch { /* armazenamento indisponível */ } }
 let state = load();
 
-function rollToday(){ const t = dayStr(); if (!state.today || state.today.date !== t) state.today = { date:t, xp:0 }; }
+function rollToday(){ const t = dayStr(); if (!state.today || state.today.date !== t) state.today = { date:t, xp:0, secs:0 }; }
+let lastAct = 0;
+function study(){ // soma o tempo ativo de estudo (pausas de mais de 90 s não contam)
+  const n = Date.now();
+  if (lastAct && n - lastAct < 90e3){ rollToday(); state.today.secs = (state.today.secs || 0) + Math.round((n - lastAct) / 1000); save(); }
+  lastAct = n;
+}
+const todayMin = () => { rollToday(); return Math.floor((state.today.secs || 0) / 60); };
 function addXP(n){ rollToday(); state.xp += n; state.today.xp += n; }
 function bumpStreak(){
   const t = dayStr();
@@ -443,6 +498,14 @@ function getItem(key){
   if (!vocabIndex){ vocabIndex = new Map(); ALL.forEach(u => u.vocab.forEach(v => { if (!vocabIndex.has(v[0])) vocabIndex.set(v[0], { lb:v[0], pt:v[1] }); })); }
   return vocabIndex.get(key) || null;
 }
+const PER = 8; // itens novos por lição
+function unitPlan(u){
+  const n = Math.max(1, Math.ceil(u.vocab.length / PER)), plan = [];
+  for (let k = 0; k < n; k++) plan.push({ kind:"vocab", k, from:k * PER, to:Math.min(u.vocab.length, (k + 1) * PER), title:`Lição ${k + 1}` });
+  if (u.dialog && u.dialog.lines && u.dialog.lines.length) plan.push({ kind:"dialog", k:n, title:"Diálogo" });
+  return plan;
+}
+const lessonsDone = u => state.done[u.id] ? unitPlan(u).length : Math.min(unitPlan(u).length, state.lessons[u.id] || 0);
 const dueKeys = () => Object.keys(state.srs).filter(k => state.srs[k].due <= Date.now() && getItem(k));
 
 function applyTheme(){
@@ -508,7 +571,15 @@ function audioFile(clean){
   const sp = currentSpeaker(m);
   return `audio/${sp}/${id}.${m.voices[sp].ext || "mp3"}`;
 }
+let dlgToken = 0;
+function audioSrc(text){ // "nativo" (gravação humana do LOD) ou "sintético" (Piper)
+  const c = cleanSay(text), m = audioManifest();
+  if ((m && m.files[c]) || exampleFile(c)) return "nativo";
+  return ttsFile(c) ? "sintético" : null;
+}
+const srcTag = text => { const s = audioSrc(text); return s ? h("span", { class:`src ${s === "nativo" ? "nat" : "syn"}`, title:s === "nativo" ? "Gravação de falante nativo (LOD.lu)" : "Voz sintética luxemburguesa" }, s === "nativo" ? "🎙️ nativo" : "🤖") : ""; };
 function stopAudio(){
+  dlgToken++;
   if (currentAudio){ currentAudio.pause(); currentAudio = null; }
   if (hasTTS) speechSynthesis.cancel();
 }
@@ -520,6 +591,45 @@ function speakTTS(clean, rate){
   u.rate = rate || state.rate;
   speechSynthesis.speak(u);
 }
+function playDialog(d, onLine){ // toca as falas em sequência
+  stopAudio();
+  const tok = dlgToken; let i = 0;
+  const next = () => {
+    if (tok !== dlgToken || i >= d.lines.length){ if (onLine) onLine(-1); return; }
+    if (onLine) onLine(i);
+    const file = audioFile(cleanSay(d.lines[i][1])); i++;
+    if (!file){ setTimeout(next, 300); return; }
+    const a = new Audio(file); a.preservesPitch = true; a.playbackRate = state.rate; currentAudio = a;
+    a.onended = () => setTimeout(next, 450);
+    a.play().catch(err => { if (tok === dlgToken && err && err.name !== "AbortError") toast("Toque em ▶ para ouvir"); });
+  };
+  next();
+}
+function dialogView(d, showPt){
+  const list = h("ol", { class:"dlg" });
+  const rows = d.lines.map(([who, lb, pt]) => {
+    const tr = h("span", { class:"dlg-pt", hidden:!showPt }, pt);
+    const li = h("li", { class:"dlg-line" + (who ? "" : " narr") },
+      who ? h("span", { class:"who" }, who) : "",
+      h("div", { class:"dlg-body" },
+        h("button", { class:"dlg-lb", type:"button", lang:"lb", "aria-label":`${lb} (toque para ver a tradução)`, onclick:() => { tr.hidden = !tr.hidden; } }, lb),
+        tr),
+      h("button", { class:"spk sm", type:"button", "aria-label":`Ouvir: ${lb}`, "data-say":lb }, "🔊"));
+    list.append(li); return li;
+  });
+  const play = h("button", { class:"btn primary", type:"button" }, "▶ Ouvir tudo");
+  const allPt = h("button", { class:"btn ghost", type:"button", onclick:() => { const show = list.querySelector(".dlg-pt[hidden]") != null; list.querySelectorAll(".dlg-pt").forEach(x => { x.hidden = !show; }); } }, "Tradução");
+  play.addEventListener("click", () => {
+    if (play.classList.contains("on")){ stopAudio(); return; }
+    play.classList.add("on"); play.textContent = "⏹ Parar";
+    playDialog(d, i => {
+      rows.forEach((r, k) => r.classList.toggle("now", k === i));
+      if (i >= 0) rows[i].scrollIntoView({ block:"nearest", behavior:"smooth" });
+      else { play.classList.remove("on"); play.textContent = "▶ Ouvir tudo"; }
+    });
+  });
+  return h("div", { class:"dlg-wrap glass" }, h("div", { class:"rec-row" }, play, allPt), list);
+}
 let speakTimer = null;
 function speakLater(text){ clearTimeout(speakTimer); speakTimer = setTimeout(() => speak(text), 300); }
 function speak(text, rate){
@@ -527,7 +637,7 @@ function speak(text, rate){
   if (!clean) return;
   stopAudio();
   const file = audioFile(clean);
-  if (!file){ speakTTS(clean, rate); return; }
+  if (!file){ toast("Ainda não há áudio para esta frase."); return; }
   const a = new Audio(file);
   a.preservesPitch = true;
   a.playbackRate = Math.min(1.2, Math.max(0.5, rate || state.rate));
@@ -537,8 +647,7 @@ function speak(text, rate){
     currentAudio = null;
     if (err && err.name === "AbortError") return;
     if (err && err.name === "NotAllowedError"){ toast("Toque em 🔊 para ouvir"); return; }
-    if (!navigator.onLine){ toast("Este áudio ainda não foi baixado para uso offline."); return; }
-    speakTTS(clean, rate);
+    toast(navigator.onLine ? "Não consegui tocar este áudio." : "Este áudio ainda não foi baixado para uso offline.");
   });
 }
 function speakerField(status){
@@ -557,7 +666,7 @@ function voiceStatus(){
   const m = audioManifest();
   if (m){
     const sp = m.voices[currentSpeaker(m)];
-    return { cls:"ok", text:`✅ Áudio gravado ativo: ${sp.label}, ${Object.keys(m.files).length} palavras e frases. O que não tem gravação usa a voz do navegador.` };
+    return { cls:"ok", text:`✅ Áudio gravado ativo: ${sp.label}, ${Object.keys(m.files).length} palavras e frases. Frases sem gravação nativa usam a voz sintética luxemburguesa (🤖).` };
   }
   const v = pickVoice();
   if (!hasTTS) return { cls:"warn", text:"⚠️ Este navegador não tem síntese de voz. Use os links \"Nativo\" para ouvir falantes reais." };
@@ -603,20 +712,24 @@ function render(){
 function renderHome(){
   rollToday();
   const ni = nextUnitIndex(), due = dueKeys().length;
-  const pct = Math.min(100, Math.round(state.today.xp / state.goal * 100));
+  const mins = todayMin(), pct = Math.min(100, Math.round(mins / state.goalMin * 100));
+  const nu = ni >= 0 ? ALL[ni] : null, nd = nu ? lessonsDone(nu) : 0, nplan = nu ? unitPlan(nu) : [];
+  const cont = () => nd === 0 ? openUnit(ni) : startLesson(ni);
+  const total = ALL.reduce((a, u) => a + u.vocab.length, 0), known = Object.keys(state.srs).length;
   const wrap = h("div", { class:"view" },
-    h("section", { class:"hero glass glow" },
+    h("section", { class:"hero today glass glow" },
       h("div", {},
-        h("p", { class:"eyebrow" }, "Português → Lëtzebuergesch · A1 → C1"),
-        h("h1", {}, "Moien! ", h("span", { class:"grad" }, "Vamos falar luxemburguês?")),
-        h("p", { class:"muted" }, "Lições curtas, revisão espaçada, pronúncia e gramática explicadas em português."),
+        h("p", { class:"eyebrow" }, "Hoje · " + new Date().toLocaleDateString("pt-BR", { weekday:"long", day:"numeric", month:"long" })),
+        h("h1", {}, state.done[ALL[0].id] ? "Moien! " : "Moien! ", h("span", { class:"grad" }, mins >= state.goalMin ? "Meta de hoje cumprida 🎉" : nu ? "Bora estudar?" : "Curso completo! 🏆")),
+        nu ? h("button", { class:"next-card glow", type:"button", onclick:cont },
+          h("span", { class:"next-ic", "aria-hidden":"true" }, nu.icon),
+          h("span", { class:"next-t" }, h("small", {}, `${nu.level} · ${nu.title}`), h("b", {}, nd === 0 ? "Começar a unidade" : `${nplan[Math.min(nd, nplan.length - 1)].title} de ${nplan.length}`)),
+          h("span", { class:"next-go", "aria-hidden":"true" }, "▸")) : "",
         h("div", { class:"hero-cta" },
-          ni >= 0
-            ? h("button", { class:"btn primary", type:"button", onclick:() => openUnit(ni) }, state.done[ALL[0].id] ? "Continuar ▸" : "Começar agora ▸")
-            : h("span", { class:"pill" }, "🏆 Curso completo! Bravo!"),
-          h("button", { class:"btn ghost", type:"button", onclick:() => go("review") }, `🧠 Revisar (${due})`))),
-      h("div", { class:"goal", style:`--p:${pct}`, role:"img", "aria-label":`Meta diária: ${state.today.xp} de ${state.goal} XP` },
-        h("div", {}, h("b", {}, String(state.today.xp)), h("small", {}, `/${state.goal} XP hoje`))))
+          h("button", { class:`btn ${due ? "primary" : "ghost"}`, type:"button", onclick:() => go("review") }, `🧠 Revisar (${due})`),
+          h("span", { class:"pill" }, `📚 ${known}/${total} na revisão`))),
+      h("div", { class:"goal", style:`--p:${pct}`, role:"img", "aria-label":`Meta diária: ${mins} de ${state.goalMin} minutos` },
+        h("div", {}, h("b", {}, String(mins)), h("small", {}, `/${state.goalMin} min hoje`))))
   );
   COURSE.forEach(level => {
     const doneCount = level.units.filter(u => state.done[u.id]).length;
@@ -631,7 +744,8 @@ function renderHome(){
         style:`--off:${off}px`,
         "aria-label":`${u.title}${done ? " (concluída)" : ""}${unlocked ? "" : " (bloqueada)"}`,
         onclick:() => unlocked ? openUnit(gi) : toast("Complete a unidade anterior para desbloquear 🔒")
-      }, h("span", { class:"node-icon", "aria-hidden":"true" }, unlocked ? u.icon : "🔒"), h("span", { class:"node-label" }, u.title)));
+      }, h("span", { class:"node-icon", "aria-hidden":"true" }, unlocked ? u.icon : "🔒"), h("span", { class:"node-label" }, u.title,
+        (() => { const d = lessonsDone(u), n = unitPlan(u).length; return d > 0 && d < n ? h("span", { class:"node-prog" }, `${d}/${n} lições`) : ""; })())));
     });
     wrap.append(h("section", { class:"level", style:`--lc:${level.color}` },
       h("header", { class:"level-head" },
@@ -655,7 +769,8 @@ function renderUnit(){
     const w = forvoWord(lb);
     list.append(h("li", { class:"glow" },
       h("button", { class:"spk", type:"button", "aria-label":`Ouvir: ${lb}`, "data-say":lb }, "🔊"),
-      h("div", { class:"vt" }, h("b", {}, lb), h("span", {}, pt)),
+      h("div", { class:"vt" }, h("b", { lang:"lb" }, lb), h("span", {}, pt)),
+      srcTag(lb),
       w ? h("a", { class:"native", href:`https://forvo.com/word/${encodeURIComponent(w)}/#lb`, target:"_blank", rel:"noopener noreferrer", title:"Gravações de falantes nativos no Forvo" }, "Nativo ↗") : null));
   });
   const seen = new Set();
@@ -674,36 +789,80 @@ function renderUnit(){
     h("p", { class:"muted" }, "Exemplos reais gravados por luxemburgueses, do dicionário oficial LOD.lu. Ouça e repita em voz alta."),
     exList
   ] : [];
+  const plan = unitPlan(u), doneN = lessonsDone(u);
+  const lessonsEl = h("ol", { class:"lessons" }, plan.map((P, j) => {
+    const st = j < doneN ? "done" : j === doneN ? "next" : "locked";
+    const count = P.kind === "vocab" ? `${P.to - P.from} itens novos` : `${u.dialog.lines.length} falas + perguntas`;
+    return h("li", {}, h("button", { class:`lesson-btn ${st}`, type:"button", disabled:st === "locked" && !state.unlockAll,
+      onclick:() => startLesson(curUnit, j) },
+      h("span", { class:"li-ic", "aria-hidden":"true" }, st === "done" ? "✓" : st === "locked" ? "🔒" : P.kind === "dialog" ? "🎧" : String(j + 1)),
+      h("span", { class:"li-t" }, h("b", {}, P.title), h("small", {}, count)),
+      h("span", { class:"li-go", "aria-hidden":"true" }, st === "done" ? "↻" : st === "next" ? "▸" : "")));
+  }));
+  const dialogSec = u.dialog ? [h("h2", { class:"sub" }, `🎧 Diálogo: ${u.dialog.title}`), dialogView(u.dialog, false)] : [];
   return h("div", { class:"view" },
     h("button", { class:"back", type:"button", onclick:() => go("home") }, "← Voltar à trilha"),
     h("header", { class:"unit-head", style:`--lc:${u.color}` },
       h("span", { class:"unit-icon", "aria-hidden":"true" }, u.icon),
       h("div", {}, h("span", { class:"badge" }, u.level), h("h1", {}, u.title))),
+    u.goal ? h("p", { class:"goal-line" }, "🎯 ", u.goal) : "",
+    h("section", { class:"glass section" }, h("h2", { class:"sub0" }, `Lições ${doneN}/${plan.length}`), lessonsEl),
     h("article", { class:"glass notes glow", html:u.notes }),
     h("h2", { class:"sub" }, "Vocabulário e frases"),
+    h("p", { class:"muted small" }, "🎙️ nativo = gravação de falante luxemburguês (LOD.lu) · 🤖 = voz sintética luxemburguesa"),
     list,
+    ...dialogSec,
     ...exSection,
     h("div", { class:"cta-row" },
-      h("button", { class:"btn primary big-btn", type:"button", onclick:() => startLesson(curUnit) }, state.done[u.id] ? "Praticar de novo ▸" : "Começar lição ▸")));
+      h("button", { class:"btn primary big-btn", type:"button", onclick:() => startLesson(curUnit) },
+        doneN >= plan.length ? "Praticar de novo ▸" : doneN === 0 ? "Começar lição 1 ▸" : `Continuar: ${plan[doneN].title} ▸`)));
 }
 
 /* ================= LIÇÃO ================= */
-function buildLesson(unit){
-  const items = shuffle(unit.vocab.map((v, i) => ({ lb:v[0], pt:v[1], i }))).slice(0, 10);
-  return items.map((it, n) => {
-    const words = it.lb.split(" ");
-    const hasDots = it.lb.includes("...");
-    const types = hasDots ? ["lb2pt", "pt2lb", "listen"] : ["lb2pt", "pt2lb", "listen", "type"];
-    if (words.length >= 3 && !hasDots) types.push("order", "order");
-    let type = n === 0 ? "lb2pt" : pick(types);
-    if (type === "type" && words.length > 5) type = "order";
-    return { type, item:it, retry:false };
-  });
+const words = t => t.split(" ").length;
+function productive(it){ // exercício de produção para um item
+  const n = words(it.lb), dots = it.lb.includes("...");
+  if (dots) return "pt2lb";
+  const opts = ["pt2lb", "type"];
+  if (n >= 3) opts.push("order", "dictation");
+  let t = pick(opts);
+  if (t === "type" && n > 5) t = "order";
+  if (t === "dictation" && n > 10) t = "order";
+  return t;
 }
-function startLesson(gi){
-  const unit = ALL[gi];
-  const queue = buildLesson(unit);
-  lesson = { gi, unit, queue, idx:0, hearts:5, correct:0, total:queue.length, firstTry:0, mistakes:0, state:"answer", sel:null, answer:"", mode:"choice", built:[], input:null, exitTo:"unit", els:null };
+function buildLesson(unit, j){
+  const plan = unitPlan(unit), P = plan[Math.min(j, plan.length - 1)];
+  const all = unit.vocab.map((v, i) => ({ lb:v[0], pt:v[1], i }));
+  const drills = (unit.drills || []).filter((_, i) => i % Math.max(1, plan.length - (unit.dialog ? 1 : 0)) === P.k);
+  const cloze = d => ({ type:"cloze", drill:d, item:{ lb:d.lb.replace("___", d.answer), pt:d.pt } });
+  const q = [];
+  if (P.kind === "vocab"){
+    const fresh = shuffle(all.slice(P.from, P.to));
+    const old = shuffle(all.slice(0, P.from)).slice(0, 3);
+    fresh.forEach((it, n) => q.push({ type:n % 3 === 2 ? "listen" : "lb2pt", item:it }));   // 1º contato: reconhecer
+    shuffle(fresh.slice()).forEach(it => q.push({ type:productive(it), item:it }));          // depois: produzir
+    old.forEach(it => q.push({ type:productive(it), item:it }));                              // misturar com o que já viu
+    drills.forEach(d => q.push(cloze(d)));
+    const sent = fresh.filter(it => words(it.lb) >= 3 && !it.lb.includes("..."));
+    if (sent.length) q.push({ type:"speak", item:pick(sent) });
+    // mantém o 1º bloco em ordem e embaralha o resto para intercalar
+    const head = q.slice(0, fresh.length), tail = shuffle(q.slice(fresh.length));
+    return head.concat(tail).map(e => ({ retry:false, ...e }));
+  }
+  const d = unit.dialog, lines = d.lines.map(l => ({ who:l[0], lb:l[1], pt:l[2] }));
+  q.push({ type:"dialog", item:{ lb:"", pt:d.title } });
+  (d.questions || []).forEach(x => q.push({ type:"dq", q:x, item:{ lb:"", pt:x.q } }));
+  const shortL = shuffle(lines.filter(l => words(l.lb) >= 3 && words(l.lb) <= 10));
+  shortL.slice(0, 2).forEach(l => q.push({ type:"dictation", item:l }));
+  shortL.slice(2, 4).forEach(l => q.push({ type:"speak", item:l }));
+  shuffle((unit.drills || []).slice()).slice(0, 3).forEach(x => q.push(cloze(x)));
+  return q.map(e => ({ retry:false, ...e }));
+}
+function startLesson(gi, j){
+  const unit = ALL[gi], plan = unitPlan(unit);
+  if (j == null){ const d = lessonsDone(unit); j = d >= plan.length ? Math.floor(Math.random() * plan.length) : d; }
+  const queue = buildLesson(unit, j);
+  lesson = { gi, j, plan, unit, queue, idx:0, hearts:5, correct:0, total:queue.length, firstTry:0, mistakes:0, state:"answer", sel:null, answer:"", accept:null, mode:"choice", built:[], input:null, exitTo:"unit", els:null };
   go("lesson");
 }
 function distractors(it, unit, key){
@@ -751,9 +910,51 @@ function promptBox(text){
     h("button", { class:"spk", type:"button", "aria-label":"Ouvir", "data-say":text }, "🔊"),
     h("span", { class:"big" }, text));
 }
+function typeBox(placeholder){
+  const L = lesson;
+  const input = h("input", { class:"tinput", type:"text", autocomplete:"off", autocapitalize:"off", spellcheck:"false", "aria-label":"Sua resposta em luxemburguês", placeholder });
+  input.addEventListener("input", () => { L.els.btn.disabled = !input.value.trim(); });
+  input.addEventListener("keydown", e => { if (e.key === "Enter" && input.value.trim()){ e.preventDefault(); check(); } });
+  L.input = input;
+  const keys = h("div", { class:"keys", "aria-label":"Caracteres especiais" },
+    ["ä","ë","é","ü","ö","'"].map(ch => h("button", { type:"button", onclick:() => {
+      if (input.disabled) return;
+      const s = input.selectionStart ?? input.value.length, e = input.selectionEnd ?? input.value.length;
+      input.value = input.value.slice(0, s) + ch + input.value.slice(e);
+      input.focus(); input.setSelectionRange(s + 1, s + 1);
+      L.els.btn.disabled = !input.value.trim();
+    } }, ch)));
+  setTimeout(() => input.focus(), 60);
+  return [input, keys];
+}
+function listenRow(text){
+  return h("div", { class:"listen-row" },
+    h("button", { class:"listen-big", type:"button", "aria-label":"Ouvir de novo", onclick:() => speak(text) }, "🔊"),
+    h("button", { class:"listen-slow", type:"button", "aria-label":"Ouvir devagar", onclick:() => speak(text, 0.6) }, "🐢"));
+}
+let recStream = null;
+function recBox(){ // grava a própria voz para comparar com o modelo
+  const out = h("div", { class:"rec-row center" });
+  if (!(navigator.mediaDevices && window.MediaRecorder)){ out.append(h("p", { class:"muted" }, "Repita em voz alta, imitando o ritmo e a melodia.")); return out; }
+  let url = null;
+  const play = h("button", { class:"btn ghost", type:"button", hidden:true, onclick:() => { stopAudio(); const a = new Audio(url); currentAudio = a; a.play().catch(() => {}); } }, "▶ Minha voz");
+  const rec = h("button", { class:"btn ghost", type:"button" }, "🎙️ Gravar");
+  rec.addEventListener("click", async () => {
+    if (recorder && recorder.state === "recording"){ recorder.stop(); return; }
+    try {
+      recStream = recStream || await navigator.mediaDevices.getUserMedia({ audio:true });
+      const chunks = []; recorder = new MediaRecorder(recStream);
+      recorder.ondataavailable = e => chunks.push(e.data);
+      recorder.onstop = () => { if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(new Blob(chunks, { type:recorder.mimeType })); play.hidden = false; rec.textContent = "🎙️ Gravar de novo"; rec.classList.remove("recording"); };
+      stopAudio(); recorder.start(); rec.textContent = "⏹ Parar"; rec.classList.add("recording");
+    } catch { toast("Não consegui acessar o microfone. Repita em voz alta."); }
+  });
+  out.append(rec, play);
+  return out;
+}
 function renderExercise(){
   const L = lesson, ex = L.queue[L.idx], it = ex.item, unit = L.unit;
-  L.sel = null; L.state = "answer"; L.built = []; L.input = null;
+  L.sel = null; L.state = "answer"; L.built = []; L.input = null; L.accept = null;
   L.els.foot.className = "foot"; L.els.fb.replaceChildren();
   L.els.btn.textContent = "Verificar"; L.els.btn.disabled = true;
   updateBar();
@@ -797,20 +998,56 @@ function renderExercise(){
       break;
     case "type": {
       L.mode = "type"; L.answer = it.lb;
-      const input = h("input", { class:"tinput", type:"text", autocomplete:"off", autocapitalize:"off", spellcheck:"false", "aria-label":"Sua resposta em luxemburguês", placeholder:"Escreva em luxemburguês..." });
-      input.addEventListener("input", () => { L.els.btn.disabled = !input.value.trim(); });
-      L.input = input;
-      const keys = h("div", { class:"keys", "aria-label":"Caracteres especiais" },
-        ["ä","ë","é","ü","ö","'"].map(ch => h("button", { type:"button", onclick:() => {
-          if (input.disabled) return;
-          const s = input.selectionStart ?? input.value.length, e = input.selectionEnd ?? input.value.length;
-          input.value = input.value.slice(0, s) + ch + input.value.slice(e);
-          input.focus(); input.setSelectionRange(s + 1, s + 1);
-          L.els.btn.disabled = !input.value.trim();
-        } }, ch)));
+      const [input, keys] = typeBox("Escreva em luxemburguês...");
       wrap.append(h("h2", { class:"q-title" }, "Escreva em luxemburguês"),
         h("div", { class:"prompt glass" }, h("span", { class:"big" }, it.pt)), input, keys);
-      setTimeout(() => input.focus(), 60);
+      break;
+    }
+    case "cloze": {
+      const d = ex.drill;
+      L.mode = "type"; L.answer = d.answer; L.accept = [d.answer, ...(d.accept || [])];
+      const [a, b] = d.lb.split("___");
+      const [input, keys] = typeBox("Complete a lacuna...");
+      wrap.append(h("h2", { class:"q-title" }, "Complete a frase"),
+        h("div", { class:"prompt glass" }, h("span", { class:"big cloze", lang:"lb" }, a, h("span", { class:"gap" }, "____"), b)),
+        h("p", { class:"muted center" }, d.pt, d.hint ? h("span", { class:"hint" }, ` · dica: ${d.hint}`) : ""),
+        input, keys);
+      break;
+    }
+    case "dictation": {
+      L.mode = "type"; L.answer = it.lb;
+      const [input, keys] = typeBox("Escreva o que você ouviu...");
+      wrap.append(h("h2", { class:"q-title" }, "Ditado: ouça e escreva"), listenRow(it.lb), input, keys);
+      speakLater(it.lb);
+      break;
+    }
+    case "speak": {
+      L.mode = "info";
+      wrap.append(h("h2", { class:"q-title" }, "Shadowing: ouça e repita em voz alta"),
+        h("div", { class:"prompt glass glow" },
+          h("button", { class:"spk", type:"button", "aria-label":"Ouvir", "data-say":it.lb }, "🔊"),
+          h("span", { class:"big", lang:"lb" }, it.lb)),
+        h("p", { class:"muted center" }, it.pt),
+        h("p", { class:"muted center small" }, "Ouça, repita junto 2 ou 3 vezes imitando o ritmo e grave para comparar."),
+        recBox());
+      L.els.btn.textContent = "Já repeti ✓"; L.els.btn.disabled = false;
+      speakLater(it.lb);
+      break;
+    }
+    case "dialog": {
+      L.mode = "info";
+      const d = unit.dialog;
+      wrap.append(h("h2", { class:"q-title" }, `🎧 ${d.title}`),
+        h("p", { class:"muted" }, "Ouça o diálogo inteiro (▶) e acompanhe. Toque numa fala para ver a tradução. Depois vêm as perguntas."),
+        dialogView(d, false));
+      L.els.btn.textContent = "Responder perguntas ▸"; L.els.btn.disabled = false;
+      break;
+    }
+    case "dq": {
+      L.mode = "choice"; L.answer = ex.q.answer;
+      wrap.append(h("h2", { class:"q-title" }, ex.q.q),
+        h("div", { class:"center" }, h("button", { class:"btn ghost", type:"button", onclick:() => playDialog(unit.dialog) }, "▶ Ouvir o diálogo de novo")),
+        optList(shuffle(ex.q.options.slice()), false));
       break;
     }
     case "order": {
@@ -846,6 +1083,8 @@ function check(){
   if (L.state === "done"){ const to = L.exitTo; lesson = null; go(to); return; }
   if (L.state === "answered"){ if (performance.now() - (L.answeredAt || 0) > 400) advance(); return; }
   const ex = L.queue[L.idx];
+  study();
+  if (L.mode === "info"){ L.correct++; if (!ex.retry) L.firstTry++; advance(); return; }
   let ok = false, note = "", almost = false;
   if (L.mode === "choice"){
     if (L.sel == null) return;
@@ -856,11 +1095,13 @@ function check(){
       o.disabled = true;
     });
   } else if (L.mode === "type"){
-    const a = norm(L.input.value), b = norm(L.answer);
+    const a = norm(L.input.value);
     if (!a) return;
-    if (a === b) ok = true;
-    else if (strip(a) === strip(b)){ ok = true; almost = true; note = "Quase! Atenção aos acentos: " + L.answer; }
-    else if (b.length >= 6 && lev(a, b) === 1){ ok = true; almost = true; note = "Quase! Um errinho de digitação: " + L.answer; }
+    const accepts = (L.accept || [L.answer]).map(norm);
+    const full = ex.type === "cloze" ? ex.item.lb : L.answer;
+    if (accepts.includes(a)) ok = true;
+    else if (accepts.some(b => strip(a) === strip(b))){ ok = true; almost = true; note = "Quase! Atenção aos acentos: " + full; }
+    else if (accepts.some(b => b.length >= 6 && lev(a, b) <= (b.length >= 25 ? 2 : 1))){ ok = true; almost = true; note = "Quase! Um errinho de digitação: " + full; }
     L.input.disabled = true;
     L.input.classList.add(ok ? "right" : "wrong");
   } else {
@@ -872,14 +1113,15 @@ function check(){
   if (ok){
     L.correct++; if (!ex.retry && !almost) L.firstTry++;
     L.els.foot.className = "foot ok";
-    L.els.fb.replaceChildren(h("strong", {}, pick(PRAISE)), h("small", {}, note || `${ex.item.lb} = ${ex.item.pt}`));
-    speak(ex.item.lb);
+    L.els.fb.replaceChildren(h("strong", {}, pick(PRAISE)), h("small", {}, note || (ex.type === "dq" ? L.answer : `${ex.item.lb} = ${ex.item.pt}`)));
+    if (ex.type !== "dq") speak(ex.item.lb);
   } else {
     L.mistakes++; L.hearts--;
     L.els.foot.className = "foot bad";
     const yours = L.mode === "type" ? L.input.value.trim() : L.mode === "order" ? L.built.join(" ") : "";
-    L.els.fb.replaceChildren(h("strong", {}, "Resposta correta:"), h("small", {}, `${ex.item.lb} = ${ex.item.pt}`),
+    L.els.fb.replaceChildren(h("strong", {}, "Resposta correta:"), h("small", {}, ex.type === "dq" ? L.answer : `${ex.item.lb} = ${ex.item.pt}`),
       yours ? h("small", { class:"yours" }, `Você escreveu: ${yours}`) : "");
+    if (ex.type !== "dq") speakLater(ex.item.lb);
     if (L.hearts > 0) L.queue.push({ ...ex, retry:true });
   }
   updateBar();
@@ -894,23 +1136,27 @@ function advance(){
 }
 function finishLesson(){
   const L = lesson, u = L.unit;
-  const xp = L.firstTry * 10 + (L.mistakes === 0 ? 20 : 0);
-  const firstTime = !state.done[u.id];
-  addXP(xp); bumpStreak();
-  state.done[u.id] = true;
-  u.vocab.forEach(([lb]) => { if (!state.srs[lb]) state.srs[lb] = { ease:2.5, interval:0, reps:0, due:Date.now() + DAY }; });
+  const before = lessonsDone(u), repeat = L.j < before;
+  const xp = Math.round((L.firstTry * 5 + (L.mistakes === 0 ? 20 : 0)) * (repeat ? 0.5 : 1));
+  addXP(xp); bumpStreak(); study();
+  state.lessons[u.id] = Math.max(state.lessons[u.id] || 0, L.j + 1);
+  const unitDone = !state.done[u.id] && state.lessons[u.id] >= L.plan.length;
+  if (unitDone) state.done[u.id] = true;
+  const P = L.plan[L.j];
+  if (P.kind === "vocab") u.vocab.slice(P.from, P.to).forEach(([lb]) => { if (!state.srs[lb]) state.srs[lb] = { ease:2.5, interval:0, reps:0, due:Date.now() + DAY }; });
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
   save(); updateStats();
-  L.state = "done"; L.exitTo = "home";
+  L.state = "done"; L.exitTo = unitDone ? "home" : "unit";
+  const nextTxt = unitDone ? "Unidade concluída! Próxima desbloqueada 🔓" : repeat ? "Prática concluída!" : L.j + 1 < L.plan.length ? `${L.plan[L.j + 1].title} desbloqueada 🔓` : "Prática concluída!";
   const acc = Math.round(L.firstTry / L.total * 100);
   L.els.bar.style.width = "100%";
   L.els.foot.className = "foot ok";
-  L.els.fb.replaceChildren(h("strong", {}, firstTime ? "Próxima unidade desbloqueada! 🔓" : "Prática concluída!"));
+  L.els.fb.replaceChildren(h("strong", {}, nextTxt));
   L.els.btn.textContent = "Continuar"; L.els.btn.disabled = false; L.els.btn.focus();
   L.els.box.replaceChildren(h("div", { class:"result" },
     h("div", { class:"emoji", "aria-hidden":"true" }, L.mistakes === 0 ? "🏆" : "🎉"),
     h("h2", {}, L.mistakes === 0 ? "Perfekt!" : "Gutt gemaach!"),
-    h("p", { class:"muted" }, "As palavras desta unidade entraram na sua revisão espaçada."),
+    h("p", { class:"muted" }, P.kind === "vocab" ? "As palavras desta lição entraram na sua revisão espaçada (voltam amanhã)." : "Diálogo concluído. Ouça de novo amanhã, sem ler, para treinar o ouvido."),
     h("div", { class:"result-stats" },
       h("div", { class:"rstat" }, h("b", {}, "+" + xp), h("small", {}, "XP")),
       h("div", { class:"rstat" }, h("b", {}, acc + "%"), h("small", {}, "Precisão")),
@@ -927,7 +1173,7 @@ function failLesson(){
     h("div", { class:"emoji", "aria-hidden":"true" }, "💔"),
     h("h2", {}, "Quase lá!"),
     h("p", { class:"muted" }, "Releia as notas e o vocabulário, depois tente de novo. Errar faz parte."),
-    h("div", { class:"result-stats" }, h("button", { class:"btn primary", type:"button", onclick:() => startLesson(L.gi) }, "Tentar de novo ↻"))));
+    h("div", { class:"result-stats" }, h("button", { class:"btn primary", type:"button", onclick:() => startLesson(L.gi, L.j) }, "Tentar de novo ↻"))));
 }
 
 /* ================= REVISÃO ESPAÇADA ================= */
@@ -937,7 +1183,7 @@ function schedule(card, g){
   if (g === 0){ c.reps = 0; c.interval = 0; c.ease = Math.max(1.3, c.ease - 0.2); c.due = Date.now() + 10 * 60e3; return c; }
   if (g === 1){ c.interval = c.reps === 0 ? 1 : Math.max(1, Math.round((c.interval || 1) * 1.2)); c.ease = Math.max(1.3, c.ease - 0.15); }
   else if (g === 2){ c.interval = c.reps === 0 ? 2 : c.reps === 1 ? 4 : Math.max((c.interval || 1) + 1, Math.round(c.interval * c.ease)); }
-  else { c.interval = c.reps === 0 ? 4 : Math.max((c.interval || 1) + 2, Math.round((c.interval || 1) * c.ease * 1.3)); c.ease += 0.15; }
+  else { c.interval = c.reps === 0 ? 4 : c.reps === 1 ? 7 : Math.max((c.interval || 1) + 2, Math.round((c.interval || 1) * c.ease * 1.3)); c.ease += 0.15; }
   c.reps++; c.due = Date.now() + c.interval * DAY;
   return c;
 }
@@ -946,7 +1192,7 @@ function renderReview(){
   const keys = Object.keys(state.srs).filter(getItem);
   const wrap = h("div", { class:"view" },
     h("h1", { class:"page-title" }, "🧠 Revisão espaçada"),
-    h("p", { class:"muted" }, "Cada cartão volta pouco antes de você esquecê-lo. Seja honesto ao avaliar."));
+    h("p", { class:"muted" }, "Cada cartão volta pouco antes de você esquecê-lo. Na 1ª vez você reconhece a palavra; depois, você precisa produzir em luxemburguês. Seja honesto ao avaliar."));
   if (!keys.length){
     wrap.append(h("div", { class:"glass empty" }, h("p", {}, "Complete a sua primeira lição para criar cartões de revisão."),
       h("button", { class:"btn primary", type:"button", onclick:() => go("home") }, "Ir para a trilha")));
@@ -974,35 +1220,61 @@ function renderReview(){
     return wrap;
   }
   const key = rv.queue[rv.idx], it = getItem(key), card = state.srs[key];
+  const prod = (card.reps || 0) >= 1 && !it.lb.includes("..."); // depois do 1º acerto, o cartão pede produção (PT → LB)
   const flash = h("div", { class:"flash" },
     h("div", { class:"flash-inner" },
-      h("div", { class:"face glass" },
-        h("span", { class:"big" }, it.lb),
-        h("button", { class:"spk", type:"button", "aria-label":`Ouvir: ${it.lb}`, "data-say":it.lb }, "🔊")),
+      prod
+        ? h("div", { class:"face glass" }, h("small", { class:"muted" }, "Como se diz em luxemburguês?"), h("span", { class:"big" }, it.pt))
+        : h("div", { class:"face glass" },
+            h("span", { class:"big", lang:"lb" }, it.lb),
+            h("button", { class:"spk", type:"button", "aria-label":`Ouvir: ${it.lb}`, "data-say":it.lb }, "🔊")),
       h("div", { class:"face back-face glass", "aria-hidden":"true", inert:true },
-        h("span", { class:"big" }, it.lb),
+        h("span", { class:"big", lang:"lb" }, it.lb),
         h("span", { class:"pt" }, it.pt),
         h("button", { class:"spk", type:"button", "aria-label":`Ouvir: ${it.lb}`, "data-say":it.lb }, "🔊"))));
   const controls = h("div", {});
+  const verdict = h("p", { class:"verdict center", role:"status" });
   const grade = g => {
     state.srs[key] = schedule(card, g);
     if (g === 0 && rv.queue.filter(k => k === key).length < 3) rv.queue.push(key);
-    addXP(2); bumpStreak(); save();
+    addXP(2); bumpStreak(); study(); save();
     rv.done++; rv.idx++;
     render();
   };
+  let typed = null;
   const showGrades = () => {
+    study();
     flash.classList.add("flipped");
     const bf = flash.querySelector(".back-face"); bf.removeAttribute("aria-hidden"); bf.inert = false;
     flash.querySelector(".face:not(.back-face)").inert = true;
+    if (prod) speak(it.lb);
+    let allowed = [0, 1, 2, 3];
+    if (typed != null){
+      const a = norm(typed), b = norm(it.lb);
+      const good = a === b, near = !good && (strip(a) === strip(b) || (b.length >= 6 && lev(a, b) <= 1));
+      verdict.className = `verdict center ${good ? "ok" : near ? "near" : "bad"}`;
+      verdict.replaceChildren(good ? "✅ Certo!" : near ? `🟡 Quase: você escreveu “${typed}”` : `❌ Você escreveu “${typed}”`);
+      if (!good && !near) allowed = [0, 1];
+    }
     const names = ["De novo","Difícil","Bom","Fácil"];
-    controls.replaceChildren(h("div", { class:"grades", role:"group", "aria-label":"Como foi lembrar?" },
-      names.map((n, g) => h("button", { class:`g${g}`, type:"button", onclick:() => grade(g) }, n, h("small", {}, label(schedule(card, g)))))));
+    controls.replaceChildren(verdict, h("div", { class:"grades", role:"group", "aria-label":"Como foi lembrar?" },
+      names.map((n, g) => h("button", { class:`g${g}`, type:"button", disabled:!allowed.includes(g), onclick:() => grade(g) }, n, h("small", {}, label(schedule(card, g)))))));
     requestAnimationFrame(() => controls.querySelector(".grades").scrollIntoView({ block:"end", behavior:"smooth" }));
   };
-  controls.append(h("div", { class:"center" }, h("button", { class:"btn primary big-btn", type:"button", onclick:showGrades }, "Mostrar resposta")));
-  wrap.append(h("div", { class:"meta" }, h("span", { class:"pill" }, `${rv.idx + 1} / ${rv.queue.length}`)), flash, controls);
-  speakLater(it.lb);
+  if (prod){
+    const input = h("input", { class:"tinput", type:"text", autocomplete:"off", autocapitalize:"off", spellcheck:"false", "aria-label":"Sua resposta em luxemburguês", placeholder:"Escreva (ou diga em voz alta)..." });
+    const go2 = () => { typed = input.value.trim() || null; showGrades(); };
+    input.addEventListener("keydown", e => { if (e.key === "Enter"){ e.preventDefault(); go2(); } });
+    const keys = h("div", { class:"keys" }, ["ä","ë","é","ü","ö","'"].map(ch => h("button", { type:"button", onclick:() => { input.value += ch; input.focus(); } }, ch)));
+    controls.append(input, keys, h("div", { class:"center rec-row" },
+      h("button", { class:"btn primary", type:"button", onclick:go2 }, "Verificar"),
+      h("button", { class:"btn ghost", type:"button", onclick:() => { typed = null; showGrades(); } }, "Falei em voz alta")));
+    setTimeout(() => input.focus(), 60);
+  } else {
+    controls.append(h("div", { class:"center" }, h("button", { class:"btn primary big-btn", type:"button", onclick:showGrades }, "Mostrar resposta")));
+    speakLater(it.lb);
+  }
+  wrap.append(h("div", { class:"meta" }, h("span", { class:"pill" }, `${rv.idx + 1} / ${rv.queue.length}`), h("span", { class:"pill" }, prod ? "✍️ Produção" : "👀 Reconhecimento")), flash, controls);
   return wrap;
 }
 
@@ -1109,8 +1381,8 @@ function renderSettings(){
   const rate = h("input", { type:"range", id:"rate", min:"0.5", max:"1.2", step:"0.05", value:String(state.rate) });
   rate.addEventListener("input", () => { state.rate = Number(rate.value); rateOut.textContent = state.rate.toFixed(2) + "×"; save(); });
   rate.addEventListener("change", () => speak("Gudde Moien"));
-  const goal = h("select", { id:"goal" }, [10, 30, 50, 100].map(n => h("option", { value:String(n), selected:state.goal === n }, `${n} XP por dia`)));
-  goal.addEventListener("change", () => { state.goal = Number(goal.value); save(); toast("Meta diária atualizada"); });
+  const goal = h("select", { id:"goal" }, [5, 10, 15, 20, 30, 45, 60].map(n => h("option", { value:String(n), selected:state.goalMin === n }, `${n} minutos de estudo por dia`)));
+  goal.addEventListener("change", () => { state.goalMin = Number(goal.value); save(); toast("Meta diária atualizada"); });
   const unlock = h("input", { type:"checkbox", checked:state.unlockAll });
   unlock.addEventListener("change", () => { state.unlockAll = unlock.checked; save(); toast(unlock.checked ? "Todas as unidades liberadas" : "Trilha sequencial ativada"); });
   return h("div", { class:"view" },
