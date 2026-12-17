@@ -318,6 +318,8 @@ p.center{text-align:center;display:block}
 .dlg-line .who{flex:none;min-width:64px;max-width:96px;font-weight:800;font-size:.8rem;color:var(--blue);padding-top:3px;overflow-wrap:anywhere}
 .dlg-line.narr .who{display:none}
 .dlg-body{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.dlg.blind .dlg-lb,.dlg.blind .dlg-pt{filter:blur(6px);user-select:none}
+.dlg.blind .dlg-lb{pointer-events:none}
 .dlg-lb{background:none;border:0;text-align:left;font-weight:700;font-size:1rem;cursor:pointer;padding:0;color:var(--text)}
 .dlg-pt{color:var(--muted);font-size:.92rem}
 .spk.sm{width:36px;height:36px;font-size:.95rem;border-radius:12px}
@@ -605,8 +607,8 @@ function playDialog(d, onLine){ // toca as falas em sequência
   };
   next();
 }
-function dialogView(d, showPt){
-  const list = h("ol", { class:"dlg" });
+function dialogView(d, showPt, blind){
+  const list = h("ol", { class:"dlg" + (blind ? " blind" : "") });
   const rows = d.lines.map(([who, lb, pt]) => {
     const tr = h("span", { class:"dlg-pt", hidden:!showPt }, pt);
     const li = h("li", { class:"dlg-line" + (who ? "" : " narr") },
@@ -628,7 +630,12 @@ function dialogView(d, showPt){
       else { play.classList.remove("on"); play.textContent = "▶ Ouvir tudo"; }
     });
   });
-  return h("div", { class:"dlg-wrap glass" }, h("div", { class:"rec-row" }, play, allPt), list);
+  const eye = h("button", { class:"btn ghost", type:"button", "aria-pressed":String(!!blind) }, blind ? "👁️ Mostrar texto" : "🙈 Só ouvir");
+  eye.addEventListener("click", () => {
+    const on = list.classList.toggle("blind");
+    eye.textContent = on ? "👁️ Mostrar texto" : "🙈 Só ouvir"; eye.setAttribute("aria-pressed", String(on));
+  });
+  return h("div", { class:"dlg-wrap glass" }, h("div", { class:"rec-row" }, play, eye, allPt), list);
 }
 let speakTimer = null;
 function speakLater(text){ clearTimeout(speakTimer); speakTimer = setTimeout(() => speak(text), 300); }
@@ -1036,10 +1043,12 @@ function renderExercise(){
     }
     case "dialog": {
       L.mode = "info";
-      const d = unit.dialog;
+      const d = unit.dialog, blind = !/^A/.test(unit.level || "");
       wrap.append(h("h2", { class:"q-title" }, `🎧 ${d.title}`),
-        h("p", { class:"muted" }, "Ouça o diálogo inteiro (▶) e acompanhe. Toque numa fala para ver a tradução. Depois vêm as perguntas."),
-        dialogView(d, false));
+        h("p", { class:"muted" }, blind
+          ? "Treino de compreensão: ouça o diálogo (▶) sem ler, como no Sproochentest. Se precisar, toque em 👁️ para ver o texto. Depois vêm as perguntas."
+          : "Ouça o diálogo inteiro (▶) e acompanhe. Toque numa fala para ver a tradução. Depois vêm as perguntas."),
+        dialogView(d, false, blind));
       L.els.btn.textContent = "Responder perguntas ▸"; L.els.btn.disabled = false;
       break;
     }
