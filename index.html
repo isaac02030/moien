@@ -1361,7 +1361,13 @@ function renderGuide(){
         h("li", {}, link("https://www.rtl.lu", "RTL.lu"), ": notícias, rádio e vídeos em luxemburguês."),
         h("li", {}, link("https://www.inll.lu", "INL"), ": Institut National des Langues, cursos presenciais e exames oficiais."),
         h("li", {}, link("https://zls.lu", "ZLS"), ": Zenter fir d'Lëtzebuerger Sprooch, regras de ortografia."),
-        h("li", {}, link("https://spellchecker.lu", "Spellchecker.lu"), ": corretor ortográfico para conferir o que você escreve."))));
+        h("li", {}, link("https://spellchecker.lu", "Spellchecker.lu"), ": corretor ortográfico para conferir o que você escreve."),
+        h("li", {}, link("https://guichet.public.lu", "Guichet.lu"), ": portal oficial do governo (residência, naturalização, Sproochentest, impostos)."),
+        h("li", {}, link("https://www.radio100komma7.lu", "Radio 100,7"), ": rádio pública, boa para treinar a compreensão com programas mais calmos."))),
+    h("section", { class:"glass section glow" },
+      h("h2", {}, "Sproochentest (nacionalidade)"),
+      h("p", {}, "O exame oficial do INL tem duas partes: ", h("b", {}, "expressão oral nível A2"), " (conversa e descrição de imagens) e ", h("b", {}, "compreensão oral nível B1"), " (ouvir gravações e responder)."),
+      h("p", { class:"muted" }, "Os níveis A1 a B1 deste app cobrem o conteúdo da prova. A partir do B2, você treina para o dia a dia: notícias, trabalho e burocracia.")));
 }
 
 /* ================= AJUSTES ================= */
