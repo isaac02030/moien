@@ -3,6 +3,8 @@
 Uso: python3 ferramentas/gerar_audio.py --modelo CAMINHO/lb_LU-marylux-medium.onnx [--podar]
 Precisa de: piper-tts (pip), ffmpeg, node. Áudio em m4a (AAC mono 48 kbps)."""
 import argparse, hashlib, json, os, re, subprocess, sys, tempfile, wave
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from numeros import falar  # números por extenso só para a voz
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ap = argparse.ArgumentParser(); ap.add_argument("--modelo", required=True); ap.add_argument("--podar", action="store_true")
 args = ap.parse_args()
@@ -30,16 +32,18 @@ for k, i in arquivos.items():
     if os.path.exists(m) and os.path.exists(w): os.remove(w)
 
 # 2) sintetiza o que falta
-faltam = [t for t in dict.fromkeys(chave(t) for t in textos) if t and t not in lod and t not in ex_txt and t not in arquivos]
+def ident(t): return hashlib.sha1(falar(t).encode()).hexdigest()[:12]
+faltam = [t for t in dict.fromkeys(chave(t) for t in textos) if t and t not in lod and t not in ex_txt
+          and (t not in arquivos or (falar(t) != t and arquivos[t] != ident(t)))]
 print(f"{len(textos)} textos, {len(faltam)} sem áudio", flush=True)
 if faltam:
     from piper import PiperVoice
     voz = PiperVoice.load(args.modelo)
     with tempfile.TemporaryDirectory() as tmp:
         for n, t in enumerate(faltam, 1):
-            i = hashlib.sha1(t.encode()).hexdigest()[:12]
+            i = ident(t)
             w = os.path.join(tmp, i + ".wav")
-            with wave.open(w, "wb") as f: voz.synthesize_wav(t, f)
+            with wave.open(w, "wb") as f: voz.synthesize_wav(falar(t), f)
             para_m4a(w, os.path.join(pasta, i + ".m4a"))
             arquivos[t] = i
             if n % 100 == 0: print(f"  {n}/{len(faltam)}", flush=True)
