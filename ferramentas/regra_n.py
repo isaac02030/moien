@@ -38,6 +38,7 @@ for arq, uid, t in textos:
     for m in re.finditer(r"([A-Za-zÀ-ÿ']+n)\s+([A-Za-zÀ-ÿ])", t):
         w, nx = m.group(1), m.group(2).lower()
         if w.lower().endswith("ng") or nx in "aeiouäëéöüândtzh": continue
+        if re.match(r"s\s+d[eu]\b", t[m.start(2):]): continue  # "wann s de": grafia do LOD
         base = w.split("'")[-1]
         f = nform(base)
         if f: achados.append((arq, uid, w, f, t))
